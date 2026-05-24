@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anteprima — Contact Modal</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;background:#080809 radial-gradient(circle,rgba(255,229,39,.06) 1px,transparent 1px) 0 0/32px 32px;font-family:Barlow,sans-serif}</style>
+</head><body>
+<style>
+.rd-cm{position:fixed;inset:0;z-index:9999;background:rgba(8,8,9,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+.rd-cm.is-open{display:flex;animation:rdCmIn .4s ease}
+@keyframes rdCmIn{from{opacity:0}to{opacity:1}}
+.rd-cm *{box-sizing:border-box}
+.rd-cm__box{position:relative;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;background:rgba(20,20,22,.35);-webkit-backdrop-filter:blur(60px) saturate(180%);backdrop-filter:blur(60px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);animation:rdCmBI .5s cubic-bezier(.16,1,.3,1)}
+@keyframes rdCmBI{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.rd-cm__box::-webkit-scrollbar{width:4px}
+.rd-cm__box::-webkit-scrollbar-thumb{background:rgba(255,214,10,.3)}
+.rd-cm__x{position:absolute;top:20px;right:20px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#F5F5F7;font-size:16px;cursor:pointer;z-index:2;transition:all .3s ease}
+.rd-cm__x:hover{border-color:#FFD60A;color:#FFD60A;background:rgba(255,214,10,.1)}
+.rd-cm__in{padding:56px 48px 48px}
+.rd-cm__h{font-family:"Big Shoulders Display","Big Shoulders",Impact,Oswald,sans-serif!important;font-weight:900;font-size:clamp(32px,4vw,48px);line-height:.88;letter-spacing:.01em;text-transform:uppercase;color:#F5F5F7;margin:0 0 12px}
+.rd-cm__s{font-family:Barlow,"Barlow Condensed",sans-serif;font-weight:300;font-size:15px;color:rgba(255,255,255,.6);margin:0 0 24px}
+.rd-cm__ctx{display:none;align-items:center;gap:10px;margin:-8px 0 24px;padding:8px 14px;background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.25);font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFD60A;width:fit-content}
+.rd-cm__ctx.on{display:inline-flex}
+.rd-cm__cd{width:6px;height:6px;background:#FFD60A;border-radius:50%;animation:rdCmP 2s ease-in-out infinite}
+@keyframes rdCmP{0%,100%{opacity:1}50%{opacity:.5}}
+.rd-cm__f{display:flex;flex-direction:column;gap:18px}
+.rd-cm__r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rd-cm__l{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px}
+.rd-cm__i,.rd-cm__se,.rd-cm__t{width:100%;font-family:Barlow,sans-serif;font-size:15px;color:#F5F5F7;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);padding:13px 16px;outline:none;transition:border-color .3s,background-color .3s}
+.rd-cm__i:focus,.rd-cm__se:focus,.rd-cm__t:focus{border-color:rgba(255,214,10,.5);background:rgba(255,255,255,.05)}
+.rd-cm__t{resize:vertical;min-height:100px;font-family:Barlow,sans-serif}
+.rd-cm__se{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3e%3cpath fill='%23FFD60A' d='M6 8L0 0h12z'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 16px center;background-size:10px;padding-right:38px;cursor:pointer}
+.rd-cm__c{display:flex;align-items:flex-start;gap:12px;cursor:pointer;user-select:none}
+.rd-cm__c input{flex-shrink:0;width:18px;height:18px;accent-color:#FFD60A;margin:0}
+.rd-cm__c span{font-family:Barlow,sans-serif;font-size:13px;color:rgba(255,255,255,.6)}
+.rd-cm__c a{color:#FFD60A}
+.rd-cm__b{width:100%;padding:18px 32px;background:#FFD60A;color:#080809;font-family:"Big Shoulders Display","Big Shoulders",Impact,sans-serif;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;border:none;cursor:pointer;transition:all .3s}
+.rd-cm__b:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,214,10,.3)}
+.rd-cm__ok{text-align:center;padding:40px 0;display:none}
+.rd-cm.is-success .rd-cm__f,.rd-cm.is-success .rd-cm__h,.rd-cm.is-success .rd-cm__s,.rd-cm.is-success .rd-cm__ctx{display:none}
+.rd-cm.is-success .rd-cm__ok{display:block}
+.rd-cm__od{width:12px;height:12px;background:#FFD60A;border-radius:50%;margin:0 auto 24px;box-shadow:0 0 0 8px rgba(255,214,10,.1),0 0 0 16px rgba(255,214,10,.05);animation:rdCmP 2s ease-in-out infinite}
+.rd-cm__ot{font-family:"Big Shoulders Display","Big Shoulders",Impact,sans-serif!important;font-weight:900;font-size:56px;line-height:.9;color:#FFD60A;margin:0 0 16px}
+.rd-cm__op{font-family:Barlow,sans-serif;font-size:16px;color:rgba(255,255,255,.7);line-height:1.6;margin:0 0 32px}
+.rd-cm__ob{padding:14px 32px;background:transparent;color:#F5F5F7;border:1px solid rgba(255,255,255,.2);font-family:"Big Shoulders Display","Big Shoulders",Impact,sans-serif;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;transition:all .3s}
+.rd-cm__ob:hover{border-color:#FFD60A;color:#FFD60A}
+html.rd-cm-lock{overflow:hidden!important}
+body.rd-cm-lock{position:fixed!important;width:100%!important;overflow:hidden!important}
+@media(max-width:640px){.rd-cm__in{padding:48px 24px 32px}.rd-cm__r{grid-template-columns:1fr}.rd-cm__h{font-size:32px}.rd-cm__ot{font-size:42px}}
+</style>
+<div class="rd-cm" role="dialog" aria-modal="true" aria-hidden="true">
+ <div class="rd-cm__box">
+  <button type="button" class="rd-cm__x" aria-label="Chiudi">&#10005;</button>
+  <div class="rd-cm__in">
+   <h2 class="rd-cm__h">START A PROJECT</h2>
+   <p class="rd-cm__s">Compila il brief &mdash; ti ricontatteremo entro 48 ore.</p>
+   <form class="rd-cm__f" novalidate>
+    <div class="rd-cm__r">
+     <div><label class="rd-cm__l">Nome e cognome *</label><input class="rd-cm__i" type="text" name="name" required></div>
+     <div><label class="rd-cm__l">Email *</label><input class="rd-cm__i" type="email" name="email" required></div>
+    </div>
+    <div class="rd-cm__r">
+     <div><label class="rd-cm__l">Azienda / Brand</label><input class="rd-cm__i" type="text" name="company"></div>
+     <div><label class="rd-cm__l">Tipo di progetto *</label><select class="rd-cm__se" name="projectType" required><option value="" disabled selected>Seleziona</option><option>Campaign Films</option><option>Branded Content</option><option>Photography</option><option>AI Production</option><option>Motion</option><option>Events &amp; Live</option><option>Altro</option></select></div>
+    </div>
+    <div><label class="rd-cm__l">Raccontaci il progetto *</label><textarea class="rd-cm__t" name="message" rows="4" required></textarea></div>
+    <label class="rd-cm__c"><input type="checkbox" name="privacy" required><span>Accetto la <a href="/privacy">Privacy Policy</a></span></label>
+    <button class="rd-cm__b" type="submit">INVIA IL BRIEF &rarr;</button>
+   </form>
+   <div class="rd-cm__ok">
+    <div class="rd-cm__od"></div>
+    <h3 class="rd-cm__ot">GRAZIE.</h3>
+    <p class="rd-cm__op">Abbiamo ricevuto il tuo brief.<br>Ti ricontatteremo entro 48 ore con pensieri concreti.</p>
+    <button type="button" class="rd-cm__ob">CHIUDI</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+  var cm=document.querySelector(".rd-cm"); cm.classList.add("is-open");
+  var sel=cm.querySelector(".rd-cm__se"); if(sel)for(var i=0;i<sel.options.length;i++){if(sel.options[i].text==="Photography"){sel.selectedIndex=i;break;}}
+</script>
+</body></html>

@@ -2,261 +2,236 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Modal "Start a project" su Webflow con form nativo, che registra a ogni submission l'etichetta leggibile della pagina di provenienza, recapitando i lead via email e in un Google Sheet.
+**Goal:** Agganciare l'invio reale del modal contatti esistente a un webhook Make che scrive su Google Sheets e manda email, includendo l'etichetta leggibile della pagina di provenienza.
 
-**Architecture:** Modal = Component globale Webflow con form nativo + campo nascosto `Provenienza`. Uno script site-wide valorizza quel campo con l'etichetta della pagina corrente (CMS field per i progetti, variabile per le pagine statiche, fallback `document.title`). Output: email nativa Webflow + Make → Google Sheets.
+**Architecture:** Il modal custom esistente (`webflow-paste/contact-modal.html`, HTML+CSS+JS in base64) viene patchato nel solo handler di submit: raccoglie i campi + `provenienza` (risolta da `#rd-page-source` → `window.RD_SOURCE` → `document.title`) e fa `fetch` POST a un webhook Make. Lo scenario Make aggiunge una riga su Sheets e invia l'email. Le pagine espongono l'etichetta via `window.RD_SOURCE` (statiche) o `#rd-page-source` con campo CMS (progetti).
 
-**Tech Stack:** Webflow Designer (Components, Interactions IX2, Forms nativi), JavaScript embed, Make (Integromat), Google Sheets.
+**Tech Stack:** JavaScript (modal embed), Node.js (script di patch del base64), Make (Custom Webhook + Google Sheets + Email), Webflow Page custom code.
 
-**Spec:** [docs/superpowers/specs/2026-05-24-webflow-contact-modal-lead-source-design.md](../specs/2026-05-24-webflow-contact-modal-lead-source-design.md)
+**Spec:** [../specs/2026-05-24-webflow-contact-modal-lead-source-design.md](../specs/2026-05-24-webflow-contact-modal-lead-source-design.md)
 
-**Nota:** quasi tutti i passi sono configurazione GUI in Webflow/Make. Le "verifiche" sostituiscono i test automatici. L'unico artefatto in repo è `webflow-paste/lead-source.js` (già creato).
+**Nota:** il modal e le pagine esistono già; il prefill servizio (`data-rd-service`) è già implementato. Si modifica solo il submit + si configura Make + si aggiungono le etichette di provenienza.
 
 ---
 
-### Task 1: Definire la mappa etichette pagine
+### Task 1: Creare lo scenario Make e ottenere l'URL del webhook
+
+**Files:** nessuno (Make + Google Sheets).
+
+- [ ] **Step 1: Preparare il Google Sheet**
+
+Crea un foglio con intestazioni in riga 1: `Timestamp`, `Nome`, `Email`, `Azienda`, `Tipo progetto`, `Messaggio`, `Privacy`, `Provenienza`, `Page URL`, `Stato`, `Note`.
+
+- [ ] **Step 2: Creare lo scenario con trigger Custom Webhook**
+
+Make → Create a new scenario → primo modulo **Webhooks → Custom webhook** → Add → nominalo `reactivedots-lead`. Copia l'**URL del webhook** generato (servirà nel Task 2).
+
+- [ ] **Step 3: Aggiungere Google Sheets → Add a Row**
+
+Secondo modulo **Google Sheets → Add a Row**: connetti l'account, seleziona il foglio dello Step 1, mappa:
+`Timestamp ← submittedAt`, `Nome ← name`, `Email ← email`, `Azienda ← company`,
+`Tipo progetto ← projectType`, `Messaggio ← message`, `Privacy ← privacy`,
+`Provenienza ← provenienza`, `Page URL ← pageUrl`.
+
+- [ ] **Step 4: Aggiungere il modulo Email**
+
+Terzo modulo **Email → Send an email** (o Gmail → Send): destinatario = indirizzo studio.
+Oggetto: `Nuovo brief — {{provenienza}}`. Corpo con tutti i campi, incluso `Provenienza`.
+
+- [ ] **Step 5: Determinare la struttura dati del webhook**
+
+Tieni lo scenario in attesa ("Determine data structure" / Run once), così il Task 4 può
+inviare un payload di prova e Make rileva i campi. Non attivare ancora lo scenario in ON.
+
+---
+
+### Task 2: Patchare il submit handler del modal
 
 **Files:**
-- Modify: `docs/superpowers/specs/2026-05-24-webflow-contact-modal-lead-source-design.md` (tabella etichette)
+- Create: `scripts/patch-contact-modal.cjs`
+- Modify: `webflow-paste/contact-modal.html` (variabile base64 `B64`)
 
-- [ ] **Step 1: Elencare le pagine reali del progetto Webflow**
+- [ ] **Step 1: Scrivere lo script di patch**
 
-In Webflow → pannello Pages. Annotare ogni pagina statica pubblicata e il suo slug/URL.
+Crea `scripts/patch-contact-modal.cjs`. Decodifica il base64, sostituisce l'handler di submit
+demo con la versione che fa POST a Make, re-encoda e riscrive la `B64` nel file HTML.
 
-- [ ] **Step 2: Assegnare un'etichetta leggibile a ciascuna**
+```js
+const fs = require('fs');
+const path = require('path');
 
-Compilare la tabella sostituendo gli URL indicativi con quelli reali. Esempio:
+const FILE = path.join(__dirname, '..', 'webflow-paste', 'contact-modal.html');
+const html = fs.readFileSync(FILE, 'utf8');
 
-| Pagina | URL | Etichetta `RD_SOURCE` |
-|---|---|---|
-| Home | `/` | `Home` |
-| Servizi | `/servizi` | `Servizi` |
-| Chi siamo | `/chi-siamo` | `Chi siamo` |
-| Lavori | `/lavori` | `Lavori` |
-| Progetto (CMS) | `/progetti/{slug}` | `Progetto — {Nome}` (auto) |
+const b64Match = html.match(/var B64 = "([^"]+)";/);
+if (!b64Match) throw new Error('B64 non trovato');
+let raw = Buffer.from(b64Match[1], 'base64').toString('utf8');
+
+const OLD = `form.addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!form.checkValidity()){form.reportValidity();return;}
+ cm.classList.add('is-success');
+});`;
+
+const NEW = `var MAKE_WEBHOOK_URL='REPLACE_WITH_MAKE_WEBHOOK_URL';
+function resolveSource(){
+ var el=document.getElementById('rd-page-source');
+ if(el&&el.textContent.trim())return el.textContent.trim();
+ if(window.RD_SOURCE)return String(window.RD_SOURCE);
+ return document.title;
+}
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!form.checkValidity()){form.reportValidity();return;}
+ var btn=form.querySelector('.rd-cm__b');if(btn&&btn.disabled)return;
+ var label=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='INVIO…';}
+ var fd=new FormData(form);
+ var payload={
+  name:fd.get('name')||'',email:fd.get('email')||'',company:fd.get('company')||'',
+  projectType:fd.get('projectType')||'',message:fd.get('message')||'',
+  privacy:fd.get('privacy')?'Sì':'No',provenienza:resolveSource(),
+  pageUrl:location.href,submittedAt:new Date().toISOString()
+ };
+ fetch(MAKE_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);cm.classList.add('is-success');})
+  .catch(function(){if(btn){btn.disabled=false;btn.textContent=label;}alert('Invio non riuscito. Riprova o scrivici a hello@reactivedots.com');});
+});`;
+
+if (raw.indexOf(OLD) === -1) throw new Error('Handler di submit demo non trovato — già patchato?');
+raw = raw.replace(OLD, NEW);
+
+const newB64 = Buffer.from(raw, 'utf8').toString('base64');
+fs.writeFileSync(FILE, html.replace(/var B64 = "[^"]+";/, 'var B64 = "' + newB64 + '";'));
+console.log('OK — contact-modal.html patchato (' + raw.length + ' char)');
+```
+
+- [ ] **Step 2: Eseguire e verificare il fallimento se già patchato**
+
+Run: `node scripts/patch-contact-modal.cjs`
+Expected: `OK — contact-modal.html patchato (...)`. Una seconda esecuzione deve dare
+`Error: Handler di submit demo non trovato — già patchato?` (idempotenza protetta).
+
+- [ ] **Step 3: Verificare il contenuto decodificato**
+
+Run:
+```bash
+node -e "const fs=require('fs');const h=fs.readFileSync('webflow-paste/contact-modal.html','utf8');const b=h.match(/var B64 = \"([^\"]+)\"/)[1];const r=Buffer.from(b,'base64').toString('utf8');console.log(r.includes('MAKE_WEBHOOK_URL')&&r.includes('resolveSource')&&r.includes('FormData')?'PATCH OK':'PATCH MANCANTE');"
+```
+Expected: `PATCH OK`
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add scripts/patch-contact-modal.cjs webflow-paste/contact-modal.html
+git commit -m "feat(modal): submit reale verso webhook Make + provenienza"
+```
+
+---
+
+### Task 3: Inserire l'URL del webhook e ripubblicare il modal
+
+**Files:**
+- Modify: `webflow-paste/contact-modal.html` (placeholder URL)
+
+- [ ] **Step 1: Sostituire il placeholder con l'URL reale**
+
+Apri `webflow-paste/contact-modal.html` nel browser, ma prima sostituisci nel base64 il
+placeholder. Modo semplice: rilancia lo script di patch dopo aver impostato l'URL — oppure
+crea `scripts/set-webhook-url.cjs` analogo che fa `raw.replace('REPLACE_WITH_MAKE_WEBHOOK_URL', '<URL>')`
+e ri-encoda. Incolla l'URL del Task 1 Step 2.
+
+```js
+// scripts/set-webhook-url.cjs — uso: node scripts/set-webhook-url.cjs "https://hook.eu2.make.com/xxxx"
+const fs=require('fs'),path=require('path');
+const url=process.argv[2];if(!url)throw new Error('Passa l\\'URL del webhook');
+const FILE=path.join(__dirname,'..','webflow-paste','contact-modal.html');
+const html=fs.readFileSync(FILE,'utf8');
+let raw=Buffer.from(html.match(/var B64 = "([^"]+)";/)[1],'base64').toString('utf8');
+if(raw.indexOf('REPLACE_WITH_MAKE_WEBHOOK_URL')===-1)throw new Error('Placeholder non trovato');
+raw=raw.replace('REPLACE_WITH_MAKE_WEBHOOK_URL',url);
+const b64=Buffer.from(raw,'utf8').toString('base64');
+fs.writeFileSync(FILE,html.replace(/var B64 = "[^"]+";/,'var B64 = "'+b64+'";'));
+console.log('OK — URL webhook impostato');
+```
+
+Run: `node scripts/set-webhook-url.cjs "https://hook.eu2.make.com/XXXX"`
+Expected: `OK — URL webhook impostato`
+
+- [ ] **Step 2: Copiare e incollare in Webflow**
+
+Apri `webflow-paste/contact-modal.html` nel browser → "Copia Codice". In Webflow, su ogni
+pagina con CTA (Home, Services template, Projects listing, Project template):
+Page Settings → Custom Code → **Before `</body>` tag** → sostituisci il vecchio blocco modal
+con quello copiato. Salva.
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add docs/superpowers/specs/2026-05-24-webflow-contact-modal-lead-source-design.md
-git commit -m "docs: finalizza mappa etichette pagine per lead source"
+git add webflow-paste/contact-modal.html scripts/set-webhook-url.cjs
+git commit -m "chore(modal): imposta URL webhook Make"
 ```
 
 ---
 
-### Task 2: Costruire il modal + form nativo in Webflow
+### Task 4: Etichette di provenienza per pagina
 
-**Files:** nessuno (Webflow Designer).
+**Files:** nessuno (Webflow Page custom code + canvas).
 
-- [ ] **Step 1: Creare la struttura del modal**
+- [ ] **Step 1: Finalizzare la mappa etichette**
 
-Aggiungi in cima al `<body>` di una pagina (es. Home): un `Div Block` `modal-overlay` (`position: fixed`, `inset: 0`, sfondo `rgba(8,8,9,0.8)`, `display: none`, z-index alto) contenente un `Div Block` `modal-panel` (max-width ~720px, sfondo `#111113`, padding, scroll interno) + un `Link/Button` `modal-close` ("✕").
+In Webflow → Pages, elenca le pagine reali e assegna l'etichetta (vedi tabella nello spec).
 
-- [ ] **Step 2: Inserire un Form nativo dentro il pannello**
+- [ ] **Step 2: Pagine statiche — variabile RD_SOURCE**
 
-Trascina un elemento **Form Block** dentro `modal-panel`. Dentro il `Form` aggiungi i campi (ognuno con il suo **Name**, visibile in email/Make):
-
-| Campo | Tipo elemento | Name | Required |
-|---|---|---|---|
-| Nome e cognome | Text Input | `Nome` | sì |
-| Email | Email Input | `Email` | sì |
-| Azienda / Brand | Text Input | `Azienda` | no |
-| Tipo di progetto | Select | `Tipo progetto` | sì |
-| Racconta il progetto | Textarea | `Messaggio` | sì |
-| Allegato | File Upload | `Allegato` | no |
-| Privacy | Checkbox | `Privacy` | sì |
-
-Opzioni del Select (`Tipo progetto`): Campaign Films, Branded Content, Photography, AI Production, Motion, Events & Live, Altro.
-
-- [ ] **Step 3: Aggiungere il campo nascosto `Provenienza`**
-
-Dentro il Form aggiungi un **Text Input**, impostalo a `display: none`, **Name = `Provenienza`**, e in Settings → **Custom attributes** aggiungi `data-rd-source` = (valore vuoto). Questo è il campo che lo script popolerà.
-
-- [ ] **Step 4: Personalizzare success/error state**
-
-Seleziona il blocco **Success Message** del form e scrivici il messaggio "GRAZIE — Abbiamo ricevuto il tuo brief. Ti ricontatteremo entro 48 ore." (Webflow lo mostra in automatico al submit andato a buon fine.)
-
-- [ ] **Step 5: Verifica**
-
-In Preview Webflow: il pannello modale mostra tutti i campi; il Select ha le opzioni; il campo `Provenienza` è invisibile ma presente nel DOM (ispeziona: `<input ... name="Provenienza" data-rd-source>`).
-
----
-
-### Task 3: Aprire/chiudere il modal (Interactions + Esc + scroll lock)
-
-**Files:** nessuno (Webflow Designer + 1 embed).
-
-- [ ] **Step 1: Interaction di apertura**
-
-Seleziona ogni bottone trigger ("Start a project" in navbar, hero, footer, sezione servizi). Interactions → on **click** → azione *Set `modal-overlay` → display: flex* + fade/opacity da 0 a 1 (200ms).
-
-- [ ] **Step 2: Interaction di chiusura**
-
-Su `modal-close` e su `modal-overlay` (click sullo sfondo): on **click** → *Set `modal-overlay` → display: none*. Per non chiudere cliccando dentro il pannello, su `modal-panel` aggiungi un'interaction click vuota che ferma la propagazione, oppure gestiscila con `stopPropagation` nello script dello Step 4.
-
-- [ ] **Step 3: Verifica apertura/chiusura**
-
-Preview: ogni bottone apre il modal; ✕ e click sullo sfondo lo chiudono; click dentro il pannello NON chiude.
-
-- [ ] **Step 4: Embed Esc + blocco scroll**
-
-Aggiungi un **Embed** nel pannello (o nel footer code del progetto) con:
-
-```html
-<script>
-(function () {
-  var overlay = document.querySelector('.modal-overlay');
-  if (!overlay) return;
-  var panel = overlay.querySelector('.modal-panel');
-  function open() { document.body.style.overflow = 'hidden'; }
-  function close() { overlay.style.display = 'none'; document.body.style.overflow = ''; }
-  // i trigger usano già le Interactions per mostrare l'overlay: agganciamo il lock
-  document.querySelectorAll('[data-open-modal], .open-modal').forEach(function (b) {
-    b.addEventListener('click', open);
-  });
-  overlay.addEventListener('click', close);
-  if (panel) panel.addEventListener('click', function (e) { e.stopPropagation(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && overlay.style.display !== 'none') close();
-  });
-})();
-</script>
-```
-
-Aggiungi la classe `open-modal` (o l'attributo `data-open-modal`) ai bottoni trigger perché lo script applichi il blocco scroll.
-
-- [ ] **Step 5: Verifica**
-
-Preview: all'apertura la pagina dietro non scrolla; Esc chiude; alla chiusura lo scroll torna.
-
----
-
-### Task 4: Trasformare il modal in Component globale
-
-**Files:** nessuno (Webflow Designer).
-
-- [ ] **Step 1: Creare il Component**
-
-Seleziona `modal-overlay` → click destro → **Create Component**. Nominalo `Contact Modal`.
-
-- [ ] **Step 2: Inserirlo su tutte le pagine**
-
-Aggiungi l'istanza del Component `Contact Modal` su ogni pagina (Home, Servizi, Chi siamo, Lavori, Contatti) e sulla **pagina template CMS** dei progetti. Verifica che i bottoni trigger di ogni pagina aprano il modal.
-
-- [ ] **Step 3: Verifica**
-
-Preview di 3 pagine diverse: il modal si apre e il form è identico ovunque.
-
----
-
-### Task 5: Sorgente etichetta — pagina template CMS progetti
-
-**Files:** nessuno (Webflow Designer).
-
-- [ ] **Step 1: Aggiungere l'elemento nascosto con campo dinamico**
-
-Sulla **pagina template** della Collection progetti, aggiungi un **Div Block** con ID `rd-page-source`, impostato `display: none`. Dentro, inserisci un testo e **lega il campo CMS** del nome progetto, anteponendo `Progetto — `. Risultato renderizzato: `Progetto — Nike Campaign`.
-
-- [ ] **Step 2: Verifica**
-
-Preview di una voce CMS: ispeziona il DOM → `<div id="rd-page-source" style="display:none">Progetto — {nome reale}</div>`.
-
----
-
-### Task 6: Sorgente etichetta — pagine statiche
-
-**Files:** nessuno (Webflow Designer, una riga per pagina).
-
-- [ ] **Step 1: Aggiungere la variabile per ogni pagina statica**
-
-Su ciascuna pagina statica: Page Settings → **Inside <head> tag** (o un Embed in cima), incolla (usando l'etichetta dalla tabella del Task 1):
+Su ogni pagina statica: Page Settings → Custom Code → **Inside `<head>` tag**:
 
 ```html
 <script>window.RD_SOURCE = "Home";</script>
 ```
 
-Cambia `"Home"` con l'etichetta della pagina specifica (es. `"Servizi"`, `"Chi siamo"`).
+Sostituisci `"Home"` con l'etichetta della pagina (es. `"Servizi"`, `"Chi siamo"`, `"Lavori"`).
 
-- [ ] **Step 2: Verifica**
+- [ ] **Step 3: Pagina template progetti (CMS) — elemento nascosto**
 
-Preview di 2 pagine statiche: in console `window.RD_SOURCE` restituisce l'etichetta giusta.
+Sulla pagina template della Collection progetti, aggiungi sul canvas un **Div Block** con
+ID `rd-page-source`, `display: none`, contenente un testo con `Progetto — ` + il **campo CMS**
+del nome progetto legato come testo. Render: `Progetto — Nike Campaign`.
 
----
+- [ ] **Step 4: Verifica (sito pubblicato)**
 
-### Task 7: Script di tracking site-wide
-
-**Files:**
-- Use: `webflow-paste/lead-source.js` (già creato in repo)
-
-- [ ] **Step 1: Incollare lo script nel footer code del progetto**
-
-Webflow → Project Settings → **Custom Code** → **Footer Code**. Incolla il contenuto di `webflow-paste/lead-source.js` avvolto in `<script>...</script>`.
-
-- [ ] **Step 2: Pubblicare**
-
-Publish del sito (lo script gira solo sul sito pubblicato, non in Designer).
-
-- [ ] **Step 3: Verifica popolamento campo**
-
-Sul sito pubblicato, apri il modal su una pagina statica, ispeziona il campo nascosto: `value` = etichetta della pagina. Ripeti su una pagina progetto: `value` = `Progetto — {nome}`.
+Publish. In console su una pagina statica: `window.RD_SOURCE` → etichetta giusta.
+Su una pagina progetto: `document.getElementById('rd-page-source').textContent` → `Progetto — {nome}`.
 
 ---
 
-### Task 8: Email di notifica nativa
-
-**Files:** nessuno (Webflow Forms settings).
-
-- [ ] **Step 1: Impostare l'email destinataria**
-
-Webflow → Project Settings → **Forms** → **Form notification email**: inserisci l'indirizzo dello studio. (Opzionale: notifica per-form via Form settings.)
-
-- [ ] **Step 2: Verifica**
-
-Submission di prova → arriva l'email con tutti i campi, **incluso `Provenienza`** con l'etichetta corretta.
-
----
-
-### Task 9: Make → Google Sheets
-
-**Files:** nessuno (Make + Google Sheets).
-
-- [ ] **Step 1: Preparare il foglio**
-
-Crea un Google Sheet con intestazioni: `Timestamp`, `Nome`, `Email`, `Azienda`, `Tipo progetto`, `Messaggio`, `Allegato`, `Provenienza`, `Stato`, `Note`.
-
-- [ ] **Step 2: Creare lo scenario Make**
-
-Make → nuovo scenario → modulo trigger **Webflow → Watch Form Submissions** (connetti l'account Webflow, seleziona sito + form). Aggiungi modulo **Google Sheets → Add a Row** (connetti account, seleziona il foglio).
-
-- [ ] **Step 3: Mappare i campi**
-
-Mappa ogni campo della submission sulla colonna corrispondente; in particolare `Provenienza` → colonna `Provenienza`. Per `Allegato` mappa l'URL del file fornito da Webflow.
-
-- [ ] **Step 4: Attivare e verificare**
-
-Attiva lo scenario (ON). Submission di prova → compare una nuova riga nel foglio con `Provenienza` corretta.
-
----
-
-### Task 10: Verifica end-to-end
+### Task 5: Attivare Make e verifica end-to-end
 
 **Files:** nessuno.
 
-- [ ] **Step 1: Test dalle 3 tipologie di pagina**
+- [ ] **Step 1: Invio di prova per la struttura dati**
 
-Sul sito pubblicato invia un brief da: (a) Home, (b) una pagina Servizi, (c) una pagina progetto.
+Con lo scenario Make in "Run once", invia un brief di prova dalla Home del sito pubblicato.
+Make riceve il payload e rileva i campi. Completa le mappature Sheets/Email rimaste.
 
-- [ ] **Step 2: Verifica output doppio**
+- [ ] **Step 2: Attivare lo scenario**
 
-Per ciascun invio controlla che SIA l'email SIA la riga del foglio riportino l'etichetta giusta:
+Imposta lo scenario Make su **ON** (scheduling immediate).
+
+- [ ] **Step 3: Test dalle 3 tipologie di pagina**
+
+Invia un brief da: (a) Home, (b) una pagina Servizi, (c) una pagina progetto. Per ciascuno
+verifica che SIA l'email SIA la riga del foglio riportino `Provenienza`:
 - Home → `Home`
 - Servizi → etichetta servizio
 - Progetto → `Progetto — {nome reale dal CMS}`
 
-- [ ] **Step 3: Verifica fallback**
+- [ ] **Step 4: Verifica fallback ed errori**
 
-Apri il modal su una pagina senza embed `RD_SOURCE` e senza `#rd-page-source` → la submission arriva con `document.title` (campo non vuoto), e il form funziona.
+- Pagina senza `RD_SOURCE`/`#rd-page-source` → arriva `document.title` (non vuoto).
+- Spegni temporaneamente lo scenario Make e invia → il modal mostra l'alert d'errore e
+  NON il success; riattiva lo scenario.
 
-- [ ] **Step 4: Verifica UX modal**
+- [ ] **Step 5: Verifica UX invariata**
 
-Apertura da tutti i trigger, blocco scroll, chiusura Esc/overlay/✕, success state "GRAZIE" visibile dopo l'invio.
+Apertura da tutti i CTA, prefill servizio (`data-rd-service`), scroll lock, Esc, success
+"GRAZIE", nessun doppio invio (bottone disabilitato durante l'invio).

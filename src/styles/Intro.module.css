@@ -1,0 +1,56 @@
+/* ════════════════════════════════════════
+   INTRO — fullscreen entrance overlay
+   The GIF plays on a solid dark backdrop (no transparency / blend), then the
+   overlay lifts to reveal the hero.
+   ════════════════════════════════════════ */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* no backdrop — the GIF's own transparent mask (the lens) and letterbox
+     reveal the live site behind it */
+  background: transparent;
+  pointer-events: none;
+  opacity: 1;
+  /* lift to reveal — kept short so the overlay unmounts before the GIF loops */
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.leaving {
+  opacity: 0;
+}
+
+.gif {
+  width: 100%;
+  height: 100%;
+  /* Narrow viewports (portrait phones, 4:3 tablets): `contain` keeps the whole
+     wordmark visible — the transparent letterbox shows the hero behind. */
+  object-fit: contain;
+}
+
+/* Lottie eye: solid black stage behind the canvas so nothing of the hero flashes
+   through before the (heavy) clip paints. The eye's own frames are black too
+   (≈ page #080809), so the seam is invisible. */
+.lottieStage {
+  background: var(--black);
+}
+
+.gif canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Wide screens (desktop, ~16:10 and wider): fill the full viewport height with
+   `cover`. The clip's aspect (16:9) is close to the screen's, so the horizontal
+   crop is minimal and the centred wordmark stays intact. */
+@media (min-aspect-ratio: 3 / 2) {
+  .gif {
+    object-fit: cover;
+  }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Service Template / 08 Related Projects</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<h1>Service Template — 08 Related Projects</h1>
+<p class="desc">Griglia statica 2×2 di card <strong>16:9 visibili</strong> in Designer (facili da editare + bindare al CMS). Il JS nel <code>service-global-embed</code> rileva la griglia al runtime e la trasforma in uno <strong>slider cinematic</strong>: card attiva 16:9 al centro, laterali 9:16, morphing fluido. Se disabiliti il JS, resta una griglia normale — zero dipendenze strutturali.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON dopo la sezione FAQ.</div>
+<div class="step"><strong>2.</strong> In Designer vedrai 4 card 16:9 in griglia 2×2. Puoi editarle direttamente.</div>
+<div class="step"><strong>3.</strong> (CMS) Elimina 3 card, wrappa la rimanente in Collection List (<code>Projects</code>), binda href/img/tag/title. Il JS funziona identico con CMS.</div>
+<div class="step"><strong>4.</strong> Live, il <code>service-global-embed</code> converte <code>rd-s-related-grid</code> in slider: stage + track + arrows + dots creati runtime.</div>
+
+<div class="section">
+  <h3>Related — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('relJSON', this)">Copia Related</button>
+</div>
+
+<div class="note">
+  <strong>Come funziona il runtime upgrade</strong>:
+  <ul>
+    <li>JS query <code>.rd-s-related-grid</code> → se trovato, inizia l'upgrade</li>
+    <li>Crea wrapper <code>.rd-s-related-stage</code> (con fade laterali) e <code>.rd-s-related-track</code></li>
+    <li>Sposta tutte le <code>.rd-s-related-card</code> dentro il track</li>
+    <li>Nasconde la vecchia <code>.rd-s-related-grid</code> (display: none)</li>
+    <li>Crea controls (frecce + dots) inseriti tra stage e CTA finale</li>
+    <li>Triplica le card per loop seamless</li>
+    <li>Applica dimensions (active 16:9, side 9:16) + transizione <code>width + opacity 900ms</code></li>
+  </ul>
+
+  <br><strong>Fallback</strong>: se il JS fallisce (es. CSP, blocked) o durante preview in Designer, resta la griglia 16:9 — user experience degradata ma funzionale.
+</div>
+
+<script>
+var relJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "s8-sec", "tag": "section", "classes": ["s-s8-sec"], "children": ["s8-inner"], "type": "Block", "data": { "tag": "section", "text": false } },
+      { "_id": "s8-inner", "tag": "div", "classes": ["s-s8-inner"], "children": ["s8-header","s8-grid","s8-cta-wrap"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "s8-header", "tag": "div", "classes": ["s-s8-header"], "children": ["s8-tag","s8-h","s8-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-tag", "tag": "p", "classes": ["s-s8-tag"], "children": ["s8-tag-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s8-tag-t", "text": true, "v": "SELECTED WORK" },
+      { "_id": "s8-h", "tag": "h2", "classes": ["s-s8-heading"], "children": ["s8-h-t"], "type": "Heading", "data": { "tag": "h2", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s8-h-t", "text": true, "v": "Progetti correlati" },
+      { "_id": "s8-sub", "tag": "p", "classes": ["s-s8-subtitle"], "children": ["s8-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s8-sub-t", "text": true, "v": "Alcuni dei progetti pi\u00f9 recenti che abbiamo firmato in questo ambito. Ogni lavoro \u00e8 una storia diversa, un brief diverso, un risultato concreto." },
+
+      { "_id": "s8-grid", "tag": "div", "classes": ["s-s8-grid"], "children": ["s8-c1","s8-c2","s8-c3","s8-c4"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "s8-c1", "tag": "a", "classes": ["s-s8-card"], "children": ["s8-c1-img","s8-c1-ov","s8-c1-ct"], "type": "Link", "data": { "link": { "url": "/progetti/slug-1" }, "tag": "a", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s8-c1-img", "tag": "img", "classes": ["s-s8-card-img"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/1600x900/111113/444.png&text=PROJECT+01", "alt": "Project 01", "loading": "lazy" } } },
+      { "_id": "s8-c1-ov", "tag": "div", "classes": ["s-s8-card-ov"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-c1-ct", "tag": "div", "classes": ["s-s8-card-ct"], "children": ["s8-c1-tag","s8-c1-title","s8-c1-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-c1-tag", "tag": "span", "classes": ["s-s8-card-tag"], "children": ["s8-c1-tag-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s8-c1-tag-t", "text": true, "v": "SPOT" },
+      { "_id": "s8-c1-title", "tag": "h3", "classes": ["s-s8-card-title"], "children": ["s8-c1-title-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "s8-c1-title-t", "text": true, "v": "PROJECT NAME 01" },
+      { "_id": "s8-c1-cta", "tag": "span", "classes": ["s-s8-card-cta"], "children": ["s8-c1-cta-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s8-c1-cta-t", "text": true, "v": "Vedi progetto \u2192" },
+
+      { "_id": "s8-c2", "tag": "a", "classes": ["s-s8-card"], "children": ["s8-c2-img","s8-c2-ov","s8-c2-ct"], "type": "Link", "data": { "link": { "url": "/progetti/slug-2" }, "tag": "a", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s8-c2-img", "tag": "img", "classes": ["s-s8-card-img"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/1600x900/111113/444.png&text=PROJECT+02", "alt": "Project 02", "loading": "lazy" } } },
+      { "_id": "s8-c2-ov", "tag": "div", "classes": ["s-s8-card-ov"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-c2-ct", "tag": "div", "classes": ["s-s8-card-ct"], "children": ["s8-c2-tag","s8-c2-title","s8-c2-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-c2-tag", "tag": "span", "classes": ["s-s8-card-tag"], "children": ["s8-c2-tag-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s8-c2-tag-t", "text": true, "v": "BRAND FILM" },
+      { "_id": "s8-c2-title", "tag": "h3", "classes": ["s-s8-card-title"], "children": ["s8-c2-title-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "s8-c2-title-t", "text": true, "v": "PROJECT NAME 02" },
+      { "_id": "s8-c2-cta", "tag": "span", "classes": ["s-s8-card-cta"], "children": ["s8-c2-cta-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s8-c2-cta-t", "text": true, "v": "Vedi progetto \u2192" },
+
+      { "_id": "s8-c3", "tag": "a", "classes": ["s-s8-card"], "children": ["s8-c3-img","s8-c3-ov","s8-c3-ct"], "type": "Link", "data": { "link": { "url": "/progetti/slug-3" }, "tag": "a", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s8-c3-img", "tag": "img", "classes": ["s-s8-card-img"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/1600x900/111113/444.png&text=PROJECT+03", "alt": "Project 03", "loading": "lazy" } } },
+      { "_id": "s8-c3-ov", "tag": "div", "classes": ["s-s8-card-ov"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-c3-ct", "tag": "div", "classes": ["s-s8-card-ct"], "children": ["s8-c3-tag","s8-c3-title","s8-c3-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-c3-tag", "tag": "span", "classes": ["s-s8-card-tag"], "children": ["s8-c3-tag-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s8-c3-tag-t", "text": true, "v": "CONTENT" },
+      { "_id": "s8-c3-title", "tag": "h3", "classes": ["s-s8-card-title"], "children": ["s8-c3-title-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "s8-c3-title-t", "text": true, "v": "PROJECT NAME 03" },
+      { "_id": "s8-c3-cta", "tag": "span", "classes": ["s-s8-card-cta"], "children": ["s8-c3-cta-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s8-c3-cta-t", "text": true, "v": "Vedi progetto \u2192" },
+
+      { "_id": "s8-c4", "tag": "a", "classes": ["s-s8-card"], "children": ["s8-c4-img","s8-c4-ov","s8-c4-ct"], "type": "Link", "data": { "link": { "url": "/progetti/slug-4" }, "tag": "a", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s8-c4-img", "tag": "img", "classes": ["s-s8-card-img"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/1600x900/111113/444.png&text=PROJECT+04", "alt": "Project 04", "loading": "lazy" } } },
+      { "_id": "s8-c4-ov", "tag": "div", "classes": ["s-s8-card-ov"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-c4-ct", "tag": "div", "classes": ["s-s8-card-ct"], "children": ["s8-c4-tag","s8-c4-title","s8-c4-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-c4-tag", "tag": "span", "classes": ["s-s8-card-tag"], "children": ["s8-c4-tag-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s8-c4-tag-t", "text": true, "v": "EVENT" },
+      { "_id": "s8-c4-title", "tag": "h3", "classes": ["s-s8-card-title"], "children": ["s8-c4-title-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "s8-c4-title-t", "text": true, "v": "PROJECT NAME 04" },
+      { "_id": "s8-c4-cta", "tag": "span", "classes": ["s-s8-card-cta"], "children": ["s8-c4-cta-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s8-c4-cta-t", "text": true, "v": "Vedi progetto \u2192" },
+
+      { "_id": "s8-cta-wrap", "tag": "div", "classes": ["s-s8-cta-wrap"], "children": ["s8-cta-a"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s8-cta-a", "tag": "a", "classes": ["s-s8-cta-link"], "children": ["s8-cta-a-t"], "type": "Link", "data": { "link": { "url": "/progetti" }, "tag": "a", "text": true } },
+      { "_id": "s8-cta-a-t", "text": true, "v": "Vedi tutti i progetti \u2192" }
+    ],
+    "styles": [
+      { "_id": "s-s8-sec", "fake": false, "type": "class", "name": "rd-s-related", "namespace": "", "comb": "", "styleLess": "position: relative; padding: 120px 0; background-color: transparent; text-align: center;", "variants": { "medium": { "styleLess": "padding: 96px 0;" }, "small": { "styleLess": "padding: 72px 0;" }, "tiny": { "styleLess": "padding: 56px 0;" } }, "children": [], "selector": null },
+      { "_id": "s-s8-inner", "fake": false, "type": "class", "name": "rd-s-related-inner", "namespace": "", "comb": "", "styleLess": "max-width: 1200px; margin: 0 auto; padding: 0 32px;", "variants": { "small": { "styleLess": "padding: 0 20px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-s8-header", "fake": false, "type": "class", "name": "rd-s-related-header", "namespace": "", "comb": "", "styleLess": "text-align: center; max-width: 760px; margin: 0 auto 56px;", "variants": { "small": { "styleLess": "margin-bottom: 40px;" } }, "children": [], "selector": null },
+      { "_id": "s-s8-tag", "fake": false, "type": "class", "name": "rd-s-related-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #FFD60A; margin: 0 0 20px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s8-heading", "fake": false, "type": "class", "name": "rd-s-related-heading", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase; color: #F5F5F7; margin: 0;", "variants": { "medium": { "styleLess": "font-size: 56px;" }, "small": { "styleLess": "font-size: 40px;" }, "tiny": { "styleLess": "font-size: 32px;" } }, "children": [], "selector": null },
+      { "_id": "s-s8-subtitle", "fake": false, "type": "class", "name": "rd-s-related-subtitle", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.4); max-width: 600px; margin: 24px auto 0;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-s8-grid", "fake": false, "type": "class", "name": "rd-s-related-grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr; gap: 16px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-s8-card", "fake": false, "type": "class", "name": "rd-s-related-card", "namespace": "", "comb": "", "styleLess": "position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; text-decoration: none; background-color: #1A1A1D; cursor: pointer;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s8-card-img", "fake": false, "type": "class", "name": "rd-s-related-card__img", "namespace": "", "comb": "", "styleLess": "position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; object-fit: cover;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s8-card-ov", "fake": false, "type": "class", "name": "rd-s-related-card__ov", "namespace": "", "comb": "", "styleLess": "position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: linear-gradient(to top, rgba(8,8,9,0.92) 0%, rgba(8,8,9,0.5) 40%, rgba(8,8,9,0.1) 70%, transparent 100%); z-index: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s8-card-ct", "fake": false, "type": "class", "name": "rd-s-related-card__ct", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 28px; right: 28px; bottom: 28px; z-index: 2; color: #F5F5F7; text-align: left;", "variants": { "small": { "styleLess": "left: 20px; right: 20px; bottom: 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-s8-card-tag", "fake": false, "type": "class", "name": "rd-s-related-card__tag", "namespace": "", "comb": "", "styleLess": "display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: #FFD60A; margin: 0 0 10px; opacity: 0.85;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s8-card-title", "fake": false, "type": "class", "name": "rd-s-related-card__title", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 28px; line-height: 0.92; letter-spacing: 0.01em; text-transform: uppercase; color: #F5F5F7; margin: 0;", "variants": { "small": { "styleLess": "font-size: 22px;" } }, "children": [], "selector": null },
+      { "_id": "s-s8-card-cta", "fake": false, "type": "class", "name": "rd-s-related-card__cta", "namespace": "", "comb": "", "styleLess": "display: none;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-s8-cta-wrap", "fake": false, "type": "class", "name": "rd-s-related-cta-wrap", "namespace": "", "comb": "", "styleLess": "display: flex; justify-content: center; margin-top: 40px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s8-cta-link", "fake": false, "type": "class", "name": "rd-s-related-cta-link", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border-radius: 5px; background-color: rgba(255,255,255,0.06); border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-width: 1px; border-right-style: solid; border-right-color: rgba(255,255,255,0.08); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.08); border-left-width: 1px; border-left-style: solid; border-left-color: rgba(255,255,255,0.08); color: #F5F5F7; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.22em; text-decoration: none; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [], "ix1": [], "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": { "unlinkedSymbolCount": 0, "droppedLinks": 0, "dynBindRemovedCount": 0, "dynListBindRemovedCount": 0, "paginationRemovedCount": 0, "universalBindingsRemovedCount": 0 }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

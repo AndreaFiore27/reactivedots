@@ -1,0 +1,180 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  /* Extra bottom padding so the last card can fully scroll into view */
+  padding-bottom: 100px;
+}
+
+.card {
+  position: sticky;
+  width: 100%;
+  min-height: 300px;
+  display: flex;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+  /* Needed for sticky stacking to work */
+  margin-bottom: -20px;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cardHovered {
+  border-color: var(--giallo);
+  transform: scale(1.005);
+  box-shadow: 0 8px 40px rgba(255, 214, 10, 0.06);
+}
+
+.accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--giallo);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card:first-child .accent,
+.cardHovered .accent {
+  opacity: 1;
+}
+
+.content {
+  flex: 1;
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  color: var(--giallo);
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 48px);
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.88;
+  margin: 0;
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--silver);
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0;
+}
+
+.cta {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--giallo);
+  margin-top: 8px;
+  transition: letter-spacing 0.3s ease;
+}
+
+.cardHovered .cta {
+  letter-spacing: 0.3em;
+}
+
+.imageWrap {
+  flex: 0 0 45%;
+  position: relative;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardHovered .image {
+  transform: scale(1.04);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 8, 9, 0.7) 0%, rgba(8, 8, 9, 0.2) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .wrapper {
+    padding-bottom: 0;
+  }
+
+  .card {
+    position: relative;
+    top: 0 !important;
+    flex-direction: column;
+    min-height: auto;
+    margin-bottom: 16px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .cardVisible {
+    transform: none;
+  }
+
+  .content {
+    padding: 24px 20px;
+    order: 2;
+  }
+
+  .imageWrap {
+    flex: none;
+    height: 180px;
+    order: 1;
+  }
+
+  .imageOverlay {
+    background: linear-gradient(180deg, transparent 40%, rgba(8, 8, 9, 0.6) 100%);
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .accent {
+    opacity: 1;
+  }
+}

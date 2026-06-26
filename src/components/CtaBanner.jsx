@@ -8,13 +8,14 @@ export default function CtaBanner({ onCtaClick }) {
     <section className={styles.section}>
       <div className={styles.dotOverlay} />
       <div className={styles.inner} ref={ref}>
-        <span className={styles.tag} data-reveal="fade">PRONTO A PARTIRE?</span>
+        <span className={styles.tag} data-reveal="fade">FROM CONCEPT TO CONTENT</span>
         <h2 className={styles.heading} data-reveal>
-          LET'S MAKE IT<span className={styles.pulseDot}>●</span>
+          IDEAS ARE NOT ENOUGH.<br />
+          MAKE THEM REAL<span className={styles.pulseDot}>●</span>
         </h2>
         <p className={styles.subtitle} data-reveal="fade">
-          Hai un'idea, un brief, o anche solo un foglio bianco?<br />
-          Inizia da qui. Ti rispondiamo entro 48 ore con pensieri concreti.
+          Hai un progetto, un brief, o anche solo un'idea? Parliamone.<br />
+          Ti rispondiamo entro 48 ore con una proposta concreta.
         </p>
         <div className={styles.actions} data-reveal="fade">
           <a href="/#contatti" className={styles.btnPrimary} onClick={onCtaClick}>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Service Template / 04 Offer</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Service Template — 04 Offer (Cosa consegniamo)</h1>
+<p class="desc">Griglia 2 colonne con 6 deliverable. User edita copy in Designer o collega CMS.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON dopo Approach.</div>
+
+<div class="section">
+  <h3>Offer — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('offerJSON', this)">Copia Offer</button>
+</div>
+
+<script>
+var offerJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "s-s4-sec", "tag": "section", "classes": ["s-s4-sec"], "children": ["s-s4-inner"], "type": "Block", "data": { "tag": "section", "text": false } },
+      { "_id": "s-s4-inner", "tag": "div", "classes": ["s-rd-container"], "children": ["s-s4-header","s-s4-grid"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s-s4-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["s-s4-tag","s-s4-heading","s-s4-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s-s4-tag", "tag": "p", "classes": ["s-rd-tag"], "children": ["s-s4-tag-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s4-tag-t", "text": true, "v": "DELIVERABLES" },
+      { "_id": "s-s4-heading", "tag": "h2", "classes": ["s-rd-h2"], "children": ["s-s4-heading-t"], "type": "Heading", "data": { "tag": "h2", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s4-heading-t", "text": true, "v": "Cosa consegniamo" },
+      { "_id": "s-s4-sub", "tag": "p", "classes": ["s-rd-subtitle"], "children": ["s-s4-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s4-sub-t", "text": true, "v": "Zero ambiguita\u0300 su cosa riceverai. Format master pronti per ogni piattaforma, versioni adattate e tutti gli asset di supporto." },
+      { "_id": "s-s4-grid", "tag": "div", "classes": ["s-s4-grid"], "children": ["s4-i1","s4-i2","s4-i3","s4-i4","s4-i5","s4-i6"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "s4-i1", "tag": "div", "classes": ["s-s4-item"], "children": ["s4-i1-n","s4-i1-l"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s4-i1-n", "tag": "span", "classes": ["s-s4-num"], "children": ["s4-i1-n-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i1-n-t", "text": true, "v": "01" },
+      { "_id": "s4-i1-l", "tag": "span", "classes": ["s-s4-label"], "children": ["s4-i1-l-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i1-l-t", "text": true, "v": "Concept & script" },
+
+      { "_id": "s4-i2", "tag": "div", "classes": ["s-s4-item"], "children": ["s4-i2-n","s4-i2-l"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s4-i2-n", "tag": "span", "classes": ["s-s4-num"], "children": ["s4-i2-n-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i2-n-t", "text": true, "v": "02" },
+      { "_id": "s4-i2-l", "tag": "span", "classes": ["s-s4-label"], "children": ["s4-i2-l-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i2-l-t", "text": true, "v": "Shooting / production" },
+
+      { "_id": "s4-i3", "tag": "div", "classes": ["s-s4-item"], "children": ["s4-i3-n","s4-i3-l"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s4-i3-n", "tag": "span", "classes": ["s-s4-num"], "children": ["s4-i3-n-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i3-n-t", "text": true, "v": "03" },
+      { "_id": "s4-i3-l", "tag": "span", "classes": ["s-s4-label"], "children": ["s4-i3-l-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i3-l-t", "text": true, "v": "Post produzione completa" },
+
+      { "_id": "s4-i4", "tag": "div", "classes": ["s-s4-item"], "children": ["s4-i4-n","s4-i4-l"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s4-i4-n", "tag": "span", "classes": ["s-s4-num"], "children": ["s4-i4-n-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i4-n-t", "text": true, "v": "04" },
+      { "_id": "s4-i4-l", "tag": "span", "classes": ["s-s4-label"], "children": ["s4-i4-l-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i4-l-t", "text": true, "v": "Master 16:9 + versioni 9:16 / 1:1" },
+
+      { "_id": "s4-i5", "tag": "div", "classes": ["s-s4-item"], "children": ["s4-i5-n","s4-i5-l"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s4-i5-n", "tag": "span", "classes": ["s-s4-num"], "children": ["s4-i5-n-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i5-n-t", "text": true, "v": "05" },
+      { "_id": "s4-i5-l", "tag": "span", "classes": ["s-s4-label"], "children": ["s4-i5-l-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i5-l-t", "text": true, "v": "Sound design & colour grading" },
+
+      { "_id": "s4-i6", "tag": "div", "classes": ["s-s4-item"], "children": ["s4-i6-n","s4-i6-l"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s4-i6-n", "tag": "span", "classes": ["s-s4-num"], "children": ["s4-i6-n-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i6-n-t", "text": true, "v": "06" },
+      { "_id": "s4-i6-l", "tag": "span", "classes": ["s-s4-label"], "children": ["s4-i6-l-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s4-i6-l-t", "text": true, "v": "Asset pack per social & ADV" }
+    ],
+    "styles": [
+      { "_id": "s-s4-sec", "fake": false, "type": "class", "name": "rd-s-offer", "namespace": "", "comb": "", "styleLess": "position: relative; padding: 120px 0; background-color: transparent; text-align: center;", "variants": { "medium": { "styleLess": "padding: 96px 0;" }, "small": { "styleLess": "padding: 72px 0;" }, "tiny": { "styleLess": "padding: 56px 0;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-container", "fake": false, "type": "class", "name": "rd-container", "namespace": "", "comb": "", "styleLess": "max-width: 1200px; margin: 0 auto; padding: 0 32px;", "variants": { "small": { "styleLess": "padding: 0 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-section-header", "fake": false, "type": "class", "name": "rd-section-header", "namespace": "", "comb": "", "styleLess": "text-align: center; max-width: 760px; margin: 0 auto 64px;", "variants": { "small": { "styleLess": "margin-bottom: 48px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-tag", "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #FFD60A; margin: 0 0 20px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-h2", "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase; color: #F5F5F7; margin: 0;", "variants": { "medium": { "styleLess": "font-size: 56px;" }, "small": { "styleLess": "font-size: 40px;" }, "tiny": { "styleLess": "font-size: 32px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-subtitle", "fake": false, "type": "class", "name": "rd-subtitle", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.4); max-width: 600px; margin: 24px auto 0;", "variants": { "small": { "styleLess": "font-size: 16px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-s4-grid", "fake": false, "type": "class", "name": "rd-s-offer-grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.08); text-align: left;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-s4-item", "fake": false, "type": "class", "name": "rd-s-offer-item", "namespace": "", "comb": "", "styleLess": "position: relative; display: flex; align-items: center; gap: 28px; padding: 36px 28px; cursor: default; background-color: rgba(255,255,255,0.06); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.08); transition: background-color 0.3s ease, padding-left 0.3s ease;", "variants": { "small": { "styleLess": "padding: 28px 24px; gap: 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-s4-num", "fake": false, "type": "class", "name": "rd-s-offer-item__num", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; letter-spacing: 0.02em; color: rgba(255,214,10,0.4); flex-shrink: 0; transition: color 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s4-label", "fake": false, "type": "class", "name": "rd-s-offer-item__label", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Text', sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; letter-spacing: 0.01em; color: #F5F5F7;", "variants": { "small": { "styleLess": "font-size: 17px;" } }, "children": [], "selector": null }
+    ],
+    "assets": [], "ix1": [], "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": { "unlinkedSymbolCount": 0, "droppedLinks": 0, "dynBindRemovedCount": 0, "dynListBindRemovedCount": 0, "paginationRemovedCount": 0, "universalBindingsRemovedCount": 0 }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

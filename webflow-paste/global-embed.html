@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Global Footer Code (REACTIVEDOTS)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; }
+  .section p { color: #666; margin: 0 0 16px; font-size: 14px; }
+  .size { color: #FFD60A; font-size: 12px; font-family: monospace; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 500px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 11px; resize: vertical; margin-top: 12px; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; }
+</style>
+</head>
+<body>
+
+<h1>Global Footer Code — REACTIVEDOTS</h1>
+<p class="desc">Codice site-wide minimo. Va in <strong>Project Settings → Custom Code → Footer Code</strong>. Contiene solo le cose che servono su <em>ogni</em> pagina: dot background, navbar, bottoni, footer link, marquee, helper di scroll reveal esposto come <code>window.__rdReveal</code>, split-text generico sui titoli h2.</p>
+
+<p class="desc">Per gli embed specifici di singola pagina vedi:</p>
+<ul style="color:#ccc; margin-top:-16px">
+  <li><code>home-page-embed.html</code> — home page (hero, services, portfolio, bold, process, about, slider)</li>
+  <li><code>service-page-embed.html</code> — pagina template servizio (hero, offer, ideal, FAQ accordion, related)</li>
+</ul>
+
+<div class="section">
+  <h3>Global Footer Code <span class="size" id="size-label"></span></h3>
+  <p>Copia tutto e incolla in <strong>Project Settings → Custom Code → Footer Code</strong>. Dopo: Publish.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia</button>
+  <textarea class="code-area" id="embed-code" readonly><style>
+html,body{background:#080809!important;overflow-x:hidden!important}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+*{box-sizing:border-box}
+#rd-dot-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#rd-dot-layer .rd-dots-small{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,229,39,.12) 1px,transparent 1px);background-size:32px 32px;opacity:.5}
+#rd-dot-layer .rd-dots-large{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,229,39,.07) 1.5px,transparent 1.5px);background-size:64px 64px;background-position:16px 16px;opacity:.4}
+#rd-dot-layer .rd-dots-glow{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.rd-footer,.rd-cta-finale{position:relative;z-index:1}
+.rd-navbar{transition:height .3s cubic-bezier(.16,1,.3,1),background-color .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid rgba(255,255,255,.08)}
+.rd-navbar.is-compact{height:64px!important;background-color:rgba(8,8,9,.85)!important;-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border-bottom-color:rgba(255,255,255,.1)!important}
+.rd-navbar__link{position:relative;transition:color .2s ease}
+.rd-navbar__link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:#FFD60A;transition:width .3s cubic-bezier(.16,1,.3,1)}
+.rd-navbar__link:hover{color:#F5F5F7!important}
+.rd-navbar__link:hover::after,.rd-navbar__link.w--current::after{width:100%}
+.rd-navbar__link.w--current{color:#F5F5F7!important}
+.rd-btn{transition:all .3s cubic-bezier(.16,1,.3,1)}
+.rd-btn--primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 24px rgba(255,214,10,.3)}
+.rd-btn--secondary:hover{border-color:#FFD60A!important;color:#FFD60A!important;transform:translateY(-2px)}
+.rd-footer__column-link{transition:color .3s ease}
+.rd-footer__column-link:hover{color:#FFD60A!important}
+.rd-marquee-wrap{position:relative;width:100%;overflow-x:clip;overflow-y:visible;z-index:2}
+.rd-marquee__track{animation:rdMq 35s linear infinite;will-change:transform}
+@keyframes rdMq{0%{transform:translateX(0)}100%{transform:translateX(-16.666%)}}
+.rd-split-char{display:inline-block;opacity:0;transform:translateY(40px) rotateX(45deg)}
+@media(max-width:991px){.rd-navbar__links{display:none!important}.rd-navbar__hamburger{display:flex!important}}
+@media(max-width:767px){.rd-marquee{padding:10px 0!important}.rd-marquee__item{font-size:12px!important}#rd-dot-layer .rd-dots-glow{display:none}}
+</style>
+<script>
+(function(){
+var EASE='cubic-bezier(0.16, 1, 0.3, 1)';
+window.__rdEase=EASE;
+function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();}
+function reveal(container,opts){
+ opts=opts||{};
+ var stagger=opts.stagger||80,distance=opts.distance||60,duration=opts.duration||900;
+ var threshold=opts.threshold||.15,type=opts.type||'up',childSel=opts.childSel||null,skipSel=opts.skipSel||null;
+ var targets=childSel?container.querySelectorAll(childSel):container.children,arr=[];
+ for(var i=0;i<targets.length;i++){var t=targets[i];if(skipSel&&t.matches&&t.matches(skipSel))continue;arr.push(t);}
+ if(!arr.length)return;
+ arr.forEach(function(el){el.style.opacity='0';el.style.transform=type==='scale'?'scale(0.92)':type==='fade'?'none':'translateY('+distance+'px)';});
+ var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){if(!entry.isIntersecting)return;
+   arr.forEach(function(el,i){var d=i*stagger;el.style.transition='opacity '+duration+'ms '+EASE+' '+d+'ms, transform '+duration+'ms '+EASE+' '+d+'ms';el.style.opacity='1';el.style.transform='none';});
+   setTimeout(function(){arr.forEach(function(el){el.style.transition='';});},arr.length*stagger+duration+200);
+   obs.unobserve(entry.target);
+  });
+ },{threshold:threshold});
+ obs.observe(container);
+}
+window.__rdReveal=reveal;
+function splitText(heading){
+ if(!heading||!heading.childNodes.length||heading.querySelector('.rd-split-char'))return[];
+ var chars=[];
+ (function walk(parent){
+  var kids=Array.prototype.slice.call(parent.childNodes);
+  kids.forEach(function(node){
+   if(node.nodeType===3){var text=node.nodeValue||'';if(!text)return;
+    var frag=document.createDocumentFragment();
+    for(var c=0;c<text.length;c++){var ch=text[c];if(ch==='\n'||ch==='\r')continue;var span=document.createElement('span');span.textContent=ch===' '?'\u00A0':ch;span.className='rd-split-char';frag.appendChild(span);chars.push(span);}
+    parent.replaceChild(frag,node);
+   }else if(node.nodeType===1){var tag=node.nodeName.toLowerCase();if(tag==='br')return;walk(node);}
+  });
+ })(heading);
+ if(!chars.length)return[];
+ heading.style.opacity='1';heading.style.transform='none';
+ var obs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;
+  chars.forEach(function(span,j){var d=j*25;span.style.transition='opacity .6s '+EASE+' '+d+'ms, transform .6s '+EASE+' '+d+'ms';span.style.opacity='1';span.style.transform='translateY(0) rotateX(0deg)';});
+  setTimeout(function(){chars.forEach(function(s){s.style.transition='';});},chars.length*25+800);obs.unobserve(entry.target);
+ });},{threshold:.3});
+ obs.observe(heading);
+ return chars;
+}
+window.__rdSplit=splitText;
+ready(function(){
+ if(!document.getElementById('rd-dot-layer')){
+  var dl=document.createElement('div');dl.id='rd-dot-layer';
+  dl.innerHTML='<div class="rd-dots-small"></div><div class="rd-dots-large"></div><div class="rd-dots-glow"></div>';
+  document.body.insertBefore(dl,document.body.firstChild);
+ }
+ if(window.innerWidth>=768){
+  var gl=document.querySelector('#rd-dot-layer .rd-dots-glow'),raf;
+  if(gl)document.addEventListener('mousemove',function(e){if(raf)cancelAnimationFrame(raf);var x=e.clientX,y=e.clientY;raf=requestAnimationFrame(function(){gl.style.background='radial-gradient(600px circle at '+x+'px '+y+'px, rgba(255,214,10,.08) 0%, transparent 60%)';gl.style.opacity='1';});},{passive:true});
+ }
+ var nav=document.querySelector('.rd-navbar');
+ if(nav){function c(){nav.classList.toggle('is-compact',window.scrollY>50);}window.addEventListener('scroll',c,{passive:true});c();}
+ var ham=document.querySelector('.rd-navbar__hamburger'),nl=document.querySelector('.rd-navbar__links');
+ if(ham&&nl)ham.addEventListener('click',function(){var o=nl.classList.toggle('is-open');if(o){nl.style.cssText='display:flex;position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:#080809;z-index:999';}else nl.style.cssText='';});
+ document.querySelectorAll('.rd-section__header').forEach(function(h){reveal(h,{stagger:80,distance:40});});
+ document.querySelectorAll('.rd-heading-h2, .rd-about__heading').forEach(splitText);
+});
+})();
+</script></textarea>
+</div>
+
+<div class="note">
+  <strong>Cosa fa questo embed</strong>:
+  <ul style="margin:8px 0 0 18px; padding:0">
+    <li>Crea il <code>#rd-dot-layer</code> full-page con glow al mouse</li>
+    <li>Gestisce la navbar (compact on scroll, hamburger mobile, link hover, <code>w--current</code>)</li>
+    <li>Hover sui bottoni <code>.rd-btn</code>, link footer</li>
+    <li>Marquee wrapper (overflow-x clip per evitare scroll orizzontale)</li>
+    <li>Espone <code>window.__rdReveal(container, opts)</code> per scroll reveal — usata dagli embed di pagina</li>
+    <li>Espone <code>window.__rdSplit(heading)</code> per split-text char-by-char (preserva <code>&lt;br&gt;</code>)</li>
+    <li>Auto-splitta <code>.rd-heading-h2</code> e <code>.rd-about__heading</code> al load</li>
+    <li>Auto-reveal dei <code>.rd-section__header</code></li>
+  </ul>
+</div>
+
+<script>
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+document.addEventListener('DOMContentLoaded', function() {
+  var ta = document.getElementById('embed-code');
+  var label = document.getElementById('size-label');
+  if (ta && label) label.textContent = '(' + ta.value.length + ' char, limite Webflow ≈ 10.000)';
+});
+</script>
+</body>
+</html>

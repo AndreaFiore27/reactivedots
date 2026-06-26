@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Navbar (site-wide)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+</style>
+</head>
+<body>
+
+<h1>Navbar — site-wide</h1>
+<p class="desc">Navbar fissa con logo GIF, 4 link, bottone "Start a project" giallo e hamburger mobile. <strong style="color:#FFD60A">Stili base inline</strong>. Lo stato <code>compact</code> (background blur al scroll) e il mobile overlay open/close sono gestiti dal <code>home-global-embed</code>.</p>
+
+<div class="step"><strong>1.</strong> In Webflow crea un <strong>Symbol</strong> "Navbar" e incolla il JSON dentro.</div>
+<div class="step"><strong>2.</strong> Droppa il symbol in cima a tutte le pagine (Home, Servizi, Progetti, ecc.).</div>
+<div class="step"><strong>3.</strong> Click "Start a project" → <code>href="/#contatti"</code> apre il modal contatti (gestito dal global footer code).</div>
+<div class="step"><strong>4.</strong> Su mobile (≤1024px) i link desktop si nascondono, compare l'hamburger che apre il fullscreen overlay.</div>
+
+<div class="section">
+  <h3>Navbar — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('navJSON', this)">Copia Navbar</button>
+</div>
+
+<div class="note">
+  <strong>JS richiesto</strong> (già nel <code>home-global-embed</code>):
+  <ul>
+    <li><code>.rd-nav.is-compact</code> viene aggiunta allo scroll &gt; 50px (background opacizzato + backdrop-filter + altezza ridotta + logo più piccolo)</li>
+    <li>Click hamburger toggle <code>.rd-nav__hamburger.is-open</code> + <code>.rd-nav__mobile.is-open</code></li>
+    <li>Click su qualsiasi link del mobile overlay chiude il menu</li>
+  </ul>
+  <br><strong>Importante</strong>: se usi la navbar anche su pagine diverse dalla home, duplica il JS nav nel global footer code site-wide (o crea un embed separato).
+</div>
+
+<script>
+var navJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "nv-wrap", "tag": "div", "classes": ["s-nv-wrap"], "children": ["nv-nav", "nv-mob"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "nv-nav", "tag": "div", "classes": ["s-nv-nav"], "children": ["nv-inner"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "nv-inner", "tag": "div", "classes": ["s-nv-inner"], "children": ["nv-logo", "nv-links", "nv-ham"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "nv-logo", "tag": "a", "classes": ["s-nv-logo"], "children": ["nv-logo-img"], "type": "Link", "data": { "link": { "url": "/" }, "tag": "a", "text": false, "attr": { "aria-label": "REACTIVEDOTS" } } },
+      { "_id": "nv-logo-img", "tag": "img", "classes": ["s-nv-logo-img"], "children": [], "type": "Image", "data": { "attr": { "src": "https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69ddf6179b7447c24c5f4224_rd-logo.gif", "alt": "REACTIVEDOTS", "loading": "eager" } } },
+
+      { "_id": "nv-links", "tag": "div", "classes": ["s-nv-links"], "children": ["nv-l1", "nv-l2", "nv-l3", "nv-l4", "nv-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "nv-l1", "tag": "a", "classes": ["s-nv-link"], "children": ["nv-l1-t"], "type": "Link", "data": { "link": { "url": "/#chi-siamo" }, "tag": "a", "text": true } },
+      { "_id": "nv-l1-t", "text": true, "v": "Studio" },
+      { "_id": "nv-l2", "tag": "a", "classes": ["s-nv-link"], "children": ["nv-l2-t"], "type": "Link", "data": { "link": { "url": "/#servizi" }, "tag": "a", "text": true } },
+      { "_id": "nv-l2-t", "text": true, "v": "Servizi" },
+      { "_id": "nv-l3", "tag": "a", "classes": ["s-nv-link"], "children": ["nv-l3-t"], "type": "Link", "data": { "link": { "url": "/progetti" }, "tag": "a", "text": true } },
+      { "_id": "nv-l3-t", "text": true, "v": "Lavori" },
+      { "_id": "nv-l4", "tag": "a", "classes": ["s-nv-link"], "children": ["nv-l4-t"], "type": "Link", "data": { "link": { "url": "/#contatti" }, "tag": "a", "text": true } },
+      { "_id": "nv-l4-t", "text": true, "v": "Contatti" },
+
+      { "_id": "nv-cta", "tag": "a", "classes": ["s-rd-btn", "s-rd-btn-primary", "s-nv-btn"], "children": ["nv-cta-t"], "type": "Link", "data": { "link": { "url": "/#contatti" }, "tag": "a", "text": true } },
+      { "_id": "nv-cta-t", "text": true, "v": "Start a project" },
+
+      { "_id": "nv-ham", "tag": "div", "classes": ["s-nv-ham"], "children": ["nv-ham-1", "nv-ham-2", "nv-ham-3"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "aria-label": "Menu" } } },
+      { "_id": "nv-ham-1", "tag": "div", "classes": ["s-nv-ham-line"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "nv-ham-2", "tag": "div", "classes": ["s-nv-ham-line"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "nv-ham-3", "tag": "div", "classes": ["s-nv-ham-line"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "nv-mob", "tag": "div", "classes": ["s-nv-mob"], "children": ["nv-m1", "nv-m2", "nv-m3", "nv-m4", "nv-m-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "nv-m1", "tag": "a", "classes": ["s-nv-mob-link"], "children": ["nv-m1-t"], "type": "Link", "data": { "link": { "url": "/#chi-siamo" }, "tag": "a", "text": true } },
+      { "_id": "nv-m1-t", "text": true, "v": "Studio" },
+      { "_id": "nv-m2", "tag": "a", "classes": ["s-nv-mob-link"], "children": ["nv-m2-t"], "type": "Link", "data": { "link": { "url": "/#servizi" }, "tag": "a", "text": true } },
+      { "_id": "nv-m2-t", "text": true, "v": "Servizi" },
+      { "_id": "nv-m3", "tag": "a", "classes": ["s-nv-mob-link"], "children": ["nv-m3-t"], "type": "Link", "data": { "link": { "url": "/progetti" }, "tag": "a", "text": true } },
+      { "_id": "nv-m3-t", "text": true, "v": "Lavori" },
+      { "_id": "nv-m4", "tag": "a", "classes": ["s-nv-mob-link"], "children": ["nv-m4-t"], "type": "Link", "data": { "link": { "url": "/#contatti" }, "tag": "a", "text": true } },
+      { "_id": "nv-m4-t", "text": true, "v": "Contatti" },
+      { "_id": "nv-m-cta", "tag": "a", "classes": ["s-rd-btn", "s-rd-btn-primary"], "children": ["nv-m-cta-t"], "type": "Link", "data": { "link": { "url": "/#contatti" }, "tag": "a", "text": true } },
+      { "_id": "nv-m-cta-t", "text": true, "v": "Start a project" }
+    ],
+    "styles": [
+      {
+        "_id": "s-nv-wrap",
+        "fake": false, "type": "class", "name": "rd-nav-wrap", "namespace": "", "comb": "",
+        "styleLess": "",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-nav",
+        "fake": false, "type": "class", "name": "rd-nav", "namespace": "", "comb": "",
+        "styleLess": "position: fixed; top: 0px; left: 0px; right: 0px; z-index: 1000; height: 80px; display: flex; align-items: center; background-color: hsla(240, 5.41%, 7.25%, 0.00); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: hsla(0, 0.00%, 100.00%, 0.08); transition: height 0.4s, background-color 0.4s, border-color 0.4s, backdrop-filter 0.4s;",
+        "variants": { "medium": { "styleLess": "height: 64px;" }, "small": { "styleLess": "height: 60px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-inner",
+        "fake": false, "type": "class", "name": "rd-nav__inner", "namespace": "", "comb": "",
+        "styleLess": "max-width: 100%; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px; width: 100%; display: flex; align-items: center; justify-content: space-between;",
+        "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-logo",
+        "fake": false, "type": "class", "name": "rd-nav__logo", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; cursor: pointer; text-decoration: none;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-logo-img",
+        "fake": false, "type": "class", "name": "rd-nav__logo-img", "namespace": "", "comb": "",
+        "styleLess": "height: 32px; width: auto; display: block; transition: height 0.3s ease;",
+        "variants": { "small": { "styleLess": "height: 26px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-links",
+        "fake": false, "type": "class", "name": "rd-nav__links", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; gap: 32px;",
+        "variants": { "medium": { "styleLess": "display: none;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-link",
+        "fake": false, "type": "class", "name": "rd-nav__link", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: hsla(240, 4.00%, 56.47%, 1.00); text-decoration: none; position: relative; transition: color 0.2s ease;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-btn",
+        "fake": false, "type": "class", "name": "rd-nav__btn", "namespace": "", "comb": "&",
+        "styleLess": "padding-top: 10px; padding-right: 24px; padding-bottom: 10px; padding-left: 24px; font-size: 13px; letter-spacing: 0.18em;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-btn",
+        "fake": false, "type": "class", "name": "rd-btn", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding-top: 14px; padding-right: 28px; padding-bottom: 14px; padding-left: 28px; font-family: 'Big Shoulders Display', sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1; border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: transparent; border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent; text-decoration: none; cursor: pointer; white-space: nowrap;",
+        "variants": {}, "children": ["s-rd-btn-primary"], "selector": null
+      },
+      {
+        "_id": "s-rd-btn-primary",
+        "fake": false, "type": "class", "name": "rd-btn--primary", "namespace": "", "comb": "&",
+        "styleLess": "background-color: hsla(48, 100.00%, 52.16%, 1.00); color: hsla(240, 11.11%, 3.53%, 1.00); border-top-color: hsla(48, 100.00%, 52.16%, 1.00); border-right-color: hsla(48, 100.00%, 52.16%, 1.00); border-bottom-color: hsla(48, 100.00%, 52.16%, 1.00); border-left-color: hsla(48, 100.00%, 52.16%, 1.00);",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-ham",
+        "fake": false, "type": "class", "name": "rd-nav__hamburger", "namespace": "", "comb": "",
+        "styleLess": "display: none; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; cursor: pointer; z-index: 1001;",
+        "variants": { "medium": { "styleLess": "display: flex;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-ham-line",
+        "fake": false, "type": "class", "name": "rd-nav__hamburger-line", "namespace": "", "comb": "",
+        "styleLess": "display: block; width: 100%; height: 2px; background-color: hsla(240, 14.29%, 96.47%, 1.00); transition: transform 0.4s, opacity 0.4s;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-mob",
+        "fake": false, "type": "class", "name": "rd-nav__mobile", "namespace": "", "comb": "",
+        "styleLess": "display: none; position: fixed; top: 0px; left: 0px; right: 0px; bottom: 0px; background-color: hsla(240, 11.11%, 3.53%, 1.00); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 40px; opacity: 0; pointer-events: none; transition: opacity 0.4s;",
+        "variants": { "medium": { "styleLess": "display: flex;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-nv-mob-link",
+        "fake": false, "type": "class", "name": "rd-nav__mobile-link", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 40px; text-transform: uppercase; letter-spacing: 0.1em; color: hsla(240, 14.29%, 96.47%, 1.00); text-decoration: none; transition: color 0.2s ease;",
+        "variants": { "small": { "styleLess": "font-size: 32px;" } },
+        "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

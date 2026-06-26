@@ -1,9 +1,31 @@
-import { useEffect, useRef } from 'react';
-import DotBackground from './DotBackground';
+import { useEffect, useRef, useContext } from 'react';
+import { ModalContext } from '../App';
+import { useMagnetic } from '../hooks/useMagnetic';
 import styles from '../styles/Hero.module.css';
 
+// Client logos
+import logoVergnano from '../assets/clients/vergnano.webp';
+import logoTorinoFC from '../assets/clients/torino-fc.png';
+import logoKappa from '../assets/clients/kappa.png';
+import logoLigier from '../assets/clients/ligier.avif';
+import logoRedbull from '../assets/clients/redbull.avif';
+import logoPepsi from '../assets/clients/pepsi.png';
+import logoLindt from '../assets/clients/lindt.webp';
+import logoStellantis from '../assets/clients/stellantis.avif';
+import logoPeroni from '../assets/clients/peroni.png';
+import logoIqos from '../assets/clients/iqos.webp';
+import logoFutur from '../assets/clients/futurfestival.png';
+import logoKozel from '../assets/clients/kozel.png';
+
+const LOGOS = [
+  logoVergnano, logoTorinoFC, logoKappa, logoLigier, logoRedbull, logoPepsi,
+  logoLindt, logoStellantis, logoPeroni, logoIqos, logoFutur, logoKozel,
+];
+
 export default function Hero() {
+  const openModal = useContext(ModalContext);
   const contentRef = useRef(null);
+  const btnRef = useMagnetic({ strength: 0.25 });
 
   useEffect(() => {
     const el = contentRef.current;
@@ -35,12 +57,11 @@ export default function Hero() {
         />
       </div>
       <div className={styles.videoOverlay} />
-      <DotBackground />
 
       <div className={styles.content} ref={contentRef}>
         <p className={styles.overline} data-reveal>
           <span className={styles.recDot} />
-          The Making Studio — Torino, Italia
+          The Making Studio — from concept to content
         </p>
 
         <h1 className={styles.title} data-reveal>
@@ -48,22 +69,22 @@ export default function Hero() {
           <br />
           IDEAS <span className={styles.titleAccent}>GET</span>
           <br />
-          PRODUCED<span className={styles.pulseDot}>●</span>
+          PRODUCED
         </h1>
 
-        <p className={styles.subtitle} data-reveal>
-          Produciamo contenuti che contano. <strong>Video, foto, spot, campagne</strong> —
-          ogni frame con intenzione. Siamo lo studio dove la strategia creativa
-          incontra l'esecuzione di alto livello.
-        </p>
-
         <div className={styles.ctas} data-reveal>
-          <a href="#works" className="btn btn-primary">
-            Vedi i nostri lavori →
-          </a>
-          <a href="#contatti" className="btn btn-secondary">
-            Start a project
-          </a>
+          <button className="btn btn-primary" onClick={openModal} ref={btnRef}>
+            Start a project →
+          </button>
+        </div>
+      </div>
+
+      {/* Client logos strip */}
+      <div className={styles.logoStrip}>
+        <div className={styles.logoTrack}>
+          {[...LOGOS, ...LOGOS].map((logo, i) => (
+            <img key={i} src={logo} alt="" className={styles.logoImg} loading="lazy" />
+          ))}
         </div>
       </div>
     </section>

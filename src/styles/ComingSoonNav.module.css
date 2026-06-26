@@ -1,0 +1,101 @@
+/* ════════════════════════════════════════
+   COMING SOON — placeholder navbar
+   Glass bar, brand left, inert lorem menu, status tag right. Nothing navigates.
+   ════════════════════════════════════════ */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  height: var(--nav-height-compact);
+  display: flex;
+  align-items: center;
+  background: rgba(8, 8, 9, 0.5);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border-bottom: 1px solid var(--glass-border);
+  /* slide-in once, after the eye intro has lifted */
+  animation: csNavIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.1s;
+}
+
+@keyframes csNavIn {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ─── brand logo (inert) ─── */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.logoImg {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+/* ─── status tag ─── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--yellow);
+  background: var(--yellow-lo);
+  border: 1px solid var(--yellow-mid);
+  border-radius: 999px;
+  padding: 7px 13px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tagDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--yellow);
+  animation: csBlink 1.4s steps(1, end) infinite;
+}
+
+@keyframes csBlink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+
+/* ─── responsive ─── */
+@media (max-width: 768px) {
+  .logoImg {
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .tagDot {
+    animation: none;
+  }
+}

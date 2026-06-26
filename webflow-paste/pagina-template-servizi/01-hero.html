@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Service Template / 01 Hero</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Service Template — 01 Hero</h1>
+<p class="desc">Hero del template servizio: back link, titolo gigante, tagline, due CTA. Background immagine placeholder con attributo <code>data-service-cover</code> — in Designer setta l'immagine o collega al CMS.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON come prima section della pagina template servizio (dopo la navbar).</div>
+<div class="step"><strong>2.</strong> Seleziona <code>rd-s-hero__bg-img</code> e collega l'immagine al campo CMS <code>coverImage</code> del servizio.</div>
+<div class="step"><strong>3.</strong> Il reveal a cascata parte automaticamente dal <code>service-global-embed</code>.</div>
+
+<div class="section">
+  <h3>Hero — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('heroJSON', this)">Copia Hero</button>
+</div>
+
+<script>
+var heroJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "s-s1-hero", "tag": "section", "classes": ["s-s1-hero"], "children": ["s-s1-bg","s-s1-inner"], "type": "Block", "data": { "tag": "section", "text": false } },
+      { "_id": "s-s1-bg", "tag": "div", "classes": ["s-s1-hero-bg"], "children": ["s-s1-bg-img","s-s1-bg-overlay"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s-s1-bg-img", "tag": "img", "classes": ["s-s1-hero-bg-img"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/1920x1080/111113/333.png&text=SERVICE+COVER", "alt": "", "loading": "eager", "data-service-cover": "true" } } },
+      { "_id": "s-s1-bg-overlay", "tag": "div", "classes": ["s-s1-hero-bg-overlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "s-s1-inner", "tag": "div", "classes": ["s-s1-hero-inner"], "children": ["s-s1-back","s-s1-title","s-s1-tag","s-s1-ctas"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s-s1-back", "tag": "a", "classes": ["s-s1-hero-back"], "children": ["s-s1-back-t"], "type": "Link", "data": { "link": { "url": "/" }, "tag": "a", "text": true, "attr": { "data-hero-reveal": "true" } } },
+      { "_id": "s-s1-back-t", "text": true, "v": "\u2190 Torna alla home" },
+
+      { "_id": "s-s1-title", "tag": "h1", "classes": ["s-s1-hero-title"], "children": ["s-s1-title-t"], "type": "Heading", "data": { "tag": "h1", "text": true, "attr": { "data-hero-reveal": "true" } } },
+      { "_id": "s-s1-title-t", "text": true, "v": "Nome del servizio" },
+
+      { "_id": "s-s1-tag", "tag": "p", "classes": ["s-s1-hero-tagline"], "children": ["s-s1-tag-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-hero-reveal": "true" } } },
+      { "_id": "s-s1-tag-t", "text": true, "v": "Una tagline chiara e diretta che spiega il valore del servizio in una riga." },
+
+      { "_id": "s-s1-ctas", "tag": "div", "classes": ["s-s1-hero-ctas"], "children": ["s-s1-cta-1","s-s1-cta-2"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-hero-reveal": "true" } } },
+      { "_id": "s-s1-cta-1", "tag": "a", "classes": ["s-rd-btn","s-rd-btn-primary"], "children": ["s-s1-cta-1-t"], "type": "Link", "data": { "link": { "url": "#contatti" }, "tag": "a", "text": true } },
+      { "_id": "s-s1-cta-1-t", "text": true, "v": "Start a project \u2192" },
+      { "_id": "s-s1-cta-2", "tag": "a", "classes": ["s-rd-btn","s-rd-btn-secondary"], "children": ["s-s1-cta-2-t"], "type": "Link", "data": { "link": { "url": "#process" }, "tag": "a", "text": true } },
+      { "_id": "s-s1-cta-2-t", "text": true, "v": "Scopri il processo \u2192" }
+    ],
+    "styles": [
+      { "_id": "s-s1-hero", "fake": false, "type": "class", "name": "rd-s-hero", "namespace": "", "comb": "", "styleLess": "position: relative; min-height: 80vh; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 160px 32px 120px; background-color: transparent;", "variants": { "medium": { "styleLess": "padding-top: 140px; padding-bottom: 96px; min-height: 70vh;" }, "small": { "styleLess": "padding: 120px 20px 72px; min-height: 60vh;" }, "tiny": { "styleLess": "padding: 100px 20px 56px;" } }, "children": [], "selector": null },
+      { "_id": "s-s1-hero-bg", "fake": false, "type": "class", "name": "rd-s-hero__bg", "namespace": "", "comb": "", "styleLess": "position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 100%);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s1-hero-bg-img", "fake": false, "type": "class", "name": "rd-s-hero__bg-img", "namespace": "", "comb": "", "styleLess": "width: 100%; height: 100%; object-fit: cover; filter: grayscale(40%) contrast(1.05);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s1-hero-bg-overlay", "fake": false, "type": "class", "name": "rd-s-hero__bg-overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: linear-gradient(180deg, rgba(8,8,9,0.75) 0%, rgba(8,8,9,0.55) 30%, rgba(8,8,9,0.55) 60%, transparent 100%), radial-gradient(ellipse at center, transparent 0%, rgba(8,8,9,0.35) 100%);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s1-hero-inner", "fake": false, "type": "class", "name": "rd-s-hero__inner", "namespace": "", "comb": "", "styleLess": "position: relative; z-index: 2; max-width: 1200px; width: 100%; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s1-hero-back", "fake": false, "type": "class", "name": "rd-s-hero__back", "namespace": "", "comb": "", "styleLess": "display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD60A; text-decoration: none; margin-bottom: 32px; transition: color 0.3s ease, transform 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s1-hero-title", "fake": false, "type": "class", "name": "rd-s-hero__title", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 112px; line-height: 0.85; letter-spacing: 0.005em; text-transform: uppercase; color: #F5F5F7; max-width: 1100px; margin: 0 auto 28px; text-shadow: 0 4px 40px rgba(0,0,0,0.6);", "variants": { "medium": { "styleLess": "font-size: 84px;" }, "small": { "styleLess": "font-size: 56px;" }, "tiny": { "styleLess": "font-size: 42px;" } }, "children": [], "selector": null },
+      { "_id": "s-s1-hero-tagline", "fake": false, "type": "class", "name": "rd-s-hero__tagline", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 20px; line-height: 1.55; color: rgba(255,255,255,0.7); max-width: 580px; margin: 0 auto 48px;", "variants": { "medium": { "styleLess": "font-size: 18px;" }, "small": { "styleLess": "font-size: 16px;" }, "tiny": { "styleLess": "font-size: 15px;" } }, "children": [], "selector": null },
+      { "_id": "s-s1-hero-ctas", "fake": false, "type": "class", "name": "rd-s-hero__ctas", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center;", "variants": { "small": { "styleLess": "flex-direction: column; width: 100%;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-btn", "fake": false, "type": "class", "name": "rd-btn", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; font-family: 'Big Shoulders Display', sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1; border-radius: 5px; border: 1px solid transparent; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform 0.3s, background-color 0.3s, border-color 0.3s, color 0.3s;", "variants": { "small": { "styleLess": "width: 100%;" } }, "children": ["s-rd-btn-primary","s-rd-btn-secondary"], "selector": null },
+      { "_id": "s-rd-btn-primary", "fake": false, "type": "class", "name": "rd-btn--primary", "namespace": "", "comb": "&", "styleLess": "background-color: #FFD60A; color: #080809; border-color: #FFD60A;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-btn-secondary", "fake": false, "type": "class", "name": "rd-btn--secondary", "namespace": "", "comb": "&", "styleLess": "background-color: transparent; color: #F5F5F7; border-color: rgba(255,255,255,0.2);", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": { "unlinkedSymbolCount": 0, "droppedLinks": 0, "dynBindRemovedCount": 0, "dynListBindRemovedCount": 0, "paginationRemovedCount": 0, "universalBindingsRemovedCount": 0 }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

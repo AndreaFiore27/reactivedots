@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Project Template Page</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; color: #FFD60A; }
+  .section p { color: #aaa; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 380px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 11px; resize: vertical; margin-top: 12px; }
+  .bindings { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  .bindings th { background: #1a1a1a; color: #FFD60A; text-align: left; padding: 10px 12px; border: 1px solid #333; }
+  .bindings td { padding: 10px 12px; border: 1px solid #2a2a2a; color: #ccc; }
+  .bindings code { background: #1a1a1a; color: #FFD60A; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+  .step { background: #1a1a1a; padding: 16px 20px; border-left: 3px solid #FFD60A; margin-bottom: 12px; border-radius: 4px; }
+  .step strong { color: #FFD60A; }
+  kbd { background: #2a2a2a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Project Template Page — Webflow Paste</h1>
+<p class="desc">Struttura completa della pagina dettaglio progetto, identica al sito React. Include hero, stats, overview, sfida, approccio, video, workflow, <strong>gallery</strong>, servizi, attrezzatura, progetti correlati. Spacing fedele al React (gap 72px tra sezioni).</p>
+
+<div class="section">
+  <h3>Workflow di setup</h3>
+  <div class="step"><strong>1.</strong> Webflow Designer → Pages → Projects → <strong>Template</strong> (creata automaticamente con la collection)</div>
+  <div class="step"><strong>2.</strong> Cancella tutto il contenuto attuale del template page</div>
+  <div class="step"><strong>3.</strong> Click "Copia Struttura" → vai nel canvas Webflow → <kbd>Cmd+V</kbd></div>
+  <div class="step"><strong>4.</strong> Aggiungi un blocco <strong>Embed</strong> come ULTIMO figlio dentro <code>rd-pdp</code> e incolla l'embed (sezione 2)</div>
+  <div class="step"><strong>5.</strong> Per ogni elemento testuale, click + pannello Settings → "Get text from..." → seleziona il field CMS (vedi tabella bindings)</div>
+  <div class="step"><strong>6.</strong> Per Video: dentro <code>rd-pdp__video-wrap</code> trascina un Video element → "Get video from..." → Video URL</div>
+  <div class="step"><strong>7.</strong> Per Gallery: dentro <code>rd-pdp__gallery</code> sostituisci il placeholder con un <strong>Lightbox</strong> component → "Use multi-image from..." → Gallery</div>
+  <div class="step"><strong>8.</strong> Per Services/Gear/Related: trasforma i placeholder in Collection List filtrate (vedi sotto)</div>
+</div>
+
+<div class="section">
+  <h3>📋 Step 1 — Copia Struttura Template</h3>
+  <p>Incolla nel template page in Webflow. Tutto il contenuto dinamico è placeholder, lo collegherai al CMS dopo.</p>
+  <button class="copy-btn" onclick="copyJSON('templateJSON', this)">Copia Struttura Template</button>
+</div>
+
+<div class="section">
+  <h3>⚡ Step 2 — Copia Embed (CSS + JS)</h3>
+  <p>Aggiungi un blocco <strong>Embed</strong> come ultimo figlio dentro la section <code>rd-pdp</code>. Questo embed gestisce: stili completi, blur background dinamico, lightbox della gallery. <strong>Va SOLO nella template page</strong>, non nel sito globale.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed Template</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly></textarea>
+  </details>
+</div>
+
+<div class="section">
+  <h3>🔗 Step 3 — Tabella Bindings</h3>
+  <p>Per ogni elemento qui sotto, selezionalo nel Designer e collega il field CMS corrispondente.</p>
+  <table class="bindings">
+    <thead>
+      <tr><th>Classe elemento</th><th>Field CMS</th><th>Tipo binding</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>rd-pdp__hero-img</code></td><td>Cover Image</td><td>Get image from</td></tr>
+      <tr><td><code>rd-pdp__category</code></td><td>Category</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__title</code></td><td>Name</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__meta-value</code> (Cliente)</td><td>Client</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__meta-value</code> (Anno)</td><td>Year</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__meta-value</code> (Durata)</td><td>Duration</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__meta-value</code> (Team)</td><td>Team Size + " persone"</td><td>Get text from + suffisso</td></tr>
+      <tr><td><code>rd-pdp__stat-value</code> #1, #2, #3</td><td>Stat 1/2/3 Title</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__stat-label</code> #1, #2, #3</td><td>Stat 1/2/3 Subtitle</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__overview-text</code></td><td>Description</td><td>Sostituisci con Rich Text Block bound</td></tr>
+      <tr><td><code>rd-pdp__deliverables-value</code></td><td>Deliverables</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__col-text</code> (Sfida)</td><td>Challenge</td><td>Sostituisci con Rich Text Block</td></tr>
+      <tr><td><code>rd-pdp__col-text</code> (Approccio)</td><td>Approach</td><td>Sostituisci con Rich Text Block</td></tr>
+      <tr><td><code>rd-pdp__video-wrap</code></td><td>Video URL</td><td>Trascina Video element + bind</td></tr>
+      <tr><td><code>rd-pdp__wf-label</code> (1-8)</td><td>Workflow Step 1-8</td><td>Get text from + Conditional Visibility "is set"</td></tr>
+      <tr><td><code>rd-pdp__gallery</code> (placeholder)</td><td>Gallery (Multi-Image)</td><td>Sostituisci con Webflow Lightbox component</td></tr>
+      <tr><td><code>rd-pdp__services-list</code></td><td>Services Used</td><td>Sostituisci con Collection List filtrata</td></tr>
+      <tr><td><code>rd-pdp__gear-list</code></td><td>Gear Used</td><td>Sostituisci con Collection List filtrata</td></tr>
+      <tr><td><code>rd-pdp__related-grid</code></td><td>Projects (filtered)</td><td>Sostituisci con Collection List + filtro Category + exclude current + limit 3</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   PROJECT TEMPLATE PAGE — JSON STRUCTURE
+   Spacing identico al sito React (body flex column gap 72px)
+   ════════════════════════════════════════════════════════════ */
+var templateJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "pdp-pg-001",
+        "tag": "section",
+        "classes": ["s-pdp-page"],
+        "children": ["pdp-hr-001", "pdp-bd-001"],
+        "type": "Section",
+        "data": { "tag": "section", "text": false }
+      },
+
+      {
+        "_id": "pdp-hr-001",
+        "tag": "div",
+        "classes": ["s-pdp-hero"],
+        "children": ["pdp-hr-bg", "pdp-hr-inner"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pdp-hr-bg",
+        "tag": "div",
+        "classes": ["s-pdp-herobg"],
+        "children": ["pdp-hr-img", "pdp-hr-overlay"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pdp-hr-img",
+        "tag": "img",
+        "classes": ["s-pdp-heroimg"],
+        "children": [],
+        "type": "Image",
+        "data": { "attr": { "src": "https://dummyimage.com/1600x900/1a1a1d/333.png&text=Cover", "alt": "Project cover", "loading": "eager" } }
+      },
+      {
+        "_id": "pdp-hr-overlay",
+        "tag": "div",
+        "classes": ["s-pdp-herooverlay"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pdp-hr-inner",
+        "tag": "div",
+        "classes": ["s-pdp-heroinner"],
+        "children": ["pdp-hr-back", "pdp-hr-cat", "pdp-hr-title", "pdp-hr-meta"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pdp-hr-back",
+        "tag": "a",
+        "classes": ["s-pdp-backlink"],
+        "children": ["pdp-hr-back-t"],
+        "type": "Link",
+        "data": { "link": { "url": "/progetti" }, "tag": "a", "text": true }
+      },
+      { "_id": "pdp-hr-back-t", "text": true, "v": "\u2190 Torna ai progetti" },
+
+      {
+        "_id": "pdp-hr-cat",
+        "tag": "div",
+        "classes": ["s-pdp-category"],
+        "children": ["pdp-hr-cat-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pdp-hr-cat-t", "text": true, "v": "[Bind: Category]" },
+
+      {
+        "_id": "pdp-hr-title",
+        "tag": "h1",
+        "classes": ["s-pdp-title"],
+        "children": ["pdp-hr-title-t"],
+        "type": "Heading",
+        "data": { "tag": "h1", "text": true }
+      },
+      { "_id": "pdp-hr-title-t", "text": true, "v": "[Bind: Name]" },
+
+      {
+        "_id": "pdp-hr-meta",
+        "tag": "div",
+        "classes": ["s-pdp-herometa"],
+        "children": ["pdp-hr-mi1", "pdp-hr-mi2", "pdp-hr-mi3", "pdp-hr-mi4"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      { "_id": "pdp-hr-mi1", "tag": "div", "classes": ["s-pdp-metaitem"], "children": ["pdp-hr-mi1-l", "pdp-hr-mi1-v"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-hr-mi1-l", "tag": "div", "classes": ["s-pdp-metalabel"], "children": ["pdp-hr-mi1-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi1-l-t", "text": true, "v": "Cliente" },
+      { "_id": "pdp-hr-mi1-v", "tag": "div", "classes": ["s-pdp-metavalue"], "children": ["pdp-hr-mi1-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi1-v-t", "text": true, "v": "[Bind: Client]" },
+
+      { "_id": "pdp-hr-mi2", "tag": "div", "classes": ["s-pdp-metaitem"], "children": ["pdp-hr-mi2-l", "pdp-hr-mi2-v"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-hr-mi2-l", "tag": "div", "classes": ["s-pdp-metalabel"], "children": ["pdp-hr-mi2-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi2-l-t", "text": true, "v": "Anno" },
+      { "_id": "pdp-hr-mi2-v", "tag": "div", "classes": ["s-pdp-metavalue"], "children": ["pdp-hr-mi2-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi2-v-t", "text": true, "v": "[Bind: Year]" },
+
+      { "_id": "pdp-hr-mi3", "tag": "div", "classes": ["s-pdp-metaitem"], "children": ["pdp-hr-mi3-l", "pdp-hr-mi3-v"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-hr-mi3-l", "tag": "div", "classes": ["s-pdp-metalabel"], "children": ["pdp-hr-mi3-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi3-l-t", "text": true, "v": "Durata" },
+      { "_id": "pdp-hr-mi3-v", "tag": "div", "classes": ["s-pdp-metavalue"], "children": ["pdp-hr-mi3-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi3-v-t", "text": true, "v": "[Bind: Duration]" },
+
+      { "_id": "pdp-hr-mi4", "tag": "div", "classes": ["s-pdp-metaitem"], "children": ["pdp-hr-mi4-l", "pdp-hr-mi4-v"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-hr-mi4-l", "tag": "div", "classes": ["s-pdp-metalabel"], "children": ["pdp-hr-mi4-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi4-l-t", "text": true, "v": "Team" },
+      { "_id": "pdp-hr-mi4-v", "tag": "div", "classes": ["s-pdp-metavalue"], "children": ["pdp-hr-mi4-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi4-v-t", "text": true, "v": "[Bind: Team Size] persone" },
+
+      {
+        "_id": "pdp-bd-001",
+        "tag": "div",
+        "classes": ["s-pdp-body"],
+        "children": ["pdp-st-001", "pdp-ov-001", "pdp-dl-001", "pdp-ch-001", "pdp-vd-001", "pdp-wf-001", "pdp-gl-001", "pdp-sg-001", "pdp-rl-001"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pdp-st-001",
+        "tag": "div",
+        "classes": ["s-pdp-stats"],
+        "children": ["pdp-st-i1", "pdp-st-i2", "pdp-st-i3"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-st-i1", "tag": "div", "classes": ["s-pdp-statitem"], "children": ["pdp-st-i1-v", "pdp-st-i1-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-st-i1-v", "tag": "div", "classes": ["s-pdp-statvalue"], "children": ["pdp-st-i1-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i1-v-t", "text": true, "v": "[Bind: Stat 1 Title]" },
+      { "_id": "pdp-st-i1-l", "tag": "div", "classes": ["s-pdp-statlabel"], "children": ["pdp-st-i1-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i1-l-t", "text": true, "v": "[Bind: Stat 1 Subtitle]" },
+
+      { "_id": "pdp-st-i2", "tag": "div", "classes": ["s-pdp-statitem"], "children": ["pdp-st-i2-v", "pdp-st-i2-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-st-i2-v", "tag": "div", "classes": ["s-pdp-statvalue"], "children": ["pdp-st-i2-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i2-v-t", "text": true, "v": "[Bind: Stat 2 Title]" },
+      { "_id": "pdp-st-i2-l", "tag": "div", "classes": ["s-pdp-statlabel"], "children": ["pdp-st-i2-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i2-l-t", "text": true, "v": "[Bind: Stat 2 Subtitle]" },
+
+      { "_id": "pdp-st-i3", "tag": "div", "classes": ["s-pdp-statitem"], "children": ["pdp-st-i3-v", "pdp-st-i3-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-st-i3-v", "tag": "div", "classes": ["s-pdp-statvalue"], "children": ["pdp-st-i3-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i3-v-t", "text": true, "v": "[Bind: Stat 3 Title]" },
+      { "_id": "pdp-st-i3-l", "tag": "div", "classes": ["s-pdp-statlabel"], "children": ["pdp-st-i3-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i3-l-t", "text": true, "v": "[Bind: Stat 3 Subtitle]" },
+
+      {
+        "_id": "pdp-ov-001",
+        "tag": "div",
+        "classes": ["s-pdp-overview"],
+        "children": ["pdp-ov-h", "pdp-ov-text"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-ov-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-ov-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-ov-h-t", "text": true, "v": "Il Progetto" },
+      { "_id": "pdp-ov-text", "tag": "div", "classes": ["s-pdp-overviewtext"], "children": ["pdp-ov-text-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-ov-text-t", "text": true, "v": "[Bind: Description] — sostituisci questo div con un Rich Text Block bound al field Description" },
+
+      {
+        "_id": "pdp-dl-001",
+        "tag": "div",
+        "classes": ["s-pdp-deliverables"],
+        "children": ["pdp-dl-l", "pdp-dl-v"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-dl-l", "tag": "div", "classes": ["s-pdp-dlabel"], "children": ["pdp-dl-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-dl-l-t", "text": true, "v": "DELIVERABLES" },
+      { "_id": "pdp-dl-v", "tag": "div", "classes": ["s-pdp-dvalue"], "children": ["pdp-dl-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-dl-v-t", "text": true, "v": "[Bind: Deliverables]" },
+
+      {
+        "_id": "pdp-ch-001",
+        "tag": "div",
+        "classes": ["s-pdp-row"],
+        "children": ["pdp-ch-c1", "pdp-ch-c2"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-ch-c1", "tag": "div", "classes": ["s-pdp-col"], "children": ["pdp-ch-c1-h", "pdp-ch-c1-t"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-ch-c1-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-ch-c1-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-ch-c1-h-t", "text": true, "v": "La Sfida" },
+      { "_id": "pdp-ch-c1-t", "tag": "div", "classes": ["s-pdp-coltext"], "children": ["pdp-ch-c1-t-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-ch-c1-t-t", "text": true, "v": "[Bind: Challenge] — sostituisci con Rich Text Block" },
+
+      { "_id": "pdp-ch-c2", "tag": "div", "classes": ["s-pdp-col"], "children": ["pdp-ch-c2-h", "pdp-ch-c2-t"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-ch-c2-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-ch-c2-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-ch-c2-h-t", "text": true, "v": "Il Nostro Approccio" },
+      { "_id": "pdp-ch-c2-t", "tag": "div", "classes": ["s-pdp-coltext"], "children": ["pdp-ch-c2-t-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-ch-c2-t-t", "text": true, "v": "[Bind: Approach] — sostituisci con Rich Text Block" },
+
+      {
+        "_id": "pdp-vd-001",
+        "tag": "div",
+        "classes": ["s-pdp-videosection"],
+        "children": ["pdp-vd-h", "pdp-vd-w"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-vd-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-vd-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-vd-h-t", "text": true, "v": "Showreel" },
+      { "_id": "pdp-vd-w", "tag": "div", "classes": ["s-pdp-videowrap"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      {
+        "_id": "pdp-wf-001",
+        "tag": "div",
+        "classes": ["s-pdp-workflowsection"],
+        "children": ["pdp-wf-h", "pdp-wf-grid"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-wf-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-wf-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-wf-h-t", "text": true, "v": "Il Nostro Workflow" },
+      { "_id": "pdp-wf-grid", "tag": "div", "classes": ["s-pdp-workflow"], "children": ["pdp-wf-s1","pdp-wf-s2","pdp-wf-s3","pdp-wf-s4","pdp-wf-s5","pdp-wf-s6","pdp-wf-s7","pdp-wf-s8"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "pdp-wf-s1", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s1-n","pdp-wf-s1-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s1-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s1-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s1-n-t", "text": true, "v": "01" },
+      { "_id": "pdp-wf-s1-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s1-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s1-l-t", "text": true, "v": "[Bind: Workflow Step 1]" },
+
+      { "_id": "pdp-wf-s2", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s2-n","pdp-wf-s2-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s2-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s2-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s2-n-t", "text": true, "v": "02" },
+      { "_id": "pdp-wf-s2-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s2-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s2-l-t", "text": true, "v": "[Bind: Workflow Step 2]" },
+
+      { "_id": "pdp-wf-s3", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s3-n","pdp-wf-s3-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s3-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s3-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s3-n-t", "text": true, "v": "03" },
+      { "_id": "pdp-wf-s3-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s3-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s3-l-t", "text": true, "v": "[Bind: Workflow Step 3]" },
+
+      { "_id": "pdp-wf-s4", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s4-n","pdp-wf-s4-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s4-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s4-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s4-n-t", "text": true, "v": "04" },
+      { "_id": "pdp-wf-s4-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s4-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s4-l-t", "text": true, "v": "[Bind: Workflow Step 4]" },
+
+      { "_id": "pdp-wf-s5", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s5-n","pdp-wf-s5-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s5-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s5-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s5-n-t", "text": true, "v": "05" },
+      { "_id": "pdp-wf-s5-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s5-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s5-l-t", "text": true, "v": "[Bind: Workflow Step 5]" },
+
+      { "_id": "pdp-wf-s6", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s6-n","pdp-wf-s6-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s6-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s6-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s6-n-t", "text": true, "v": "06" },
+      { "_id": "pdp-wf-s6-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s6-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s6-l-t", "text": true, "v": "[Bind: Workflow Step 6]" },
+
+      { "_id": "pdp-wf-s7", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s7-n","pdp-wf-s7-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s7-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s7-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s7-n-t", "text": true, "v": "07" },
+      { "_id": "pdp-wf-s7-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s7-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s7-l-t", "text": true, "v": "[Bind: Workflow Step 7]" },
+
+      { "_id": "pdp-wf-s8", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s8-n","pdp-wf-s8-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s8-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s8-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s8-n-t", "text": true, "v": "08" },
+      { "_id": "pdp-wf-s8-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s8-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s8-l-t", "text": true, "v": "[Bind: Workflow Step 8]" },
+
+      {
+        "_id": "pdp-gl-001",
+        "tag": "div",
+        "classes": ["s-pdp-gallerysection"],
+        "children": ["pdp-gl-h", "pdp-gl-grid"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-gl-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-gl-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-gl-h-t", "text": true, "v": "Gallery" },
+      { "_id": "pdp-gl-grid", "tag": "div", "classes": ["s-pdp-gallery"], "children": ["pdp-gl-i1", "pdp-gl-i2"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-gl-i1", "tag": "div", "classes": ["s-pdp-galleryitem"], "children": ["pdp-gl-i1-img"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-gl-i1-img", "tag": "img", "classes": ["s-pdp-galleryimg"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/800x450/1a1a1d/333.png&text=Gallery+1", "alt": "Gallery 1", "loading": "lazy" } } },
+      { "_id": "pdp-gl-i2", "tag": "div", "classes": ["s-pdp-galleryitem"], "children": ["pdp-gl-i2-img"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-gl-i2-img", "tag": "img", "classes": ["s-pdp-galleryimg"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/800x450/1a1a1d/333.png&text=Gallery+2", "alt": "Gallery 2", "loading": "lazy" } } },
+
+      {
+        "_id": "pdp-sg-001",
+        "tag": "div",
+        "classes": ["s-pdp-row"],
+        "children": ["pdp-sg-c1", "pdp-sg-c2"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-sg-c1", "tag": "div", "classes": ["s-pdp-col"], "children": ["pdp-sg-c1-h", "pdp-sg-c1-list"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-sg-c1-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-sg-c1-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-sg-c1-h-t", "text": true, "v": "Servizi" },
+      { "_id": "pdp-sg-c1-list", "tag": "div", "classes": ["s-pdp-tagslist", "s-pdp-services-list"], "children": ["pdp-sg-c1-pill"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-sg-c1-pill", "tag": "div", "classes": ["s-pdp-pill"], "children": ["pdp-sg-c1-pill-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-sg-c1-pill-t", "text": true, "v": "[Service Pill — sostituisci con Collection List filtrata su Services Used]" },
+
+      { "_id": "pdp-sg-c2", "tag": "div", "classes": ["s-pdp-col"], "children": ["pdp-sg-c2-h", "pdp-sg-c2-list"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-sg-c2-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-sg-c2-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-sg-c2-h-t", "text": true, "v": "Attrezzatura" },
+      { "_id": "pdp-sg-c2-list", "tag": "div", "classes": ["s-pdp-tagslist", "s-pdp-gear-list"], "children": ["pdp-sg-c2-pill"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-sg-c2-pill", "tag": "div", "classes": ["s-pdp-pill"], "children": ["pdp-sg-c2-pill-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-sg-c2-pill-t", "text": true, "v": "[Gear Pill — sostituisci con Collection List filtrata su Gear Used]" },
+
+      {
+        "_id": "pdp-rl-001",
+        "tag": "div",
+        "classes": ["s-pdp-relatedsection"],
+        "children": ["pdp-rl-h", "pdp-rl-grid"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-rl-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-rl-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-rl-h-t", "text": true, "v": "Progetti Correlati" },
+      { "_id": "pdp-rl-grid", "tag": "div", "classes": ["s-pdp-relatedgrid", "s-pdp-related-list"], "children": ["pdp-rl-card"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-rl-card", "tag": "div", "classes": ["s-pdp-relatedcard"], "children": ["pdp-rl-card-img", "pdp-rl-card-overlay", "pdp-rl-card-content"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-rl-card-img", "tag": "img", "classes": ["s-pdp-relatedimg"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/600x900/1a1a1d/333.png&text=Related", "alt": "Related project", "loading": "lazy" } } },
+      { "_id": "pdp-rl-card-overlay", "tag": "div", "classes": ["s-pdp-relatedoverlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-rl-card-content", "tag": "div", "classes": ["s-pdp-relatedcontent"], "children": ["pdp-rl-card-cat", "pdp-rl-card-title"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-rl-card-cat", "tag": "div", "classes": ["s-pdp-relatedcat"], "children": ["pdp-rl-card-cat-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-rl-card-cat-t", "text": true, "v": "[Bind: Category]" },
+      { "_id": "pdp-rl-card-title", "tag": "h4", "classes": ["s-pdp-relatedtitle"], "children": ["pdp-rl-card-title-t"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "pdp-rl-card-title-t", "text": true, "v": "[Bind: Name]" }
+    ],
+    "styles": [
+      { "_id": "s-pdp-page", "fake": false, "type": "class", "name": "rd-pdp", "namespace": "", "comb": "", "styleLess": "position: relative; z-index: 1; background-color: transparent; color: hsla(240,14.29%,96.47%,1); min-height: 100vh;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-hero", "fake": false, "type": "class", "name": "rd-pdp__hero", "namespace": "", "comb": "", "styleLess": "position: relative; height: 70vh; min-height: 400px; overflow: hidden;", "variants": { "small": { "styleLess": "height: 60vh; min-height: 360px;" }, "tiny": { "styleLess": "height: 55vh;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-herobg", "fake": false, "type": "class", "name": "rd-pdp__hero-bg", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; z-index: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-heroimg", "fake": false, "type": "class", "name": "rd-pdp__hero-img", "namespace": "", "comb": "", "styleLess": "width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%); mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-herooverlay", "fake": false, "type": "class", "name": "rd-pdp__hero-overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: linear-gradient(to top, hsla(240,5.88%,3.33%,1) 0%, rgba(8,8,9,0.85) 20%, rgba(8,8,9,0.4) 55%, rgba(8,8,9,0.55) 100%);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-heroinner", "fake": false, "type": "class", "name": "rd-pdp__hero-inner", "namespace": "", "comb": "", "styleLess": "position: absolute; bottom: 60px; left: 0px; right: 0px; padding-left: 64px; padding-right: 64px; max-width: 1100px; margin-left: auto; margin-right: auto; display: flex; flex-direction: column; gap: 16px; z-index: 1;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "bottom: 40px; padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-backlink", "fake": false, "type": "class", "name": "rd-pdp__back-link", "namespace": "", "comb": "", "styleLess": "display: inline-block; font-family: Barlow, sans-serif; font-weight: 500; font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 8px; align-self: flex-start; transition: color 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-category", "fake": false, "type": "class", "name": "rd-pdp__category", "namespace": "", "comb": "", "styleLess": "font-family: Barlow Condensed, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-title", "fake": false, "type": "class", "name": "rd-pdp__title", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 56px; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240,14.29%,96.47%,1); line-height: 1; margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 44px;" }, "tiny": { "styleLess": "font-size: 32px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-pdp-herometa", "fake": false, "type": "class", "name": "rd-pdp__hero-meta", "namespace": "", "comb": "", "styleLess": "display: flex; flex-wrap: wrap; gap: 32px; margin-top: 8px;", "variants": { "small": { "styleLess": "gap: 24px;" }, "tiny": { "styleLess": "flex-direction: column; gap: 16px;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-metaitem", "fake": false, "type": "class", "name": "rd-pdp__meta-item", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 4px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-metalabel", "fake": false, "type": "class", "name": "rd-pdp__meta-label", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 400; font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-metavalue", "fake": false, "type": "class", "name": "rd-pdp__meta-value", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 500; font-size: 15px; color: hsla(240,14.29%,96.47%,1);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-body", "fake": false, "type": "class", "name": "rd-pdp__body", "namespace": "", "comb": "", "styleLess": "max-width: 1100px; margin-left: auto; margin-right: auto; padding-top: 80px; padding-right: 64px; padding-bottom: 100px; padding-left: 64px; display: flex; flex-direction: column; gap: 72px;", "variants": { "medium": { "styleLess": "padding-top: 64px; padding-right: 40px; padding-bottom: 80px; padding-left: 40px; gap: 64px;" }, "small": { "styleLess": "padding-top: 56px; padding-right: 24px; padding-bottom: 72px; padding-left: 24px; gap: 56px;" }, "tiny": { "styleLess": "padding-top: 48px; padding-bottom: 64px; gap: 48px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-pdp-stats", "fake": false, "type": "class", "name": "rd-pdp__stats", "namespace": "", "comb": "", "styleLess": "display: flex; justify-content: center; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.06); border-right-color: rgba(255,255,255,0.06); border-bottom-color: rgba(255,255,255,0.06); border-left-color: rgba(255,255,255,0.06); background-color: rgba(255,255,255,0.03); overflow: hidden;", "variants": { "small": { "styleLess": "flex-direction: column;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-statitem", "fake": false, "type": "class", "name": "rd-pdp__stat-item", "namespace": "", "comb": "", "styleLess": "flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 28px; padding-right: 16px; padding-bottom: 28px; padding-left: 16px; border-right-width: 1px; border-right-style: solid; border-right-color: rgba(255,255,255,0.06);", "variants": { "small": { "styleLess": "border-right-width: 0px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.06);" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-statvalue", "fake": false, "type": "class", "name": "rd-pdp__stat-value", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 40px; color: hsla(48,100%,52.16%,1); letter-spacing: 0.05em; line-height: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-statlabel", "fake": false, "type": "class", "name": "rd-pdp__stat-label", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 400; font-size: 12px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; text-align: center;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-overview", "fake": false, "type": "class", "name": "rd-pdp__overview", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 16px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-sectiontitle", "fake": false, "type": "class", "name": "rd-pdp__section-title", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 20px; text-transform: uppercase; letter-spacing: 0.1em; color: hsla(48,100%,52.16%,1); margin-top: 0px; margin-bottom: 0px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-overviewtext", "fake": false, "type": "class", "name": "rd-pdp__overview-text", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 300; font-size: 18px; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 800px; margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 16px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-pdp-deliverables", "fake": false, "type": "class", "name": "rd-pdp__deliverables", "namespace": "", "comb": "", "styleLess": "display: flex; align-items: center; gap: 20px; padding-top: 20px; padding-right: 28px; padding-bottom: 20px; padding-left: 28px; background-color: rgba(255,214,10,0.04); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,214,10,0.12); border-right-color: rgba(255,214,10,0.12); border-bottom-color: rgba(255,214,10,0.12); border-left-color: rgba(255,214,10,0.12);", "variants": { "small": { "styleLess": "flex-direction: column; align-items: flex-start; gap: 8px; padding-right: 20px; padding-left: 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-dlabel", "fake": false, "type": "class", "name": "rd-pdp__deliverables-label", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0.15em; color: hsla(48,100%,52.16%,1); flex-shrink: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-dvalue", "fake": false, "type": "class", "name": "rd-pdp__deliverables-value", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 400; font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.5;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-row", "fake": false, "type": "class", "name": "rd-pdp__row", "namespace": "", "comb": "", "styleLess": "display: flex; gap: 48px;", "variants": { "small": { "styleLess": "flex-direction: column; gap: 36px;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-col", "fake": false, "type": "class", "name": "rd-pdp__col", "namespace": "", "comb": "", "styleLess": "flex: 1; display: flex; flex-direction: column; gap: 16px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-coltext", "fake": false, "type": "class", "name": "rd-pdp__col-text", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 300; font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.6); margin-top: 0px; margin-bottom: 0px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-videosection", "fake": false, "type": "class", "name": "rd-pdp__video-section", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 20px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-videowrap", "fake": false, "type": "class", "name": "rd-pdp__video-wrap", "namespace": "", "comb": "", "styleLess": "position: relative; width: 100%; padding-bottom: 56.25%; overflow: hidden; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.08); background-color: hsla(240,5.41%,10.59%,1);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-workflowsection", "fake": false, "type": "class", "name": "rd-pdp__workflow-section", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 24px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-workflow", "fake": false, "type": "class", "name": "rd-pdp__workflow", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); grid-column-gap: 16px; grid-row-gap: 16px;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr 1fr;" }, "tiny": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-wfstep", "fake": false, "type": "class", "name": "rd-pdp__wf-step", "namespace": "", "comb": "", "styleLess": "background-color: rgba(255,255,255,0.03); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.08); padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.2s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-wfnum", "fake": false, "type": "class", "name": "rd-pdp__wf-num", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 28px; color: hsla(48,100%,52.16%,1); opacity: 0.5; line-height: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-wflabel", "fake": false, "type": "class", "name": "rd-pdp__wf-label", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 500; font-size: 14px; color: hsla(240,14.29%,96.47%,1);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-gallerysection", "fake": false, "type": "class", "name": "rd-pdp__gallery-section", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 24px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-gallery", "fake": false, "type": "class", "name": "rd-pdp__gallery", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 16px; grid-row-gap: 16px;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-galleryitem", "fake": false, "type": "class", "name": "rd-pdp__gallery-item", "namespace": "", "comb": "", "styleLess": "position: relative; overflow: hidden; padding-bottom: 56.25%; cursor: pointer; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.08);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-galleryimg", "fake": false, "type": "class", "name": "rd-pdp__gallery-img", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-tagslist", "fake": false, "type": "class", "name": "rd-pdp__tags-list", "namespace": "", "comb": "", "styleLess": "display: flex; flex-wrap: wrap; gap: 8px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-services-list", "fake": false, "type": "class", "name": "rd-pdp__services-list", "namespace": "", "comb": "&", "styleLess": "", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-gear-list", "fake": false, "type": "class", "name": "rd-pdp__gear-list", "namespace": "", "comb": "&", "styleLess": "", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-pill", "fake": false, "type": "class", "name": "rd-pdp__pill", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 500; font-size: 13px; color: hsla(240,14.29%,96.47%,1); padding-top: 8px; padding-right: 16px; padding-bottom: 8px; padding-left: 16px; background-color: rgba(255,255,255,0.05); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.1); border-right-color: rgba(255,255,255,0.1); border-bottom-color: rgba(255,255,255,0.1); border-left-color: rgba(255,255,255,0.1); transition: all 0.2s ease;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-relatedsection", "fake": false, "type": "class", "name": "rd-pdp__related-section", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 24px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedgrid", "fake": false, "type": "class", "name": "rd-pdp__related-grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: 1fr 1fr 1fr; grid-column-gap: 16px; grid-row-gap: 16px;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-related-list", "fake": false, "type": "class", "name": "rd-pdp__related-list", "namespace": "", "comb": "&", "styleLess": "", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedcard", "fake": false, "type": "class", "name": "rd-pdp__related-card", "namespace": "", "comb": "", "styleLess": "position: relative; overflow: hidden; padding-bottom: 177.77%; cursor: pointer; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(240,4%,15.69%,1); border-right-color: hsla(240,4%,15.69%,1); border-bottom-color: hsla(240,4%,15.69%,1); border-left-color: hsla(240,4%,15.69%,1); transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedimg", "fake": false, "type": "class", "name": "rd-pdp__related-img", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedoverlay", "fake": false, "type": "class", "name": "rd-pdp__related-overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: linear-gradient(to top, rgba(8,8,9,0.85) 0%, rgba(8,8,9,0.2) 50%, transparent 100%);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedcontent", "fake": false, "type": "class", "name": "rd-pdp__related-content", "namespace": "", "comb": "", "styleLess": "position: absolute; bottom: 24px; left: 24px; right: 24px; z-index: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedcat", "fake": false, "type": "class", "name": "rd-pdp__related-cat", "namespace": "", "comb": "", "styleLess": "display: block; font-family: Barlow Condensed, sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1); opacity: 0.8; margin-bottom: 8px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedtitle", "fake": false, "type": "class", "name": "rd-pdp__related-title", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 22px; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240,14.29%,96.47%,1); line-height: 0.88; margin-top: 0px; margin-bottom: 0px;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   EMBED CODE — DA INCOLLARE NELL'EMBED DENTRO IL TEMPLATE
+   ════════════════════════════════════════════════════════════ */
+var embedCode = String.raw`<style>
+/* ── Backup styles (fallback se le classi del paste non funzionano) ── */
+.rd-pdp { position: relative; z-index: 1; background: transparent; color: #F5F5F7; min-height: 100vh; }
+
+/* Blurred bg dal cover */
+.rd-pdp__bg-blur {
+  position: fixed; inset: 0; z-index: -1;
+  background-size: cover; background-position: center;
+  filter: blur(80px) saturate(1.4);
+  opacity: 0.18;
+  transform: scale(1.2);
+  pointer-events: none;
+}
+.rd-pdp__bg-blur::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, #080809 80%);
+}
+
+/* Hero hover (none) — back link hover */
+.rd-pdp__back-link { transition: color 0.3s ease; }
+.rd-pdp__back-link:hover { color: #FFD60A; }
+
+/* Workflow step hover */
+.rd-pdp__wf-step { transition: border-color 0.2s ease; }
+.rd-pdp__wf-step:hover { border-color: rgba(255,214,10,0.3) !important; }
+
+/* Pill hover */
+.rd-pdp__pill { transition: all 0.2s ease; }
+.rd-pdp__pill:hover {
+  border-color: #FFD60A !important;
+  color: #FFD60A !important;
+}
+
+/* Gallery item hover */
+.rd-pdp__gallery-item { cursor: pointer; }
+.rd-pdp__gallery-item img { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.rd-pdp__gallery-item:hover img { transform: scale(1.05); }
+
+/* Related card hover (yellow line + lift) */
+.rd-pdp__related-card { transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease; }
+.rd-pdp__related-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: #FFD60A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+  z-index: 2;
+}
+.rd-pdp__related-card:hover::before { transform: scaleX(1); }
+.rd-pdp__related-card:hover {
+  border-color: #FFD60A !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(255,214,10,0.03);
+  transform: translateY(-6px);
+}
+.rd-pdp__related-card:hover .rd-pdp__related-img {
+  transform: scale(1.05);
+}
+
+/* ── LIGHTBOX ── */
+.rd-pdp__lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8,8,9,0.96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 100px;
+}
+.rd-pdp__lightbox.is-open {
+  display: flex;
+  animation: rdLbIn 0.3s ease;
+}
+@keyframes rdLbIn { from { opacity: 0; } to { opacity: 1; } }
+
+.rd-pdp__lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: default;
+  animation: rdLbImgIn 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes rdLbImgIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.rd-pdp__lightbox-close,
+.rd-pdp__lightbox-arrow {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #F5F5F7;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Big Shoulders Display', sans-serif;
+}
+.rd-pdp__lightbox-close { top: 24px; right: 24px; }
+.rd-pdp__lightbox-arrow.is-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+.rd-pdp__lightbox-arrow.is-next { right: 24px; top: 50%; transform: translateY(-50%); }
+.rd-pdp__lightbox-close:hover,
+.rd-pdp__lightbox-arrow:hover {
+  border-color: #FFD60A;
+  color: #FFD60A;
+  background: rgba(255,214,10,0.1);
+}
+.rd-pdp__lightbox-counter {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+@media (max-width: 768px) {
+  .rd-pdp__lightbox { padding: 60px 16px; }
+  .rd-pdp__lightbox-arrow { width: 44px; height: 44px; }
+  .rd-pdp__lightbox-arrow.is-prev { left: 12px; }
+  .rd-pdp__lightbox-arrow.is-next { right: 12px; }
+  .rd-pdp__lightbox-close { top: 12px; right: 12px; width: 44px; height: 44px; }
+}
+</style>
+
+<!-- Blur background div -->
+<div class="rd-pdp__bg-blur" aria-hidden="true"></div>
+
+<!-- Lightbox HTML -->
+<div class="rd-pdp__lightbox" aria-hidden="true">
+  <button class="rd-pdp__lightbox-close" aria-label="Chiudi">&#10005;</button>
+  <button class="rd-pdp__lightbox-arrow is-prev" aria-label="Precedente">&#8592;</button>
+  <button class="rd-pdp__lightbox-arrow is-next" aria-label="Successivo">&#8594;</button>
+  <img class="rd-pdp__lightbox-img" src="" alt="">
+  <div class="rd-pdp__lightbox-counter"></div>
+</div>
+
+<script>
+(function() {
+  function init() {
+    /* ── 1. Set blur bg dall'immagine cover dell'hero ── */
+    var heroImg = document.querySelector('.rd-pdp__hero-img');
+    var blurBg = document.querySelector('.rd-pdp__bg-blur');
+    if (heroImg && blurBg) {
+      function applyBg() {
+        if (heroImg.src) {
+          blurBg.style.backgroundImage = 'url(' + heroImg.src + ')';
+        }
+      }
+      if (heroImg.complete) applyBg();
+      else heroImg.addEventListener('load', applyBg);
+    }
+
+    /* ── 2. Lightbox gallery ── */
+    var lightbox = document.querySelector('.rd-pdp__lightbox');
+    var lightboxImg = lightbox && lightbox.querySelector('.rd-pdp__lightbox-img');
+    var lightboxCounter = lightbox && lightbox.querySelector('.rd-pdp__lightbox-counter');
+    var btnClose = lightbox && lightbox.querySelector('.rd-pdp__lightbox-close');
+    var btnPrev = lightbox && lightbox.querySelector('.rd-pdp__lightbox-arrow.is-prev');
+    var btnNext = lightbox && lightbox.querySelector('.rd-pdp__lightbox-arrow.is-next');
+
+    var galleryItems = document.querySelectorAll('.rd-pdp__gallery-item');
+    var images = [];
+    var currentIdx = 0;
+
+    galleryItems.forEach(function(item, i) {
+      var img = item.querySelector('img');
+      if (img && img.src) images.push({ src: img.src, alt: img.alt || '' });
+      item.style.cursor = 'pointer';
+      item.addEventListener('click', function() {
+        currentIdx = i;
+        showImage();
+        if (lightbox) lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function showImage() {
+      if (lightboxImg && images[currentIdx]) {
+        lightboxImg.src = images[currentIdx].src;
+        lightboxImg.alt = images[currentIdx].alt;
+      }
+      if (lightboxCounter) {
+        lightboxCounter.textContent = (currentIdx + 1) + ' / ' + images.length;
+      }
+    }
+
+    function close() {
+      if (lightbox) lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    function prev() {
+      if (!images.length) return;
+      currentIdx = (currentIdx - 1 + images.length) % images.length;
+      showImage();
+    }
+    function next() {
+      if (!images.length) return;
+      currentIdx = (currentIdx + 1) % images.length;
+      showImage();
+    }
+
+    if (btnClose) btnClose.addEventListener('click', close);
+    if (btnPrev) btnPrev.addEventListener('click', prev);
+    if (btnNext) btnNext.addEventListener('click', next);
+    if (lightbox) lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) close();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (!lightbox || !lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') next();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+<\/script>`;
+
+document.getElementById('embed-code').value = embedCode;
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value.trim()).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

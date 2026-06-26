@@ -1,257 +1,240 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import DotBackground from './DotBackground';
+import { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useSplitText } from '../hooks/useSplitText';
 import PROJECTS from '../data/projects';
-import CtaBanner from './CtaBanner';
-
+import CtaFinale from './CtaFinale';
 import styles from '../styles/ProjectsPage.module.css';
+
+import logoVergnano from '../assets/clients/vergnano.webp';
+import logoTorinoFC from '../assets/clients/torino-fc.png';
+import logoKappa from '../assets/clients/kappa.png';
+import logoLigier from '../assets/clients/ligier.avif';
+import logoRedbull from '../assets/clients/redbull.avif';
+import logoPepsi from '../assets/clients/pepsi.png';
+import logoLindt from '../assets/clients/lindt.webp';
+import logoStellantis from '../assets/clients/stellantis.avif';
+import logoPeroni from '../assets/clients/peroni.png';
+import logoIqos from '../assets/clients/iqos.webp';
+import logoFutur from '../assets/clients/futurfestival.png';
+import logoKozel from '../assets/clients/kozel.png';
+
+const FEATURED_LOGOS = [
+  logoVergnano, logoTorinoFC, logoKappa, logoLigier, logoRedbull, logoPepsi,
+  logoLindt, logoStellantis, logoPeroni, logoIqos, logoFutur, logoKozel,
+];
 
 const CATEGORIES = [
   'Tutti',
   ...Array.from(new Set(PROJECTS.map((p) => p.category))),
 ];
 
+const SORT_OPTIONS = [
+  { value: 'year-desc', label: 'Più recenti' },
+  { value: 'year-asc', label: 'Più vecchi' },
+  { value: 'name-asc', label: 'Nome A-Z' },
+  { value: 'name-desc', label: 'Nome Z-A' },
+];
+
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState('Tutti');
-  const [activeProject, setActiveProject] = useState(null);
-  const [isClosing, setIsClosing] = useState(false);
-  const location = useLocation();
-
-  const closeProject = () => {
-    setIsClosing(true);
-    setTimeout(() => {
-      setActiveProject(null);
-      setIsClosing(false);
-    }, 400);
-  };
+  const [sortBy, setSortBy] = useState('year-desc');
+  const [search, setSearch] = useState('');
+  const headerRef = useScrollReveal();
+  const headingRef = useSplitText({ delay: 25 });
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (location.state?.openProject != null) {
-      const idx = location.state.openProject;
-      if (idx >= 0 && idx < PROJECTS.length) {
-        setActiveProject(PROJECTS[idx]);
-      }
-      // Clear the state so refreshing doesn't re-open
-      window.history.replaceState({}, '');
-    }
   }, []);
 
-  useEffect(() => {
-    if (activeProject !== null) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+  const filtered = useMemo(() => {
+    let list = activeFilter === 'Tutti'
+      ? [...PROJECTS]
+      : PROJECTS.filter((p) => p.category === activeFilter);
+
+    // Search
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
+      list = list.filter((p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.client.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.tag && p.tag.toLowerCase().includes(q))
+      );
     }
-    return () => { document.body.style.overflow = ''; };
-  }, [activeProject]);
 
-  const filtered = activeFilter === 'Tutti'
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.category === activeFilter);
+    // Sort
+    list.sort((a, b) => {
+      switch (sortBy) {
+        case 'year-asc':
+          return parseInt(a.year, 10) - parseInt(b.year, 10);
+        case 'year-desc':
+          return parseInt(b.year, 10) - parseInt(a.year, 10);
+        case 'name-asc':
+          return a.title.localeCompare(b.title);
+        case 'name-desc':
+          return b.title.localeCompare(a.title);
+        default:
+          return 0;
+      }
+    });
 
-  const related = activeProject
-    ? PROJECTS.filter(
-        (p) => p.category === activeProject.category && p.title !== activeProject.title
-      ).concat(
-        PROJECTS.filter(
-          (p) => p.category !== activeProject.category && p.title !== activeProject.title
-        )
-      ).slice(0, 3)
-    : [];
+    return list;
+  }, [activeFilter, sortBy, search]);
 
   return (
-    <section className={styles.section}>
-      <DotBackground />
-
-      <div className={styles.inner}>
-        <div className={styles.header}>
-          <Link to="/" className={styles.backLink}>← Torna alla home</Link>
-          <p className={styles.tag}>PORTFOLIO COMPLETO</p>
-          <h1 className={styles.heading}>
-            TUTTI I PROGETTI<span className={styles.pulseDot}>●</span>
-          </h1>
-          <p className={styles.subtitle}>
-            {PROJECTS.length} progetti — Filtra per categoria
-          </p>
-        </div>
-
-        <div className={styles.filters}>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              className={`${styles.filterBtn} ${activeFilter === cat ? styles.filterActive : ''}`}
-              onClick={() => setActiveFilter(cat)}
-            >
-              {cat}
-              {cat === 'Tutti' && <span className={styles.filterCount}>{PROJECTS.length}</span>}
-              {cat !== 'Tutti' && (
-                <span className={styles.filterCount}>
-                  {PROJECTS.filter((p) => p.category === cat).length}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        <div className={styles.grid}>
-          {filtered.map((project, i) => (
-            <div
-              key={project.title}
-              className={styles.card}
-              style={{ animationDelay: `${i * 0.06}s` }}
-              onClick={() => setActiveProject(project)}
-            >
-              <img src={project.image} alt={project.title} className={styles.cardImg} />
-              <div className={styles.cardOverlay}>
-                <span className={styles.cardCategory}>{project.category}</span>
-                <h3 className={styles.cardTitle}>{project.title}</h3>
-                <div className={styles.cardMeta}>
-                  <span>{project.client}</span>
-                  <span>{project.year}</span>
-                </div>
-                <span className={styles.cardLink}>Vedi progetto →</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {filtered.length === 0 && (
-          <p className={styles.empty}>Nessun progetto in questa categoria.</p>
-        )}
-      </div>
-
-      {/* Project Detail Modal */}
-      {activeProject && (
-        <div className={`${styles.modal} ${isClosing ? styles.modalClosing : ''}`}>
-          <div className={styles.modalScroll}>
-            <button
-              className={styles.modalClose}
-              onClick={closeProject}
-              aria-label="Chiudi"
-            >
-              ✕
-            </button>
-
-            <div className={styles.modalHero}>
-              <img src={activeProject.image} alt={activeProject.title} className={styles.modalHeroImg} />
-              <div className={styles.modalHeroOverlay} />
-              <div className={styles.modalHeroContent}>
-                <span className={styles.modalCategory}>{activeProject.category}</span>
-                <h2 className={styles.modalTitle}>{activeProject.title}</h2>
-                <div className={styles.modalMeta}>
-                  <div className={styles.modalMetaItem}>
-                    <span className={styles.modalMetaLabel}>Cliente</span>
-                    <span className={styles.modalMetaValue}>{activeProject.client}</span>
-                  </div>
-                  <div className={styles.modalMetaItem}>
-                    <span className={styles.modalMetaLabel}>Anno</span>
-                    <span className={styles.modalMetaValue}>{activeProject.year}</span>
-                  </div>
-                  <div className={styles.modalMetaItem}>
-                    <span className={styles.modalMetaLabel}>Durata</span>
-                    <span className={styles.modalMetaValue}>{activeProject.duration}</span>
-                  </div>
-                  <div className={styles.modalMetaItem}>
-                    <span className={styles.modalMetaLabel}>Team</span>
-                    <span className={styles.modalMetaValue}>{activeProject.team} persone</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.modalBody}>
-              <div className={styles.modalStats}>
-                {activeProject.results.map((r) => (
-                  <div key={r.label} className={styles.modalStatItem}>
-                    <span className={styles.modalStatValue}>{r.value}</span>
-                    <span className={styles.modalStatLabel}>{r.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className={styles.modalOverview}>
-                <h3 className={styles.modalSectionTitle}>Il Progetto</h3>
-                <p className={styles.modalTextLarge}>{activeProject.desc}</p>
-              </div>
-
-              <div className={styles.modalDeliverables}>
-                <span className={styles.modalDeliverablesLabel}>Deliverables</span>
-                <span className={styles.modalDeliverablesValue}>{activeProject.deliverables}</span>
-              </div>
-
-              <div className={styles.modalRow}>
-                <div className={styles.modalCol}>
-                  <h3 className={styles.modalSectionTitle}>La Sfida</h3>
-                  <p className={styles.modalText}>{activeProject.challenge}</p>
-                </div>
-                <div className={styles.modalCol}>
-                  <h3 className={styles.modalSectionTitle}>Il Nostro Approccio</h3>
-                  <p className={styles.modalText}>{activeProject.approach}</p>
-                </div>
-              </div>
-
-              <div className={styles.modalWorkflowSection}>
-                <h3 className={styles.modalSectionTitle}>Il Nostro Workflow</h3>
-                <div className={styles.modalWorkflow}>
-                  {activeProject.workflow.map((step, idx) => (
-                    <div key={step} className={styles.modalWorkflowStep}>
-                      <span className={styles.modalWorkflowNum}>{String(idx + 1).padStart(2, '0')}</span>
-                      <span className={styles.modalWorkflowLabel}>{step}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className={styles.modalRow}>
-                <div className={styles.modalCol}>
-                  <h3 className={styles.modalSectionTitle}>Servizi</h3>
-                  <div className={styles.modalServicesTags}>
-                    {activeProject.services.map((s) => (
-                      <span key={s} className={styles.modalServiceTag}>{s}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className={styles.modalCol}>
-                  <h3 className={styles.modalSectionTitle}>Attrezzatura</h3>
-                  <div className={styles.modalServicesTags}>
-                    {activeProject.gear.map((g) => (
-                      <span key={g} className={styles.modalServiceTag}>{g}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {related.length > 0 && (
-                <div className={styles.modalRelated}>
-                  <h3 className={styles.modalSectionTitle}>Progetti Correlati</h3>
-                  <div className={styles.modalRelatedGrid}>
-                    {related.map((p) => (
-                      <div
-                        key={p.title}
-                        className={styles.modalRelatedCard}
-                        onClick={() => {
-                          setActiveProject(p);
-                          document.querySelector(`.${styles.modalScroll}`)?.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                      >
-                        <img src={p.image} alt={p.title} className={styles.modalRelatedImg} />
-                        <div className={styles.modalRelatedOverlay}>
-                          <span className={styles.modalRelatedCategory}>{p.category}</span>
-                          <h4 className={styles.modalRelatedTitle}>{p.title}</h4>
-                          <span className={styles.modalRelatedLink}>Vedi progetto →</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <CtaBanner onCtaClick={closeProject} />
+    <article className={styles.page}>
+      <section className={styles.hero}>
+        <div className={styles.heroBg} />
+        <div className={styles.heroInner}>
+          <div className={styles.header} ref={headerRef}>
+            <Link to="/" className={styles.backLink} data-reveal="fade">
+              ← Torna alla home
+            </Link>
+            <p className={styles.tag} data-reveal="fade">PORTFOLIO COMPLETO</p>
+            <h1 className={styles.heading} ref={headingRef}>
+              TUTTI I PROGETTI
+            </h1>
+            <p className={styles.subtitle} data-reveal="fade">
+              {PROJECTS.length} lavori — Filtra, cerca, esplora
+            </p>
           </div>
         </div>
-      )}
-    </section>
+        <div className={styles.heroTrust}>
+          <div className={styles.heroTrustTrack}>
+            {[...FEATURED_LOGOS, ...FEATURED_LOGOS].map((logo, i) => (
+              <img key={i} src={logo} alt="" className={styles.heroTrustLogo} loading="lazy" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.inner}>
+
+          {/* TOOLBAR — search + sort */}
+          <div className={styles.toolbar}>
+            <div className={styles.searchWrap}>
+              <svg
+                className={styles.searchIcon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Cerca progetto, cliente, categoria..."
+                className={styles.searchInput}
+              />
+              {search && (
+                <button
+                  className={styles.searchClear}
+                  onClick={() => setSearch('')}
+                  aria-label="Cancella ricerca"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+
+            <div className={styles.sortWrap}>
+              <span className={styles.sortLabel}>ORDINA</span>
+              <select
+                className={styles.sortSelect}
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+              >
+                {SORT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* FILTERS */}
+          <div className={styles.filters}>
+            {CATEGORIES.map((cat) => {
+              const count = cat === 'Tutti'
+                ? PROJECTS.length
+                : PROJECTS.filter((p) => p.category === cat).length;
+              const isActive = activeFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  className={`${styles.filterBtn} ${isActive ? styles.filterActive : ''}`}
+                  onClick={() => setActiveFilter(cat)}
+                >
+                  <span className={styles.filterDot} />
+                  <span className={styles.filterLabel}>{cat}</span>
+                  <span className={styles.filterCount}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* COUNTER */}
+          <div className={styles.counter}>
+            <span className={styles.counterNum}>{filtered.length}</span>
+            <span className={styles.counterLabel}>
+              {filtered.length === 1 ? 'progetto trovato' : 'progetti trovati'}
+            </span>
+          </div>
+
+          {/* GRID — 2 colonne 16:9 */}
+          {filtered.length > 0 ? (
+            <div className={styles.grid}>
+              {filtered.map((project, i) => (
+                <Link
+                  key={project.slug || project.title}
+                  to={`/progetti/${project.slug}`}
+                  className={styles.card}
+                  style={{ animationDelay: `${i * 0.05}s` }}
+                >
+                  <div className={styles.cardImgWrap}>
+                    <img src={project.image} alt={project.title} className={styles.cardImg} />
+                  </div>
+                  <div className={styles.cardOverlay} />
+                  <div className={styles.cardContent}>
+                    <span className={styles.cardCategory}>{project.category}</span>
+                    <h3 className={styles.cardTitle}>{project.title}</h3>
+                    <div className={styles.cardMeta}>
+                      <span>{project.client}</span>
+                      <span className={styles.cardDot}>•</span>
+                      <span>{project.year}</span>
+                    </div>
+                  </div>
+                  <span className={styles.cardNum}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className={styles.empty}>
+              <p className={styles.emptyText}>Nessun progetto trovato.</p>
+              <button
+                className={styles.emptyReset}
+                onClick={() => {
+                  setActiveFilter('Tutti');
+                  setSearch('');
+                }}
+              >
+                Reset filtri
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <CtaFinale />
+    </article>
   );
 }

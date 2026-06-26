@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Service Template Page</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; color: #FFD60A; }
+  .section p { color: #aaa; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 380px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 11px; resize: vertical; margin-top: 12px; }
+  .bindings { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  .bindings th { background: #1a1a1a; color: #FFD60A; text-align: left; padding: 10px 12px; border: 1px solid #333; }
+  .bindings td { padding: 10px 12px; border: 1px solid #2a2a2a; color: #ccc; }
+  .bindings code { background: #1a1a1a; color: #FFD60A; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+  .step { background: #1a1a1a; padding: 16px 20px; border-left: 3px solid #FFD60A; margin-bottom: 12px; border-radius: 4px; }
+  .step strong { color: #FFD60A; }
+  .warning { background: #2a1a1a; padding: 16px 20px; border-left: 3px solid #ff6b6b; margin-bottom: 12px; border-radius: 4px; color: #ffb3b3; }
+  .warning strong { color: #ff6b6b; }
+  kbd { background: #2a2a2a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Service Template Page — Webflow Paste</h1>
+<p class="desc">Pagina dettaglio servizio v2 (CMS semplificato, 31 campi). Usa classi globali (<code>rd-section</code>, <code>rd-tag</code>, <code>rd-heading-h2</code>, <code>rd-btn</code>, <code>rd-marquee</code>) + symbol per Process e CtaFinale.</p>
+
+<div class="section">
+  <h3>Workflow di setup</h3>
+  <div class="step"><strong>1.</strong> Webflow Designer → Pages → Services → <strong>Template</strong></div>
+  <div class="step"><strong>2.</strong> Cancella tutto il contenuto attuale del template page</div>
+  <div class="step"><strong>3.</strong> Click <strong>"Copia Struttura Template"</strong> → vai nel canvas Webflow → <kbd>Cmd+V</kbd></div>
+  <div class="step"><strong>4.</strong> Click <strong>"Copia Footer Code"</strong> → <strong>Project Settings → Custom Code → Footer Code</strong> → incolla → Save Changes</div>
+  <div class="step"><strong>5.</strong> Nel template page, sostituisci i 2 placeholder con i Webflow Symbols esistenti:
+    <ul style="margin:8px 0 0 20px;color:#ccc">
+      <li>Trova <code>svc-process-placeholder</code> nel Navigator → eliminalo → trascina dentro il Symbol <strong>"Process"</strong> (quello della home con 4 step)</li>
+      <li>Trova <code>svc-cta-placeholder</code> → eliminalo → trascina dentro il Symbol <strong>"CtaFinale"</strong> (quello della home "HAI UN PROGETTO IN MENTE?")</li>
+    </ul>
+  </div>
+  <div class="step"><strong>6.</strong> Bindings: per ogni elemento con <code>[Bind: ...]</code>, click + Settings → "Get text/image from..." → seleziona il field CMS corrispondente (vedi tabella sotto)</div>
+  <div class="step"><strong>7.</strong> Hero image: <code>rd-svc__hero-img</code> → "Get image from..." → Cover Image</div>
+  <div class="step"><strong>8.</strong> Approach video poster: <code>rd-svc__approach-poster</code> (img) → "Get image from..." → Cover Image</div>
+  <div class="step"><strong>9.</strong> Approach video iframe: dentro <code>rd-svc__approach-video</code> trasforma il placeholder in un Video element → "Get video from..." → Showreel Link</div>
+  <div class="step"><strong>10.</strong> Related Projects: trasforma <code>rd-svc__related-grid</code> in Collection List → Source: <strong>Related Projects</strong> (multi-ref dell'item corrente) → Limit 4 → binda ogni card ai campi di Projects</div>
+  <div class="step"><strong>11.</strong> Hero trust marquee: i 12 <code>&lt;img&gt;</code> placeholder dentro <code>rd-svc__hero-trust-track</code> → sostituisci manualmente con i loghi reali dei clienti (gli stessi 12 della home Hero)</div>
+  <div class="warning"><strong>⚠️ Nota:</strong> Stats (200+/50+/8), section subtitles, inline CTAs e marquee loghi sono <strong>hardcoded nel template</strong>, NON vengono dal CMS. Se servono diversi per servizio, convertili manualmente in CMS fields.</div>
+</div>
+
+<div class="section">
+  <h3>📋 Step 1 — Copia Struttura Template</h3>
+  <p>Incolla nel template page dopo aver cancellato il contenuto attuale.</p>
+  <button class="copy-btn" onclick="copyJSON('templateJSON', this)">Copia Struttura Template</button>
+</div>
+
+<div class="section">
+  <h3>⚡ Step 2 — Copia codice da incollare in <strong>Project Settings → Custom Code → Footer Code</strong></h3>
+  <p style="color:#FFD60A">⚠️ Va in <strong>Project Settings → Custom Code → Footer Code</strong>, NON in un Embed di pagina. Funziona così sia nel Designer che sul sito pubblicato.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Footer Code</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly></textarea>
+  </details>
+</div>
+
+<div class="section">
+  <h3>🔗 Step 3 — Tabella Bindings (solo elementi CMS)</h3>
+  <p>Solo i campi che leggono dal CMS. Tutto il resto è hardcoded.</p>
+  <table class="bindings">
+    <thead><tr><th>Classe elemento</th><th>Field CMS</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3" style="background:#1a1a1a;color:#FFD60A;font-weight:700">HERO</td></tr>
+      <tr><td><code>rd-svc__hero-img</code></td><td>Cover Image</td><td>Get image from</td></tr>
+      <tr><td><code>rd-svc__hero-title</code></td><td>Name</td><td>Get text from</td></tr>
+      <tr><td><code>rd-svc__hero-tagline</code></td><td>Tagline</td><td>Get text from</td></tr>
+
+      <tr><td colspan="3" style="background:#1a1a1a;color:#FFD60A;font-weight:700">APPROACH VIDEO</td></tr>
+      <tr><td><code>rd-svc__approach-poster</code> (img)</td><td>Cover Image</td><td>Get image from</td></tr>
+      <tr><td><code>rd-svc__approach-video</code> (Video element)</td><td>Showreel Link</td><td>Get video from</td></tr>
+
+      <tr><td colspan="3" style="background:#1a1a1a;color:#FFD60A;font-weight:700">DELIVERABLES (6 campi)</td></tr>
+      <tr><td><code>rd-svc__offer-label</code> #1-#6</td><td>Offer 1 → Offer 6</td><td>Get text from</td></tr>
+
+      <tr><td colspan="3" style="background:#1a1a1a;color:#FFD60A;font-weight:700">IDEAL FOR (4 campi)</td></tr>
+      <tr><td><code>rd-svc__ideal-text</code> #1-#4</td><td>Ideal 1 → Ideal 4</td><td>Get text from</td></tr>
+
+      <tr><td colspan="3" style="background:#1a1a1a;color:#FFD60A;font-weight:700">FAQ (8 campi: 4 Q&A)</td></tr>
+      <tr><td><code>rd-svc__faq-q-text</code> #1-#4</td><td>FAQ 1/2/3/4 Question</td><td>Get text from</td></tr>
+      <tr><td><code>rd-svc__faq-a-text</code> #1-#4</td><td>FAQ 1/2/3/4 Answer</td><td>Get text from</td></tr>
+
+      <tr><td colspan="3" style="background:#1a1a1a;color:#FFD60A;font-weight:700">RELATED PROJECTS (Collection List)</td></tr>
+      <tr><td><code>rd-svc__related-grid</code></td><td>Related Projects</td><td>Convert to Collection List, limit 4</td></tr>
+      <tr><td><code>rd-svc__related-img</code></td><td>Cover Image (di Projects)</td><td>Get image from</td></tr>
+      <tr><td><code>rd-svc__related-tag</code></td><td>Tag (di Projects)</td><td>Get text from</td></tr>
+      <tr><td><code>rd-svc__related-title</code></td><td>Name (di Projects)</td><td>Get text from</td></tr>
+      <tr><td><code>rd-svc__related-card</code> (link)</td><td>Current Project</td><td>Settings → URL → Current Project</td></tr>
+
+      <tr><td colspan="3" style="background:#1a1a1a;color:#FFD60A;font-weight:700">SYMBOLS (inserimento manuale)</td></tr>
+      <tr><td><code>svc-process-placeholder</code></td><td>—</td><td>Sostituisci col Symbol <strong>Process</strong> della home</td></tr>
+      <tr><td><code>svc-cta-placeholder</code></td><td>—</td><td>Sostituisci col Symbol <strong>CtaFinale</strong> della home</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+var templateJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "svc-pg", "tag": "section", "classes": ["s-svc-page"], "children": ["svc-hero", "svc-approach", "svc-mq1", "svc-offer", "svc-div1", "svc-ideal", "svc-div2", "svc-process-placeholder", "svc-div3", "svc-faq", "svc-mq2", "svc-related", "svc-cta-placeholder"], "type": "Section", "data": { "tag": "section", "text": false } },
+
+      { "_id": "svc-hero", "tag": "div", "classes": ["s-svc-hero"], "children": ["svc-hero-bg", "svc-hero-inner"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-bg", "tag": "div", "classes": ["s-svc-herobg"], "children": ["svc-hero-img", "svc-hero-overlay"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-img", "tag": "img", "classes": ["s-svc-heroimg"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/1920x1080/1a1a1d/333.png&text=Service+Cover", "alt": "Service cover", "loading": "eager" } } },
+      { "_id": "svc-hero-overlay", "tag": "div", "classes": ["s-svc-herooverlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "svc-hero-inner", "tag": "div", "classes": ["s-svc-heroinner"], "children": ["svc-hero-back", "svc-hero-title", "svc-hero-tagline", "svc-hero-ctarow", "svc-hero-stats", "svc-hero-trust"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "svc-hero-back", "tag": "a", "classes": ["s-svc-herobacklink"], "children": ["svc-hero-back-t"], "type": "Link", "data": { "link": { "url": "/" }, "tag": "a", "text": true } },
+      { "_id": "svc-hero-back-t", "text": true, "v": "\u2190 Torna alla home" },
+
+      { "_id": "svc-hero-title", "tag": "h1", "classes": ["s-svc-herotitle"], "children": ["svc-hero-title-t"], "type": "Heading", "data": { "tag": "h1", "text": true } },
+      { "_id": "svc-hero-title-t", "text": true, "v": "[Bind: Name]" },
+
+      { "_id": "svc-hero-tagline", "tag": "p", "classes": ["s-svc-herotagline"], "children": ["svc-hero-tagline-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-hero-tagline-t", "text": true, "v": "[Bind: Tagline]" },
+
+      { "_id": "svc-hero-ctarow", "tag": "div", "classes": ["s-svc-herorow"], "children": ["svc-hero-cta1", "svc-hero-cta2"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-cta1", "tag": "a", "classes": ["s-rd-btn", "s-rd-btn-primary"], "children": ["svc-hero-cta1-t"], "type": "Link", "data": { "link": { "url": "/contatti" }, "tag": "a", "text": true } },
+      { "_id": "svc-hero-cta1-t", "text": true, "v": "Start a project \u2192" },
+      { "_id": "svc-hero-cta2", "tag": "a", "classes": ["s-rd-btn", "s-rd-btn-secondary"], "children": ["svc-hero-cta2-t"], "type": "Link", "data": { "link": { "url": "#approach" }, "tag": "a", "text": true } },
+      { "_id": "svc-hero-cta2-t", "text": true, "v": "Scopri di pi\u00f9 \u2192" },
+
+      { "_id": "svc-hero-stats", "tag": "div", "classes": ["s-svc-herostats"], "children": ["svc-hero-stat1", "svc-hero-stat2", "svc-hero-stat3"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-stat1", "tag": "div", "classes": ["s-svc-herostat"], "children": ["svc-hero-stat1-v", "svc-hero-stat1-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-stat1-v", "tag": "div", "classes": ["s-svc-herostatvalue"], "children": ["svc-hero-stat1-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-hero-stat1-v-t", "text": true, "v": "200+" },
+      { "_id": "svc-hero-stat1-l", "tag": "div", "classes": ["s-svc-herostatlabel"], "children": ["svc-hero-stat1-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-hero-stat1-l-t", "text": true, "v": "Progetti consegnati" },
+      { "_id": "svc-hero-stat2", "tag": "div", "classes": ["s-svc-herostat"], "children": ["svc-hero-stat2-v", "svc-hero-stat2-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-stat2-v", "tag": "div", "classes": ["s-svc-herostatvalue"], "children": ["svc-hero-stat2-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-hero-stat2-v-t", "text": true, "v": "50+" },
+      { "_id": "svc-hero-stat2-l", "tag": "div", "classes": ["s-svc-herostatlabel"], "children": ["svc-hero-stat2-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-hero-stat2-l-t", "text": true, "v": "Brand serviti" },
+      { "_id": "svc-hero-stat3", "tag": "div", "classes": ["s-svc-herostat"], "children": ["svc-hero-stat3-v", "svc-hero-stat3-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-stat3-v", "tag": "div", "classes": ["s-svc-herostatvalue"], "children": ["svc-hero-stat3-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-hero-stat3-v-t", "text": true, "v": "8" },
+      { "_id": "svc-hero-stat3-l", "tag": "div", "classes": ["s-svc-herostatlabel"], "children": ["svc-hero-stat3-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-hero-stat3-l-t", "text": true, "v": "Anni sul campo" },
+
+      { "_id": "svc-hero-trust", "tag": "div", "classes": ["s-svc-herotrust"], "children": ["svc-hero-trust-track"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-trust-track", "tag": "div", "classes": ["s-svc-herotrusttrack"], "children": ["svc-hero-logo1", "svc-hero-logo2", "svc-hero-logo3", "svc-hero-logo4", "svc-hero-logo5", "svc-hero-logo6", "svc-hero-logo7", "svc-hero-logo8", "svc-hero-logo9", "svc-hero-logo10", "svc-hero-logo11", "svc-hero-logo12", "svc-hero-logo13", "svc-hero-logo14", "svc-hero-logo15", "svc-hero-logo16", "svc-hero-logo17", "svc-hero-logo18", "svc-hero-logo19", "svc-hero-logo20", "svc-hero-logo21", "svc-hero-logo22", "svc-hero-logo23", "svc-hero-logo24"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-hero-logo1", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo2", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo3", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo4", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo5", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo6", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo7", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo8", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo9", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo10", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo11", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo12", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo13", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo14", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo15", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo16", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo17", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo18", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo19", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo20", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo21", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo22", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo23", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+      { "_id": "svc-hero-logo24", "tag": "img", "classes": ["s-svc-herotrustlogo"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/120x30/333/fff.png&text=LOGO", "alt": "Client", "loading": "lazy" } } },
+
+      { "_id": "svc-approach", "tag": "div", "classes": ["s-rd-section"], "children": ["svc-approach-inner"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-approach-inner", "tag": "div", "classes": ["s-svc-approachinner"], "children": ["svc-approach-header", "svc-approach-video"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-approach-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["svc-approach-tag", "svc-approach-h", "svc-approach-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-approach-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["svc-approach-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-approach-tag-t", "text": true, "v": "APPROCCIO" },
+      { "_id": "svc-approach-h", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["svc-approach-h-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "svc-approach-h-t", "text": true, "v": "Il nostro approccio" },
+      { "_id": "svc-approach-sub", "tag": "p", "classes": ["s-rd-section-subtitle"], "children": ["svc-approach-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-approach-sub-t", "text": true, "v": "Ascolto, direzione creativa forte, esecuzione cinematografica. Il modo migliore per capire come lavoriamo \u00e8 vederlo in azione." },
+      { "_id": "svc-approach-video", "tag": "div", "classes": ["s-svc-approachvideo"], "children": ["svc-approach-poster", "svc-approach-playbtn"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-approach-poster", "tag": "img", "classes": ["s-svc-approachposter"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/1600x900/1a1a1d/333.png&text=Showreel+Poster", "alt": "Showreel poster", "loading": "lazy" } } },
+      { "_id": "svc-approach-playbtn", "tag": "div", "classes": ["s-svc-approachplaybtn"], "children": ["svc-approach-playbtn-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-approach-playbtn-t", "text": true, "v": "\u25b6" },
+
+      { "_id": "svc-mq1", "tag": "div", "classes": ["s-rd-marquee"], "children": ["svc-mq1-tr"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-mq1-tr", "tag": "div", "classes": ["s-rd-marquee-track"], "children": ["svc-mq1-i1", "svc-mq1-i2", "svc-mq1-i3", "svc-mq1-i4", "svc-mq1-i5", "svc-mq1-i6"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-mq1-i1", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq1-i1-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq1-i1-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "svc-mq1-i2", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq1-i2-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq1-i2-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "svc-mq1-i3", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq1-i3-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq1-i3-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "svc-mq1-i4", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq1-i4-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq1-i4-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "svc-mq1-i5", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq1-i5-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq1-i5-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "svc-mq1-i6", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq1-i6-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq1-i6-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+
+      { "_id": "svc-offer", "tag": "div", "classes": ["s-rd-section"], "children": ["svc-offer-inner"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-offer-inner", "tag": "div", "classes": ["s-svc-offerinner"], "children": ["svc-offer-header", "svc-offer-grid"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-offer-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["svc-offer-tag", "svc-offer-h", "svc-offer-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-offer-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["svc-offer-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-offer-tag-t", "text": true, "v": "DELIVERABLES" },
+      { "_id": "svc-offer-h", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["svc-offer-h-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "svc-offer-h-t", "text": true, "v": "Cosa consegniamo" },
+      { "_id": "svc-offer-sub", "tag": "p", "classes": ["s-rd-section-subtitle"], "children": ["svc-offer-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-offer-sub-t", "text": true, "v": "Zero ambiguit\u00e0 su cosa riceverai. Format master pronti per ogni piattaforma, versioni adattate e tutti gli asset di supporto." },
+      { "_id": "svc-offer-grid", "tag": "div", "classes": ["s-svc-offergrid"], "children": ["svc-of1", "svc-of2", "svc-of3", "svc-of4", "svc-of5", "svc-of6"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-of1", "tag": "div", "classes": ["s-svc-offeritem"], "children": ["svc-of1-n", "svc-of1-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-of1-n", "tag": "div", "classes": ["s-svc-offernum"], "children": ["svc-of1-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of1-n-t", "text": true, "v": "01" },
+      { "_id": "svc-of1-l", "tag": "div", "classes": ["s-svc-offerlabel"], "children": ["svc-of1-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of1-l-t", "text": true, "v": "[Bind: Offer 1]" },
+      { "_id": "svc-of2", "tag": "div", "classes": ["s-svc-offeritem"], "children": ["svc-of2-n", "svc-of2-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-of2-n", "tag": "div", "classes": ["s-svc-offernum"], "children": ["svc-of2-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of2-n-t", "text": true, "v": "02" },
+      { "_id": "svc-of2-l", "tag": "div", "classes": ["s-svc-offerlabel"], "children": ["svc-of2-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of2-l-t", "text": true, "v": "[Bind: Offer 2]" },
+      { "_id": "svc-of3", "tag": "div", "classes": ["s-svc-offeritem"], "children": ["svc-of3-n", "svc-of3-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-of3-n", "tag": "div", "classes": ["s-svc-offernum"], "children": ["svc-of3-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of3-n-t", "text": true, "v": "03" },
+      { "_id": "svc-of3-l", "tag": "div", "classes": ["s-svc-offerlabel"], "children": ["svc-of3-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of3-l-t", "text": true, "v": "[Bind: Offer 3]" },
+      { "_id": "svc-of4", "tag": "div", "classes": ["s-svc-offeritem"], "children": ["svc-of4-n", "svc-of4-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-of4-n", "tag": "div", "classes": ["s-svc-offernum"], "children": ["svc-of4-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of4-n-t", "text": true, "v": "04" },
+      { "_id": "svc-of4-l", "tag": "div", "classes": ["s-svc-offerlabel"], "children": ["svc-of4-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of4-l-t", "text": true, "v": "[Bind: Offer 4]" },
+      { "_id": "svc-of5", "tag": "div", "classes": ["s-svc-offeritem"], "children": ["svc-of5-n", "svc-of5-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-of5-n", "tag": "div", "classes": ["s-svc-offernum"], "children": ["svc-of5-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of5-n-t", "text": true, "v": "05" },
+      { "_id": "svc-of5-l", "tag": "div", "classes": ["s-svc-offerlabel"], "children": ["svc-of5-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of5-l-t", "text": true, "v": "[Bind: Offer 5]" },
+      { "_id": "svc-of6", "tag": "div", "classes": ["s-svc-offeritem"], "children": ["svc-of6-n", "svc-of6-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-of6-n", "tag": "div", "classes": ["s-svc-offernum"], "children": ["svc-of6-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of6-n-t", "text": true, "v": "06" },
+      { "_id": "svc-of6-l", "tag": "div", "classes": ["s-svc-offerlabel"], "children": ["svc-of6-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-of6-l-t", "text": true, "v": "[Bind: Offer 6]" },
+
+      { "_id": "svc-ideal", "tag": "div", "classes": ["s-rd-section"], "children": ["svc-ideal-inner"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-ideal-inner", "tag": "div", "classes": ["s-svc-idealinner"], "children": ["svc-ideal-header", "svc-ideal-list", "svc-ideal-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-ideal-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["svc-ideal-tag", "svc-ideal-h", "svc-ideal-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-ideal-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["svc-ideal-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-ideal-tag-t", "text": true, "v": "IDEAL FOR" },
+      { "_id": "svc-ideal-h", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["svc-ideal-h-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "svc-ideal-h-t", "text": true, "v": "Questo servizio fa per te" },
+      { "_id": "svc-ideal-sub", "tag": "p", "classes": ["s-rd-section-subtitle"], "children": ["svc-ideal-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-ideal-sub-t", "text": true, "v": "Non siamo per tutti \u2014 ed \u00e8 un bene. Questo servizio d\u00e0 il massimo con brand che hanno visione chiara e ambizione concreta." },
+      { "_id": "svc-ideal-list", "tag": "div", "classes": ["s-svc-ideallist"], "children": ["svc-id1", "svc-id2", "svc-id3", "svc-id4"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-id1", "tag": "div", "classes": ["s-svc-idealitem"], "children": ["svc-id1-c", "svc-id1-t"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-id1-c", "tag": "div", "classes": ["s-svc-idealcheck"], "children": ["svc-id1-c-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-id1-c-t", "text": true, "v": "\u2713" },
+      { "_id": "svc-id1-t", "tag": "div", "classes": ["s-svc-idealtext"], "children": ["svc-id1-t-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-id1-t-t", "text": true, "v": "[Bind: Ideal 1]" },
+      { "_id": "svc-id2", "tag": "div", "classes": ["s-svc-idealitem"], "children": ["svc-id2-c", "svc-id2-t"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-id2-c", "tag": "div", "classes": ["s-svc-idealcheck"], "children": ["svc-id2-c-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-id2-c-t", "text": true, "v": "\u2713" },
+      { "_id": "svc-id2-t", "tag": "div", "classes": ["s-svc-idealtext"], "children": ["svc-id2-t-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-id2-t-t", "text": true, "v": "[Bind: Ideal 2]" },
+      { "_id": "svc-id3", "tag": "div", "classes": ["s-svc-idealitem"], "children": ["svc-id3-c", "svc-id3-t"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-id3-c", "tag": "div", "classes": ["s-svc-idealcheck"], "children": ["svc-id3-c-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-id3-c-t", "text": true, "v": "\u2713" },
+      { "_id": "svc-id3-t", "tag": "div", "classes": ["s-svc-idealtext"], "children": ["svc-id3-t-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-id3-t-t", "text": true, "v": "[Bind: Ideal 3]" },
+      { "_id": "svc-id4", "tag": "div", "classes": ["s-svc-idealitem"], "children": ["svc-id4-c", "svc-id4-t"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-id4-c", "tag": "div", "classes": ["s-svc-idealcheck"], "children": ["svc-id4-c-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-id4-c-t", "text": true, "v": "\u2713" },
+      { "_id": "svc-id4-t", "tag": "div", "classes": ["s-svc-idealtext"], "children": ["svc-id4-t-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-id4-t-t", "text": true, "v": "[Bind: Ideal 4]" },
+
+      { "_id": "svc-ideal-cta", "tag": "div", "classes": ["s-svc-inlinecta", "s-svc-inlinecta-ideal"], "children": ["svc-ideal-cta-text", "svc-ideal-cta-btn"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-ideal-cta-text", "tag": "span", "classes": ["s-svc-inlinectatext"], "children": ["svc-ideal-cta-text-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "svc-ideal-cta-text-t", "text": true, "v": "Ti riconosci in questo profilo?" },
+      { "_id": "svc-ideal-cta-btn", "tag": "a", "classes": ["s-svc-inlinectabutton"], "children": ["svc-ideal-cta-btn-t"], "type": "Link", "data": { "link": { "url": "/contatti" }, "tag": "a", "text": true } },
+      { "_id": "svc-ideal-cta-btn-t", "text": true, "v": "Parliamone \u2192" },
+
+      { "_id": "svc-div1", "tag": "div", "classes": ["s-rd-divider"], "children": ["svc-div1-dot"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-div1-dot", "tag": "div", "classes": ["s-rd-divider-dot"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-div2", "tag": "div", "classes": ["s-rd-divider"], "children": ["svc-div2-dot"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-div2-dot", "tag": "div", "classes": ["s-rd-divider-dot"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-div3", "tag": "div", "classes": ["s-rd-divider"], "children": ["svc-div3-dot"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-div3-dot", "tag": "div", "classes": ["s-rd-divider-dot"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "svc-process-placeholder", "tag": "div", "classes": ["s-svc-symbolplaceholder"], "children": ["svc-process-placeholder-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-process-placeholder-t", "text": true, "v": "[Inserisci qui il Symbol PROCESS dalla home]" },
+
+      { "_id": "svc-faq", "tag": "div", "classes": ["s-rd-section"], "children": ["svc-faq-inner"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-faq-inner", "tag": "div", "classes": ["s-svc-faqinner"], "children": ["svc-faq-header", "svc-faq-list", "svc-faq-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-faq-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["svc-faq-tag", "svc-faq-h", "svc-faq-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-faq-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["svc-faq-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-faq-tag-t", "text": true, "v": "FAQ" },
+      { "_id": "svc-faq-h", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["svc-faq-h-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "svc-faq-h-t", "text": true, "v": "Domande frequenti" },
+      { "_id": "svc-faq-sub", "tag": "p", "classes": ["s-rd-section-subtitle"], "children": ["svc-faq-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-faq-sub-t", "text": true, "v": "Le domande che ci vengono fatte pi\u00f9 spesso. Non trovi quello che cerchi? Scrivici direttamente." },
+      { "_id": "svc-faq-list", "tag": "div", "classes": ["s-svc-faqlist"], "children": ["svc-fq1", "svc-fq2", "svc-fq3", "svc-fq4"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq1", "tag": "div", "classes": ["s-svc-faqitem"], "children": ["svc-fq1-q", "svc-fq1-a"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq1-q", "tag": "div", "classes": ["s-svc-faqq"], "children": ["svc-fq1-qt", "svc-fq1-qi"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq1-qt", "tag": "div", "classes": ["s-svc-faqqtext"], "children": ["svc-fq1-qt-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-fq1-qt-t", "text": true, "v": "[Bind: FAQ 1 Question]" },
+      { "_id": "svc-fq1-qi", "tag": "div", "classes": ["s-svc-faqicon"], "children": ["svc-fq1-qi-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-fq1-qi-t", "text": true, "v": "+" },
+      { "_id": "svc-fq1-a", "tag": "div", "classes": ["s-svc-faqa"], "children": ["svc-fq1-at"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq1-at", "tag": "p", "classes": ["s-svc-faqatext"], "children": ["svc-fq1-at-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-fq1-at-t", "text": true, "v": "[Bind: FAQ 1 Answer]" },
+      { "_id": "svc-fq2", "tag": "div", "classes": ["s-svc-faqitem"], "children": ["svc-fq2-q", "svc-fq2-a"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq2-q", "tag": "div", "classes": ["s-svc-faqq"], "children": ["svc-fq2-qt", "svc-fq2-qi"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq2-qt", "tag": "div", "classes": ["s-svc-faqqtext"], "children": ["svc-fq2-qt-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-fq2-qt-t", "text": true, "v": "[Bind: FAQ 2 Question]" },
+      { "_id": "svc-fq2-qi", "tag": "div", "classes": ["s-svc-faqicon"], "children": ["svc-fq2-qi-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-fq2-qi-t", "text": true, "v": "+" },
+      { "_id": "svc-fq2-a", "tag": "div", "classes": ["s-svc-faqa"], "children": ["svc-fq2-at"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq2-at", "tag": "p", "classes": ["s-svc-faqatext"], "children": ["svc-fq2-at-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-fq2-at-t", "text": true, "v": "[Bind: FAQ 2 Answer]" },
+      { "_id": "svc-fq3", "tag": "div", "classes": ["s-svc-faqitem"], "children": ["svc-fq3-q", "svc-fq3-a"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq3-q", "tag": "div", "classes": ["s-svc-faqq"], "children": ["svc-fq3-qt", "svc-fq3-qi"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq3-qt", "tag": "div", "classes": ["s-svc-faqqtext"], "children": ["svc-fq3-qt-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-fq3-qt-t", "text": true, "v": "[Bind: FAQ 3 Question]" },
+      { "_id": "svc-fq3-qi", "tag": "div", "classes": ["s-svc-faqicon"], "children": ["svc-fq3-qi-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-fq3-qi-t", "text": true, "v": "+" },
+      { "_id": "svc-fq3-a", "tag": "div", "classes": ["s-svc-faqa"], "children": ["svc-fq3-at"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq3-at", "tag": "p", "classes": ["s-svc-faqatext"], "children": ["svc-fq3-at-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-fq3-at-t", "text": true, "v": "[Bind: FAQ 3 Answer]" },
+      { "_id": "svc-fq4", "tag": "div", "classes": ["s-svc-faqitem"], "children": ["svc-fq4-q", "svc-fq4-a"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq4-q", "tag": "div", "classes": ["s-svc-faqq"], "children": ["svc-fq4-qt", "svc-fq4-qi"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq4-qt", "tag": "div", "classes": ["s-svc-faqqtext"], "children": ["svc-fq4-qt-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-fq4-qt-t", "text": true, "v": "[Bind: FAQ 4 Question]" },
+      { "_id": "svc-fq4-qi", "tag": "div", "classes": ["s-svc-faqicon"], "children": ["svc-fq4-qi-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-fq4-qi-t", "text": true, "v": "+" },
+      { "_id": "svc-fq4-a", "tag": "div", "classes": ["s-svc-faqa"], "children": ["svc-fq4-at"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-fq4-at", "tag": "p", "classes": ["s-svc-faqatext"], "children": ["svc-fq4-at-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-fq4-at-t", "text": true, "v": "[Bind: FAQ 4 Answer]" },
+
+      { "_id": "svc-faq-cta", "tag": "div", "classes": ["s-svc-inlinecta", "s-svc-inlinecta-faq"], "children": ["svc-faq-cta-text", "svc-faq-cta-btn"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-faq-cta-text", "tag": "span", "classes": ["s-svc-inlinectatext"], "children": ["svc-faq-cta-text-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "svc-faq-cta-text-t", "text": true, "v": "Hai altre domande?" },
+      { "_id": "svc-faq-cta-btn", "tag": "a", "classes": ["s-svc-inlinectabutton"], "children": ["svc-faq-cta-btn-t"], "type": "Link", "data": { "link": { "url": "/contatti" }, "tag": "a", "text": true } },
+      { "_id": "svc-faq-cta-btn-t", "text": true, "v": "Scrivici \u2192" },
+
+      { "_id": "svc-mq2", "tag": "div", "classes": ["s-rd-marquee"], "children": ["svc-mq2-tr"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-mq2-tr", "tag": "div", "classes": ["s-rd-marquee-track"], "children": ["svc-mq2-i1", "svc-mq2-i2", "svc-mq2-i3", "svc-mq2-i4", "svc-mq2-i5", "svc-mq2-i6"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-mq2-i1", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq2-i1-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq2-i1-t", "text": true, "v": "LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf " },
+      { "_id": "svc-mq2-i2", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq2-i2-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq2-i2-t", "text": true, "v": "LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf " },
+      { "_id": "svc-mq2-i3", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq2-i3-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq2-i3-t", "text": true, "v": "LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf " },
+      { "_id": "svc-mq2-i4", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq2-i4-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq2-i4-t", "text": true, "v": "LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf " },
+      { "_id": "svc-mq2-i5", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq2-i5-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq2-i5-t", "text": true, "v": "LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf " },
+      { "_id": "svc-mq2-i6", "tag": "div", "classes": ["s-rd-marquee-item"], "children": ["svc-mq2-i6-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-mq2-i6-t", "text": true, "v": "LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf LET'S MAKE IT REAL \u25cf FROM CONCEPT TO CONTENT \u25cf " },
+
+      { "_id": "svc-related", "tag": "div", "classes": ["s-rd-section"], "children": ["svc-related-inner"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-related-inner", "tag": "div", "classes": ["s-svc-relatedinner"], "children": ["svc-related-header", "svc-related-grid"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-related-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["svc-related-tag", "svc-related-h", "svc-related-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-related-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["svc-related-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-related-tag-t", "text": true, "v": "SELECTED WORK" },
+      { "_id": "svc-related-h", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["svc-related-h-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "svc-related-h-t", "text": true, "v": "Progetti correlati" },
+      { "_id": "svc-related-sub", "tag": "p", "classes": ["s-rd-section-subtitle"], "children": ["svc-related-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "svc-related-sub-t", "text": true, "v": "Alcuni dei progetti pi\u00f9 recenti che abbiamo firmato in questo ambito. Ogni lavoro \u00e8 una storia diversa, un brief diverso, un risultato concreto." },
+      { "_id": "svc-related-grid", "tag": "div", "classes": ["s-svc-relatedgrid"], "children": ["svc-rel-card"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-rel-card", "tag": "a", "classes": ["s-svc-relatedcard"], "children": ["svc-rel-img", "svc-rel-overlay", "svc-rel-content"], "type": "Link", "data": { "link": { "url": "#" }, "tag": "a", "text": false } },
+      { "_id": "svc-rel-img", "tag": "img", "classes": ["s-svc-relatedimg"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/800x450/1a1a1d/333.png&text=Project", "alt": "Related project", "loading": "lazy" } } },
+      { "_id": "svc-rel-overlay", "tag": "div", "classes": ["s-svc-relatedoverlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-rel-content", "tag": "div", "classes": ["s-svc-relatedcontent"], "children": ["svc-rel-tag", "svc-rel-title"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "svc-rel-tag", "tag": "div", "classes": ["s-svc-relatedtag"], "children": ["svc-rel-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-rel-tag-t", "text": true, "v": "[Bind: Tag]" },
+      { "_id": "svc-rel-title", "tag": "h3", "classes": ["s-svc-relatedtitle"], "children": ["svc-rel-title-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "svc-rel-title-t", "text": true, "v": "[Bind: Name]" },
+
+      { "_id": "svc-cta-placeholder", "tag": "div", "classes": ["s-svc-symbolplaceholder"], "children": ["svc-cta-placeholder-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "svc-cta-placeholder-t", "text": true, "v": "[Inserisci qui il Symbol CTAFINALE dalla home]" }
+    ],
+    "styles": [
+      { "_id": "s-svc-page", "fake": false, "type": "class", "name": "rd-svc", "namespace": "", "comb": "", "styleLess": "position: relative; z-index: 1; background-color: transparent; color: hsla(240,14.29%,96.47%,1); min-height: 100vh;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-rd-section", "fake": false, "type": "class", "name": "rd-section", "namespace": "", "comb": "", "styleLess": "padding-top: 100px; padding-bottom: 100px; position: relative; overflow: hidden;", "variants": { "medium": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" }, "small": { "styleLess": "padding-top: 72px; padding-bottom: 72px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-section-header", "fake": false, "type": "class", "name": "rd-section__header", "namespace": "", "comb": "", "styleLess": "text-align: center; margin-bottom: 48px; max-width: 900px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px; margin-bottom: 36px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-section-subtitle", "fake": false, "type": "class", "name": "rd-section__subtitle", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.4); max-width: 600px; margin-top: 20px; margin-right: auto; margin-bottom: 0px; margin-left: auto;", "variants": { "small": { "styleLess": "font-size: 15px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-rd-divider", "fake": false, "type": "class", "name": "rd-divider", "namespace": "", "comb": "", "styleLess": "width: 100%; height: 1px; background-image: linear-gradient(to right, transparent, rgba(255,255,255,0.06) 20%, rgba(255,255,255,0.06) 80%, transparent); position: relative;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-divider-dot", "fake": false, "type": "class", "name": "rd-divider__dot", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 8px; height: 8px; background-color: hsla(48,100%,52.16%,1); border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; box-shadow: 0 0 12px rgba(255,229,39,0.4);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-rd-tag", "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1); margin-bottom: 20px; margin-top: 0px; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-heading-h2", "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240,14.29%,96.47%,1); margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 48px;" }, "tiny": { "styleLess": "font-size: 36px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-rd-btn", "fake": false, "type": "class", "name": "rd-btn", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; justify-content: center; padding-top: 14px; padding-bottom: 14px; padding-left: 28px; padding-right: 28px; font-family: 'Big Shoulders Display', sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none; cursor: pointer; white-space: nowrap;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-btn-primary", "fake": false, "type": "class", "name": "rd-btn--primary", "namespace": "", "comb": "&", "styleLess": "background-color: hsla(48,100%,52.16%,1); color: hsla(240,5.88%,3.33%,1); border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-btn-secondary", "fake": false, "type": "class", "name": "rd-btn--secondary", "namespace": "", "comb": "&", "styleLess": "background-color: transparent; color: hsla(240,14.29%,96.47%,1); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(240,2.56%,23.53%,1); border-right-color: hsla(240,2.56%,23.53%,1); border-bottom-color: hsla(240,2.56%,23.53%,1); border-left-color: hsla(240,2.56%,23.53%,1);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-rd-marquee", "fake": false, "type": "class", "name": "rd-marquee", "namespace": "", "comb": "", "styleLess": "overflow: hidden; white-space: nowrap; pointer-events: none; background-color: hsla(48,100%,52.16%,1); padding-top: 14px; padding-bottom: 14px; transform: rotate(-1.5deg) scale(1.02); margin-top: -8px; margin-bottom: -8px; position: relative; z-index: 2;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-marquee-track", "fake": false, "type": "class", "name": "rd-marquee__track", "namespace": "", "comb": "", "styleLess": "display: inline-flex; width: max-content;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-marquee-item", "fake": false, "type": "class", "name": "rd-marquee__item", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.08em; color: hsla(240,5.88%,3.33%,1); flex-shrink: 0; padding-left: 8px; padding-right: 8px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-hero", "fake": false, "type": "class", "name": "rd-svc__hero", "namespace": "", "comb": "", "styleLess": "position: relative; display: flex; flex-direction: column; justify-content: center; padding-top: 168px; padding-bottom: 100px; overflow: hidden;", "variants": { "medium": { "styleLess": "padding-top: 144px; padding-bottom: 80px;" }, "small": { "styleLess": "padding-top: 104px; padding-bottom: 64px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-herobg", "fake": false, "type": "class", "name": "rd-svc__hero-bg", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; z-index: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-heroimg", "fake": false, "type": "class", "name": "rd-svc__hero-img", "namespace": "", "comb": "", "styleLess": "width: 100%; height: 100%; object-fit: cover; filter: grayscale(40%) contrast(1.05);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-herooverlay", "fake": false, "type": "class", "name": "rd-svc__hero-overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: linear-gradient(180deg, rgba(8,8,9,0.75) 0%, rgba(8,8,9,0.55) 30%, rgba(8,8,9,0.65) 60%, rgba(8,8,9,0.95) 88%, hsla(240,5.88%,3.33%,1) 100%);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-heroinner", "fake": false, "type": "class", "name": "rd-svc__hero-inner", "namespace": "", "comb": "", "styleLess": "position: relative; z-index: 1; width: 100%; max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px; text-align: center; display: flex; flex-direction: column; align-items: center;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-herobacklink", "fake": false, "type": "class", "name": "rd-svc__hero-back-link", "namespace": "", "comb": "", "styleLess": "display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1); text-decoration: none; margin-top: 0px; margin-bottom: 32px; margin-left: auto; margin-right: auto;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-herotitle", "fake": false, "type": "class", "name": "rd-svc__hero-title", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 96px; text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.85; color: hsla(240,14.29%,96.47%,1); margin-top: 0px; margin-bottom: 28px; max-width: 1100px; text-shadow: 0 4px 40px rgba(0,0,0,0.6);", "variants": { "medium": { "styleLess": "font-size: 80px;" }, "small": { "styleLess": "font-size: 56px;" }, "tiny": { "styleLess": "font-size: 44px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-herotagline", "fake": false, "type": "class", "name": "rd-svc__hero-tagline", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 20px; color: rgba(255,255,255,0.7); margin-top: 0px; margin-bottom: 48px; max-width: 580px; line-height: 1.55;", "variants": { "small": { "styleLess": "font-size: 18px; margin-bottom: 40px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-herorow", "fake": false, "type": "class", "name": "rd-svc__hero-cta-row", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center;", "variants": { "small": { "styleLess": "flex-direction: column; gap: 14px; width: 100%;" } }, "children": [], "selector": null },
+
+      { "_id": "s-svc-herostats", "fake": false, "type": "class", "name": "rd-svc__hero-stats", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; justify-content: center; gap: 40px; margin-top: 64px;", "variants": { "small": { "styleLess": "flex-wrap: wrap; gap: 24px; margin-top: 40px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-herostat", "fake": false, "type": "class", "name": "rd-svc__hero-stat", "namespace": "", "comb": "", "styleLess": "position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-left: 28px; padding-right: 28px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-herostatvalue", "fake": false, "type": "class", "name": "rd-svc__hero-stat-value", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 44px; line-height: 1; color: hsla(240,14.29%,96.47%,1); letter-spacing: 0.01em;", "variants": { "small": { "styleLess": "font-size: 36px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-herostatlabel", "fake": false, "type": "class", "name": "rd-svc__hero-stat-label", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-herotrust", "fake": false, "type": "class", "name": "rd-svc__hero-trust", "namespace": "", "comb": "", "styleLess": "position: relative; z-index: 2; width: 100%; overflow: hidden; margin-top: 72px; padding-top: 0px; padding-bottom: 0px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-herotrusttrack", "fake": false, "type": "class", "name": "rd-svc__hero-trust-track", "namespace": "", "comb": "", "styleLess": "display: flex; gap: 64px; align-items: center; width: max-content;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-herotrustlogo", "fake": false, "type": "class", "name": "rd-svc__hero-trust-logo", "namespace": "", "comb": "", "styleLess": "height: 28px; width: auto; object-fit: contain; flex-shrink: 0; filter: grayscale(1) brightness(1.8) contrast(0.8); opacity: 0.4;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-approachinner", "fake": false, "type": "class", "name": "rd-svc__approach-inner", "namespace": "", "comb": "", "styleLess": "max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px; display: flex; flex-direction: column; align-items: center;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-approachvideo", "fake": false, "type": "class", "name": "rd-svc__approach-video", "namespace": "", "comb": "", "styleLess": "position: relative; width: 100%; max-width: 900px; aspect-ratio: 16 / 9; overflow: hidden; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.08); background-color: hsla(240,5.41%,10.59%,1); cursor: pointer;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-approachposter", "fake": false, "type": "class", "name": "rd-svc__approach-poster", "namespace": "", "comb": "", "styleLess": "width: 100%; height: 100%; object-fit: cover; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-approachplaybtn", "fake": false, "type": "class", "name": "rd-svc__approach-play-btn", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; background-color: hsla(48,100%,52.16%,1); color: hsla(240,5.88%,3.33%,1); display: flex; align-items: center; justify-content: center; font-size: 20px; pointer-events: none;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-offerinner", "fake": false, "type": "class", "name": "rd-svc__offer-inner", "namespace": "", "comb": "", "styleLess": "max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-offergrid", "fake": false, "type": "class", "name": "rd-svc__offer-grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 0px; grid-row-gap: 0px; width: 100%; border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.08);", "variants": { "small": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-offeritem", "fake": false, "type": "class", "name": "rd-svc__offer-item", "namespace": "", "comb": "", "styleLess": "display: flex; align-items: center; gap: 28px; padding-top: 36px; padding-right: 28px; padding-bottom: 36px; padding-left: 28px; border-bottom-width: 1px; border-right-width: 1px; border-bottom-style: solid; border-right-style: solid; border-bottom-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); background-color: rgba(255,255,255,0.03); position: relative;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-offernum", "fake": false, "type": "class", "name": "rd-svc__offer-num", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; color: rgba(255,214,10,0.4); flex-shrink: 0; letter-spacing: 0.02em;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-offerlabel", "fake": false, "type": "class", "name": "rd-svc__offer-label", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Text', sans-serif; font-weight: 500; font-size: 20px; color: hsla(240,14.29%,96.47%,1); letter-spacing: 0.01em;", "variants": { "small": { "styleLess": "font-size: 16px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-svc-idealinner", "fake": false, "type": "class", "name": "rd-svc__ideal-inner", "namespace": "", "comb": "", "styleLess": "max-width: 900px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px; display: flex; flex-direction: column; align-items: center;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-ideallist", "fake": false, "type": "class", "name": "rd-svc__ideal-list", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-idealitem", "fake": false, "type": "class", "name": "rd-svc__ideal-item", "namespace": "", "comb": "", "styleLess": "display: flex; align-items: center; gap: 20px; padding-top: 22px; padding-right: 28px; padding-bottom: 22px; padding-left: 28px; background-color: rgba(255,255,255,0.03); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.06); border-right-color: rgba(255,255,255,0.06); border-bottom-color: rgba(255,255,255,0.06); border-left-color: rgba(255,255,255,0.06); font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 17px; color: rgba(255,255,255,0.85);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-idealcheck", "fake": false, "type": "class", "name": "rd-svc__ideal-check", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background-color: hsla(48,100%,52.16%,1); color: hsla(240,5.88%,3.33%,1); font-weight: 900; font-size: 14px; flex-shrink: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-idealtext", "fake": false, "type": "class", "name": "rd-svc__ideal-text", "namespace": "", "comb": "", "styleLess": "", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-inlinecta", "fake": false, "type": "class", "name": "rd-svc__inline-cta", "namespace": "", "comb": "", "styleLess": "display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 48px; margin-left: auto; margin-right: auto; padding-top: 28px; padding-right: 32px; padding-bottom: 28px; padding-left: 32px; background-color: rgba(255,255,255,0.03); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.06); border-right-color: rgba(255,255,255,0.06); border-bottom-color: rgba(255,255,255,0.06); border-left-color: rgba(255,255,255,0.06); max-width: 700px; flex-wrap: wrap;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-inlinecta-ideal", "fake": false, "type": "class", "name": "rd-svc__inline-cta--ideal", "namespace": "", "comb": "&", "styleLess": "max-width: 700px; width: 100%;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-inlinecta-faq", "fake": false, "type": "class", "name": "rd-svc__inline-cta--faq", "namespace": "", "comb": "&", "styleLess": "max-width: none; width: 100%;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-inlinectatext", "fake": false, "type": "class", "name": "rd-svc__inline-cta-text", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 15px; color: rgba(255,255,255,0.75);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-inlinectabutton", "fake": false, "type": "class", "name": "rd-svc__inline-cta-button", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1); background-color: transparent; text-decoration: none; white-space: nowrap;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-symbolplaceholder", "fake": false, "type": "class", "name": "rd-svc__symbol-placeholder", "namespace": "", "comb": "", "styleLess": "display: flex; align-items: center; justify-content: center; padding-top: 80px; padding-bottom: 80px; background-color: rgba(255,214,10,0.05); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-style: dashed; border-right-style: dashed; border-bottom-style: dashed; border-left-style: dashed; border-top-color: rgba(255,214,10,0.3); border-right-color: rgba(255,214,10,0.3); border-bottom-color: rgba(255,214,10,0.3); border-left-color: rgba(255,214,10,0.3); color: hsla(48,100%,52.16%,1); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; margin-top: 40px; margin-bottom: 40px; margin-left: 56px; margin-right: 56px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-faqinner", "fake": false, "type": "class", "name": "rd-svc__faq-inner", "namespace": "", "comb": "", "styleLess": "max-width: 900px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-faqlist", "fake": false, "type": "class", "name": "rd-svc__faq-list", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 12px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-faqitem", "fake": false, "type": "class", "name": "rd-svc__faq-item", "namespace": "", "comb": "", "styleLess": "background-color: rgba(255,255,255,0.03); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.06); border-right-color: rgba(255,255,255,0.06); border-bottom-color: rgba(255,255,255,0.06); border-left-color: rgba(255,255,255,0.06);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-faqq", "fake": false, "type": "class", "name": "rd-svc__faq-question", "namespace": "", "comb": "", "styleLess": "width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; padding-right: 32px; padding-bottom: 28px; padding-left: 32px; background-color: transparent; cursor: pointer;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-faqqtext", "fake": false, "type": "class", "name": "rd-svc__faq-q-text", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Text', sans-serif; font-weight: 500; font-size: 19px; color: hsla(240,14.29%,96.47%,1); text-align: left;", "variants": { "small": { "styleLess": "font-size: 16px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-faqicon", "fake": false, "type": "class", "name": "rd-svc__faq-icon", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 400; font-size: 28px; color: hsla(48,100%,52.16%,1); flex-shrink: 0; line-height: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-faqa", "fake": false, "type": "class", "name": "rd-svc__faq-answer-wrap", "namespace": "", "comb": "", "styleLess": "max-height: 0px; overflow: hidden;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-faqatext", "fake": false, "type": "class", "name": "rd-svc__faq-a-text", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.65); margin-top: 0px; margin-bottom: 0px; padding-top: 0px; padding-right: 32px; padding-bottom: 28px; padding-left: 32px; max-width: 700px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-svc-relatedinner", "fake": false, "type": "class", "name": "rd-svc__related-inner", "namespace": "", "comb": "", "styleLess": "max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-relatedgrid", "fake": false, "type": "class", "name": "rd-svc__related-grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 16px; grid-row-gap: 16px; width: 100%;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr; grid-row-gap: 12px;" } }, "children": [], "selector": null },
+      { "_id": "s-svc-relatedcard", "fake": false, "type": "class", "name": "rd-svc__related-card", "namespace": "", "comb": "", "styleLess": "display: block; position: relative; overflow: hidden; cursor: pointer; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(240,4%,15.69%,1); border-right-color: hsla(240,4%,15.69%,1); border-bottom-color: hsla(240,4%,15.69%,1); border-left-color: hsla(240,4%,15.69%,1); padding-bottom: 56.25%; text-decoration: none; color: hsla(240,14.29%,96.47%,1);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-relatedimg", "fake": false, "type": "class", "name": "rd-svc__related-img", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; object-fit: cover;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-relatedoverlay", "fake": false, "type": "class", "name": "rd-svc__related-overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: linear-gradient(to top, rgba(8,8,9,0.85) 0%, rgba(8,8,9,0.2) 50%, transparent 100%);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-relatedcontent", "fake": false, "type": "class", "name": "rd-svc__related-content", "namespace": "", "comb": "", "styleLess": "position: absolute; bottom: 24px; left: 24px; z-index: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-relatedtag", "fake": false, "type": "class", "name": "rd-svc__related-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1); margin-bottom: 8px; opacity: 0.8;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-svc-relatedtitle", "fake": false, "type": "class", "name": "rd-svc__related-title", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-size: 32px; font-weight: 900; text-transform: uppercase; line-height: 0.88; letter-spacing: 0.01em; color: hsla(240,14.29%,96.47%,1); margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 22px;" } }, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": { "unlinkedSymbolCount": 0, "droppedLinks": 0, "dynBindRemovedCount": 0, "dynListBindRemovedCount": 0, "paginationRemovedCount": 0, "universalBindingsRemovedCount": 0 }
+};
+
+var embedCode = String.raw`<style>
+/* ════════════════════════════════════════════════════════════
+   SERVICE TEMPLATE PAGE v2 — Footer Code
+   Da incollare in Project Settings → Custom Code → Footer Code
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Split-text chars ── */
+.rd-svc__hero-title .rd-split-char { display: inline-block; opacity: 0; transform: translateY(40px) rotateX(45deg); }
+
+/* ── Marquee scroll ── */
+.rd-marquee__track { animation: rdMarqueeScroll 35s linear infinite; }
+@keyframes rdMarqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-16.666%); } }
+@media (max-width: 767px) { .rd-marquee { padding-top: 10px !important; padding-bottom: 10px !important; } .rd-marquee__item { font-size: 12px !important; } }
+
+/* ── Btn hover ── */
+.rd-btn--primary { transition: transform 0.3s ease, background-color 0.3s ease; }
+.rd-btn--primary:hover { transform: translateY(-2px) scale(1.02); background-color: #F5F5F7 !important; box-shadow: 0 0 24px rgba(255,214,10,0.3); }
+.rd-btn--secondary { transition: all 0.3s ease; }
+.rd-btn--secondary:hover { border-color: hsla(48,100%,52.16%,1) !important; color: hsla(48,100%,52.16%,1); transform: translateY(-2px); }
+
+/* ════════════════════════════════════════════════════════════
+   HERO
+   ════════════════════════════════════════════════════════════ */
+.rd-svc__hero-back-link { transition: color 0.3s ease, transform 0.3s ease; }
+.rd-svc__hero-back-link:hover { color: #F5F5F7; transform: translateX(-4px); }
+
+.rd-svc__hero-img { transform: scale(1.08); animation: rdSvcHeroZoom 14s cubic-bezier(0.16,1,0.3,1) forwards; }
+@keyframes rdSvcHeroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* Hero stats separators */
+.rd-svc__hero-stat { position: relative; }
+.rd-svc__hero-stat:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 1px; height: 40px; background: rgba(255,255,255,0.1); }
+@media (max-width: 768px) { .rd-svc__hero-stat:not(:last-child)::after { display: none; } }
+
+/* Hero trust marquee mask + animation */
+.rd-svc__hero-trust { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+.rd-svc__hero-trust-track { animation: rdSvcLogoScroll 40s linear infinite; }
+@keyframes rdSvcLogoScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.rd-svc__hero-trust-logo { transition: filter 0.4s ease, opacity 0.4s ease; cursor: default; }
+.rd-svc__hero-trust-logo:hover { filter: grayscale(0) brightness(1) contrast(1) !important; opacity: 1 !important; }
+@media (max-width: 1024px) { .rd-svc__hero-trust-track { gap: 48px !important; } .rd-svc__hero-trust-logo { height: 24px !important; } }
+@media (max-width: 768px) { .rd-svc__hero-trust-track { gap: 36px !important; } .rd-svc__hero-trust-logo { height: 20px !important; } }
+
+/* ════════════════════════════════════════════════════════════
+   APPROACH VIDEO (stile About home)
+   ════════════════════════════════════════════════════════════ */
+.rd-svc__approach-video { box-shadow: 0 0 0px rgba(255,214,10,0), 0 0 0px rgba(255,214,10,0); transition: box-shadow 1.2s ease-out, border-color 1.2s ease-out; -webkit-transform: translateZ(0); transform: translateZ(0); }
+.rd-svc__approach-video:hover { box-shadow: 0 0 60px 10px rgba(255,214,10,0.15), 0 0 120px 20px rgba(255,214,10,0.06) !important; border-color: rgba(255,214,10,0.2) !important; }
+.rd-svc__approach-poster { transition: transform 0.5s ease; transform-origin: center center; }
+.rd-svc__approach-video:hover .rd-svc__approach-poster { transform: scale(1.03); }
+.rd-svc__approach-play-btn { animation: rdSvcPlayPulse 2s infinite; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+@keyframes rdSvcPlayPulse { 0% { box-shadow: 0 0 0 0 rgba(255,214,10,0.4); } 70% { box-shadow: 0 0 0 16px rgba(255,214,10,0); } 100% { box-shadow: 0 0 0 0 rgba(255,214,10,0); } }
+.rd-svc__approach-video:hover .rd-svc__approach-play-btn { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 32px rgba(255,214,10,0.3); animation: none; }
+
+/* ════════════════════════════════════════════════════════════
+   OFFER items hover
+   ════════════════════════════════════════════════════════════ */
+.rd-svc__offer-item { transition: all 0.3s ease; }
+.rd-svc__offer-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #FFD60A; transition: width 0.3s ease; }
+.rd-svc__offer-item:hover { background: rgba(255,214,10,0.05); padding-left: 36px; }
+.rd-svc__offer-item:hover::before { width: 3px; }
+.rd-svc__offer-item:hover .rd-svc__offer-num { color: #FFD60A; }
+@media (max-width: 768px) { .rd-svc__offer-item { border-right: none !important; } .rd-svc__offer-item:hover { padding-left: 28px; } }
+
+/* ════════════════════════════════════════════════════════════
+   IDEAL items hover
+   ════════════════════════════════════════════════════════════ */
+.rd-svc__ideal-item { transition: all 0.3s ease; }
+.rd-svc__ideal-item:hover { background: rgba(255,214,10,0.04); border-color: rgba(255,214,10,0.3) !important; transform: translateX(6px); }
+
+/* ════════════════════════════════════════════════════════════
+   INLINE CTA hover
+   ════════════════════════════════════════════════════════════ */
+.rd-svc__inline-cta { transition: border-color 0.3s ease, background-color 0.3s ease; }
+.rd-svc__inline-cta:hover { border-color: rgba(255,214,10,0.3) !important; background: rgba(255,255,255,0.05) !important; }
+.rd-svc__inline-cta-button { transition: all 0.3s ease; }
+.rd-svc__inline-cta-button:hover { color: #F5F5F7 !important; transform: translateX(4px); }
+
+/* ════════════════════════════════════════════════════════════
+   FAQ accordion
+   ════════════════════════════════════════════════════════════ */
+.rd-svc__faq-item { transition: all 0.3s ease; }
+.rd-svc__faq-answer-wrap { transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1); }
+.rd-svc__faq-item:hover { border-color: rgba(255,214,10,0.2) !important; background: rgba(255,255,255,0.05); }
+.rd-svc__faq-item.is-open { border-color: rgba(255,214,10,0.3) !important; background: rgba(255,214,10,0.05); }
+.rd-svc__faq-item.is-open .rd-svc__faq-answer-wrap { max-height: 600px; }
+.rd-svc__faq-icon { transition: transform 0.3s ease; }
+.rd-svc__faq-question:hover .rd-svc__faq-q-text { color: #FFD60A; }
+
+/* ════════════════════════════════════════════════════════════
+   RELATED CARDS (pattern home portfolio)
+   ════════════════════════════════════════════════════════════ */
+.rd-svc__related-card { transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease; }
+.rd-svc__related-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #FFD60A; transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); z-index: 2; }
+.rd-svc__related-card:hover::before { transform: scaleX(1); }
+.rd-svc__related-card:hover { border-color: #FFD60A !important; box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(255,214,10,0.03); transform: translateY(-6px); }
+.rd-svc__related-img { transform: scale(1.02); transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.rd-svc__related-card:hover .rd-svc__related-img { transform: scale(1.08); }
+</style>
+
+<script>
+(function() {
+  var EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+  function init() {
+    var page = document.querySelector('.rd-svc');
+    if (!page) return;
+
+    /* ══════════════════════════════════════
+       HERO ON-LOAD REVEAL
+       ══════════════════════════════════════ */
+    var heroInner = document.querySelector('.rd-svc__hero-inner');
+    if (heroInner) {
+      var heroChildren = heroInner.children;
+      for (var i = 0; i < heroChildren.length; i++) {
+        heroChildren[i].style.opacity = '0';
+        heroChildren[i].style.transform = 'translateY(50px)';
+      }
+      requestAnimationFrame(function() {
+        for (var i = 0; i < heroChildren.length; i++) {
+          var c = heroChildren[i];
+          var d = (0.4 + i * 0.18) * 1000;
+          c.style.transition = 'opacity 1s ' + EASE + ' ' + d + 'ms, transform 1s ' + EASE + ' ' + d + 'ms';
+          c.style.opacity = '1';
+          c.style.transform = 'translateY(0)';
+        }
+      });
+    }
+
+    /* ══════════════════════════════════════
+       SCROLL REVEAL
+       ══════════════════════════════════════ */
+    function revealChildren(container, opts) {
+      opts = opts || {};
+      var stagger = opts.stagger || 80;
+      var distance = opts.distance || 60;
+      var duration = opts.duration || 900;
+      var threshold = opts.threshold || 0.15;
+      var type = opts.type || 'up';
+      var childSel = opts.childSel || null;
+      var targets = childSel ? container.querySelectorAll(childSel) : container.children;
+      var arr = [];
+      for (var i = 0; i < targets.length; i++) arr.push(targets[i]);
+      if (!arr.length) return;
+
+      arr.forEach(function(el) {
+        el.style.opacity = '0';
+        if (type === 'scale') el.style.transform = 'scale(0.92)';
+        else if (type === 'fade') el.style.transform = 'none';
+        else el.style.transform = 'translateY(' + distance + 'px)';
+      });
+
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          arr.forEach(function(el, i) {
+            var d = i * stagger;
+            el.style.transition = 'opacity ' + duration + 'ms ' + EASE + ' ' + d + 'ms, transform ' + duration + 'ms ' + EASE + ' ' + d + 'ms';
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          });
+          setTimeout(function() { arr.forEach(function(el) { el.style.transition = ''; }); }, arr.length * stagger + duration + 200);
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: threshold });
+      obs.observe(container);
+    }
+
+    page.querySelectorAll('.rd-section__header').forEach(function(h) { revealChildren(h, { stagger: 80, distance: 40, type: 'up', threshold: 0.15 }); });
+    page.querySelectorAll('.rd-svc__offer-grid').forEach(function(g) { revealChildren(g, { stagger: 80, distance: 40, type: 'up', threshold: 0.05 }); });
+    page.querySelectorAll('.rd-svc__ideal-list').forEach(function(g) { revealChildren(g, { stagger: 100, distance: 40, type: 'up', threshold: 0.05 }); });
+    page.querySelectorAll('.rd-svc__faq-list').forEach(function(g) { revealChildren(g, { stagger: 80, distance: 40, type: 'up', threshold: 0.05 }); });
+    page.querySelectorAll('.rd-svc__related-grid').forEach(function(g) { revealChildren(g, { stagger: 120, type: 'scale', threshold: 0.05 }); });
+
+    /* ══════════════════════════════════════
+       SPLIT TEXT — h2 lettera per lettera
+       ══════════════════════════════════════ */
+    var headings = page.querySelectorAll('.rd-section__header .rd-heading-h2');
+    headings.forEach(function(heading) {
+      if (heading.querySelector('.rd-split-char')) return;
+      var text = (heading.textContent || '').trim();
+      if (!text) return;
+      heading.innerHTML = '';
+      var chars = [];
+      for (var j = 0; j < text.length; j++) {
+        var span = document.createElement('span');
+        span.textContent = text[j] === ' ' ? '\u00A0' : text[j];
+        span.className = 'rd-split-char';
+        span.style.display = 'inline-block';
+        span.style.opacity = '0';
+        span.style.transform = 'translateY(40px) rotateX(45deg)';
+        heading.appendChild(span);
+        chars.push(span);
+      }
+      heading.style.opacity = '1';
+      heading.style.transform = 'none';
+      var hObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          chars.forEach(function(span, i) {
+            span.style.transition = 'opacity 0.8s ' + EASE + ' ' + (i * 25) + 'ms, transform 0.8s ' + EASE + ' ' + (i * 25) + 'ms';
+            span.style.opacity = '1';
+            span.style.transform = 'translateY(0) rotateX(0deg)';
+          });
+          hObs.unobserve(entry.target);
+        });
+      }, { threshold: 0.3 });
+      hObs.observe(heading);
+    });
+
+    /* ══════════════════════════════════════
+       FAQ ACCORDION (single-open)
+       ══════════════════════════════════════ */
+    var items = page.querySelectorAll('.rd-svc__faq-item');
+    if (items.length) {
+      function setOpen(item, open) {
+        var icon = item.querySelector('.rd-svc__faq-icon');
+        if (open) { item.classList.add('is-open'); if (icon) icon.textContent = '\u2212'; }
+        else { item.classList.remove('is-open'); if (icon) icon.textContent = '+'; }
+      }
+      function closeAll() { items.forEach(function(it) { setOpen(it, false); }); }
+      setOpen(items[0], true);
+      items.forEach(function(item) {
+        var question = item.querySelector('.rd-svc__faq-question');
+        if (!question) return;
+        question.addEventListener('click', function(e) {
+          e.preventDefault();
+          var wasOpen = item.classList.contains('is-open');
+          closeAll();
+          if (!wasOpen) setOpen(item, true);
+        });
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+<\/script>`;
+
+document.getElementById('embed-code').value = embedCode;
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value.trim()).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+/* ─── Outer wrapper — clipping mask ─── */
+.wrap {
+  position: relative;
+  width: 100%;
+  /* clip solo orizzontalmente: la rotazione può debordare sopra/sotto liberamente */
+  overflow-x: clip;
+  overflow-y: visible;
+  z-index: 2;
+}
+
+/* SVG filter container (invisible) */
+.filterSvg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Base banner — sits inside .wrap, can be rotated/scaled freely */
+.banner {
+  position: relative;
+  width: 110%;
+  margin-left: -5%;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.track {
+  display: inline-flex;
+  width: max-content;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  animation: marqueeScroll 35s linear infinite;
+  will-change: transform;
+}
+
+.group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-right: 0.6em;
+}
+
+.sep {
+  height: 0.55em;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-16.666%); }
+}
+
+/* Reverse */
+.reverse {
+  transform: rotate(1.5deg);
+}
+
+/* ── Variante A — nastro giallo con texture di tessuto ── */
+.variantA {
+  background:
+    /* warp/weft woven cross-hatch (low contrast) */
+    repeating-linear-gradient(45deg,
+      rgba(0, 0, 0, 0.055) 0px,
+      rgba(0, 0, 0, 0.055) 1px,
+      transparent 1px,
+      transparent 3px),
+    repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.07) 0px,
+      rgba(255, 255, 255, 0.07) 1px,
+      transparent 1px,
+      transparent 3px),
+    var(--giallo);
+  padding: 16px 0;
+  transform: rotate(-1.5deg);
+  position: relative;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+
+.variantA .track {
+  font-size: clamp(14px, 1.8vw, 20px);
+  letter-spacing: 0.08em;
+  color: var(--nero);
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════
+   TAPE VARIANT 4 — Scotch / cellophane
+   ══════════════════════════════════════════ */
+.variantA4 {
+  position: relative;
+  padding: 18px 0;
+  transform: rotate(-1.5deg);
+  background:
+    /* soft thin reflection highlight (1px sharp line) */
+    linear-gradient(180deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.42) 40%,
+      rgba(255, 255, 255, 0.42) 42%,
+      transparent 52%),
+    /* yellow body (slightly desaturated, translucent-looking) */
+    linear-gradient(180deg,
+      rgba(255, 223, 40, 0.94) 0%,
+      rgba(255, 214, 10, 0.94) 50%,
+      rgba(235, 195, 0, 0.94) 100%);
+  box-shadow:
+    /* light drop shadow */
+    0 6px 16px rgba(0, 0, 0, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.25),
+    /* crisp edge definition */
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+/* Fine scratches/wear overlay via pseudo element */
+.variantA4::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(255, 255, 255, 0.03) 40px,
+      rgba(255, 255, 255, 0.03) 41px,
+      transparent 41px,
+      transparent 80px,
+      rgba(0, 0, 0, 0.025) 80px,
+      rgba(0, 0, 0, 0.025) 81px);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+.variantA4 .track {
+  font-size: clamp(14px, 1.8vw, 22px);
+  letter-spacing: 0.1em;
+  color: #1a1a0a;
+  font-weight: 900;
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════
+   TAPE VARIANT 1 — Strappato jagged edges (legacy)
+   ══════════════════════════════════════════ */
+.variantA1 {
+  background: var(--giallo);
+  padding: 20px 0;
+  transform: rotate(-1.5deg) skewY(-0.3deg);
+  position: relative;
+  -webkit-mask-image:
+    linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0);
+  -webkit-mask-size: 100% 100%;
+  filter:
+    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  clip-path: polygon(
+    0% 8%, 2% 0%, 4% 6%, 7% 2%, 10% 7%, 13% 3%, 16% 8%, 20% 1%, 23% 5%, 27% 2%, 30% 7%, 33% 3%, 37% 6%, 40% 1%, 44% 7%, 47% 4%, 51% 8%, 54% 1%, 57% 6%, 61% 3%, 64% 7%, 68% 2%, 71% 6%, 74% 3%, 78% 8%, 81% 2%, 85% 5%, 88% 1%, 91% 7%, 95% 3%, 98% 6%, 100% 2%,
+    100% 92%, 97% 98%, 94% 94%, 91% 99%, 88% 95%, 84% 100%, 81% 95%, 77% 99%, 74% 94%, 71% 98%, 67% 93%, 64% 99%, 60% 95%, 57% 100%, 53% 94%, 50% 99%, 47% 95%, 43% 100%, 40% 94%, 36% 99%, 33% 94%, 30% 98%, 26% 94%, 23% 100%, 20% 95%, 16% 99%, 13% 94%, 10% 98%, 7% 95%, 3% 99%, 0% 94%
+  );
+}
+.variantA1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0px,
+      transparent 80px,
+      rgba(0, 0, 0, 0.04) 80px,
+      rgba(0, 0, 0, 0.04) 82px),
+    radial-gradient(ellipse at center top, rgba(255, 255, 255, 0.15), transparent 60%),
+    radial-gradient(ellipse at center bottom, rgba(0, 0, 0, 0.1), transparent 60%);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+.variantA1 .track {
+  font-size: clamp(14px, 1.8vw, 22px);
+  letter-spacing: 0.1em;
+  color: #1a1a0a;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ══════════════════════════════════════════
+   TAPE VARIANT 2 — Gaffer matte + noise
+   ══════════════════════════════════════════ */
+.variantA2 {
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(0, 0, 0, 0.035) 0px,
+      rgba(0, 0, 0, 0.035) 1px,
+      transparent 1px,
+      transparent 4px),
+    repeating-linear-gradient(45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 4px),
+    linear-gradient(180deg, #FFE135 0%, #FFD60A 50%, #E6BF00 100%);
+  padding: 22px 0;
+  transform: rotate(-1.5deg);
+  position: relative;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  filter: url('#tapeNoise');
+}
+.variantA2::before,
+.variantA2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+}
+.variantA2::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
+}
+.variantA2::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), transparent);
+}
+.variantA2 .track {
+  font-size: clamp(14px, 1.8vw, 22px);
+  letter-spacing: 0.1em;
+  color: #151510;
+  font-weight: 900;
+  position: relative;
+  z-index: 1;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15),
+    0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* ══════════════════════════════════════════
+   TAPE VARIANT 3 — Adesivo con pieghe
+   ══════════════════════════════════════════ */
+.variantA3 {
+  background:
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0.12) 0%,
+      transparent 8%,
+      transparent 92%,
+      rgba(0, 0, 0, 0.12) 100%),
+    linear-gradient(180deg, #FFDD2A 0%, #FFD60A 50%, #D9B500 100%);
+  padding: 22px 0;
+  transform: rotate(-1.5deg);
+  position: relative;
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.08),
+    0 16px 36px rgba(0, 0, 0, 0.5),
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+.variantA3::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent);
+  clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.variantA3::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.25), transparent);
+  clip-path: polygon(100% 0, 40% 50%, 100% 100%, 0 100%, 0 0);
+  pointer-events: none;
+}
+.variantA3 .track {
+  font-size: clamp(14px, 1.8vw, 22px);
+  letter-spacing: 0.1em;
+  color: #1a1a0a;
+  font-weight: 900;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ── Variante B — bordo solo, testo giallo ── */
+.variantB {
+  background: transparent;
+  padding: 16px 0;
+  border-top: 1px solid var(--graphite);
+  border-bottom: 1px solid var(--graphite);
+  transform: rotate(-1deg);
+}
+
+.variantB .track {
+  font-size: clamp(12px, 1.5vw, 16px);
+  letter-spacing: 0.12em;
+  color: var(--giallo);
+  opacity: 0.3;
+}
+
+/* ── Variante C — testo gigante a basso opacity ── */
+.variantC {
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  margin-left: 0;
+}
+
+.variantC .track {
+  font-size: clamp(48px, 8vw, 100px);
+  letter-spacing: 0.02em;
+  color: var(--bianco);
+  opacity: 0.04;
+  padding: 8px 0;
+}
+
+@media (max-width: 1024px) {
+  .variantA { padding: 12px 0; }
+  .variantA .track { font-size: clamp(12px, 1.5vw, 16px); }
+  .variantB .track { font-size: clamp(11px, 1.2vw, 14px); }
+}
+
+@media (max-width: 768px) {
+  .variantA { padding: 10px 0; }
+  .variantA .track { font-size: 12px; }
+  .variantB { padding: 12px 0; }
+  .variantB .track { font-size: 11px; }
+}

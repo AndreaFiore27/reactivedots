@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Service Template / 07 FAQ</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Service Template — 07 FAQ</h1>
+<p class="desc">Accordion FAQ con 4 item. Toggle gestito dal JS nel <code>service-global-embed</code> via <code>[data-faq-toggle]</code> + classe <code>rd-s-faq-item--open</code>.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON dopo Process.</div>
+<div class="step"><strong>2.</strong> Modifica le 4 domande/risposte placeholder con quelle reali.</div>
+
+<div class="section">
+  <h3>FAQ — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('faqJSON', this)">Copia FAQ</button>
+</div>
+
+<script>
+var faqJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "s-s7-sec", "tag": "section", "classes": ["s-s7-sec"], "children": ["s-s7-inner"], "type": "Block", "data": { "tag": "section", "text": false } },
+      { "_id": "s-s7-inner", "tag": "div", "classes": ["s-s7-inner"], "children": ["s-s7-header","s-s7-list","s-s7-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s-s7-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["s-s7-tag","s-s7-h","s-s7-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s-s7-tag", "tag": "p", "classes": ["s-rd-tag"], "children": ["s-s7-tag-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s7-tag-t", "text": true, "v": "FAQ" },
+      { "_id": "s-s7-h", "tag": "h2", "classes": ["s-rd-h2"], "children": ["s-s7-h-t"], "type": "Heading", "data": { "tag": "h2", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s7-h-t", "text": true, "v": "Domande frequenti" },
+      { "_id": "s-s7-sub", "tag": "p", "classes": ["s-rd-subtitle"], "children": ["s-s7-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s7-sub-t", "text": true, "v": "Le domande che ci vengono fatte piu\u0300 spesso. Non trovi quello che cerchi? Scrivici direttamente." },
+
+      { "_id": "s-s7-list", "tag": "div", "classes": ["s-s7-list"], "children": ["s7-i1","s7-i2","s7-i3","s7-i4"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "s7-i1", "tag": "div", "classes": ["s-s7-item"], "children": ["s7-i1-q","s7-i1-aw"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s7-i1-q", "tag": "button", "classes": ["s-s7-question"], "children": ["s7-i1-qt","s7-i1-ic"], "type": "Block", "data": { "tag": "button", "text": false, "attr": { "data-faq-toggle": "true", "type": "button" } } },
+      { "_id": "s7-i1-qt", "tag": "span", "classes": [], "children": ["s7-i1-qt-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s7-i1-qt-t", "text": true, "v": "Quanto dura tipicamente un progetto?" },
+      { "_id": "s7-i1-ic", "tag": "span", "classes": ["s-s7-icon"], "children": ["s7-i1-ic-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s7-i1-ic-t", "text": true, "v": "+" },
+      { "_id": "s7-i1-aw", "tag": "div", "classes": ["s-s7-answer-wrap"], "children": ["s7-i1-a"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-faq-answer": "true" } } },
+      { "_id": "s7-i1-a", "tag": "p", "classes": ["s-s7-answer"], "children": ["s7-i1-a-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "s7-i1-a-t", "text": true, "v": "Dipende dalla complessita\u0300, ma in genere 4-8 settimane dal brief alla delivery finale." },
+
+      { "_id": "s7-i2", "tag": "div", "classes": ["s-s7-item"], "children": ["s7-i2-q","s7-i2-aw"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s7-i2-q", "tag": "button", "classes": ["s-s7-question"], "children": ["s7-i2-qt","s7-i2-ic"], "type": "Block", "data": { "tag": "button", "text": false, "attr": { "data-faq-toggle": "true", "type": "button" } } },
+      { "_id": "s7-i2-qt", "tag": "span", "classes": [], "children": ["s7-i2-qt-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s7-i2-qt-t", "text": true, "v": "Lavorate anche con agenzie o solo direttamente con i brand?" },
+      { "_id": "s7-i2-ic", "tag": "span", "classes": ["s-s7-icon"], "children": ["s7-i2-ic-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s7-i2-ic-t", "text": true, "v": "+" },
+      { "_id": "s7-i2-aw", "tag": "div", "classes": ["s-s7-answer-wrap"], "children": ["s7-i2-a"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-faq-answer": "true" } } },
+      { "_id": "s7-i2-a", "tag": "p", "classes": ["s-s7-answer"], "children": ["s7-i2-a-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "s7-i2-a-t", "text": true, "v": "Entrambi. Collaboriamo spesso con agenzie creative come production partner, e direttamente con i brand." },
+
+      { "_id": "s7-i3", "tag": "div", "classes": ["s-s7-item"], "children": ["s7-i3-q","s7-i3-aw"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s7-i3-q", "tag": "button", "classes": ["s-s7-question"], "children": ["s7-i3-qt","s7-i3-ic"], "type": "Block", "data": { "tag": "button", "text": false, "attr": { "data-faq-toggle": "true", "type": "button" } } },
+      { "_id": "s7-i3-qt", "tag": "span", "classes": [], "children": ["s7-i3-qt-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s7-i3-qt-t", "text": true, "v": "Qual e\u0300 il budget minimo per partire?" },
+      { "_id": "s7-i3-ic", "tag": "span", "classes": ["s-s7-icon"], "children": ["s7-i3-ic-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s7-i3-ic-t", "text": true, "v": "+" },
+      { "_id": "s7-i3-aw", "tag": "div", "classes": ["s-s7-answer-wrap"], "children": ["s7-i3-a"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-faq-answer": "true" } } },
+      { "_id": "s7-i3-a", "tag": "p", "classes": ["s-s7-answer"], "children": ["s7-i3-a-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "s7-i3-a-t", "text": true, "v": "Tipicamente partiamo da 15k per poter garantire production-grade quality e il nostro livello di cura." },
+
+      { "_id": "s7-i4", "tag": "div", "classes": ["s-s7-item"], "children": ["s7-i4-q","s7-i4-aw"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s7-i4-q", "tag": "button", "classes": ["s-s7-question"], "children": ["s7-i4-qt","s7-i4-ic"], "type": "Block", "data": { "tag": "button", "text": false, "attr": { "data-faq-toggle": "true", "type": "button" } } },
+      { "_id": "s7-i4-qt", "tag": "span", "classes": [], "children": ["s7-i4-qt-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s7-i4-qt-t", "text": true, "v": "Gestite tutto internamente o coinvolgete freelance?" },
+      { "_id": "s7-i4-ic", "tag": "span", "classes": ["s-s7-icon"], "children": ["s7-i4-ic-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s7-i4-ic-t", "text": true, "v": "+" },
+      { "_id": "s7-i4-aw", "tag": "div", "classes": ["s-s7-answer-wrap"], "children": ["s7-i4-a"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-faq-answer": "true" } } },
+      { "_id": "s7-i4-a", "tag": "p", "classes": ["s-s7-answer"], "children": ["s7-i4-a-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "s7-i4-a-t", "text": true, "v": "Core team interno + network selezionato di DP, editor, sound designer e CG artist." },
+
+      { "_id": "s-s7-cta", "tag": "div", "classes": ["s-s7-cta"], "children": ["s-s7-cta-text","s-s7-cta-btn"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s7-cta-text", "tag": "span", "classes": ["s-s7-cta-text"], "children": ["s-s7-cta-text-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s-s7-cta-text-t", "text": true, "v": "Hai altre domande?" },
+      { "_id": "s-s7-cta-btn", "tag": "a", "classes": ["s-s7-cta-btn"], "children": ["s-s7-cta-btn-t"], "type": "Link", "data": { "link": { "url": "#contatti" }, "tag": "a", "text": true } },
+      { "_id": "s-s7-cta-btn-t", "text": true, "v": "Scrivici \u2192" }
+    ],
+    "styles": [
+      { "_id": "s-s7-sec", "fake": false, "type": "class", "name": "rd-s-faq", "namespace": "", "comb": "", "styleLess": "position: relative; padding: 120px 0; background-color: transparent; text-align: center;", "variants": { "medium": { "styleLess": "padding: 96px 0;" }, "small": { "styleLess": "padding: 72px 0;" }, "tiny": { "styleLess": "padding: 56px 0;" } }, "children": [], "selector": null },
+      { "_id": "s-s7-inner", "fake": false, "type": "class", "name": "rd-s-faq-inner", "namespace": "", "comb": "", "styleLess": "max-width: 900px; margin: 0 auto; padding: 0 32px;", "variants": { "small": { "styleLess": "padding: 0 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-section-header", "fake": false, "type": "class", "name": "rd-section-header", "namespace": "", "comb": "", "styleLess": "text-align: center; max-width: 760px; margin: 0 auto 64px;", "variants": { "small": { "styleLess": "margin-bottom: 48px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-tag", "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #FFD60A; margin: 0 0 20px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-h2", "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase; color: #F5F5F7; margin: 0;", "variants": { "medium": { "styleLess": "font-size: 56px;" }, "small": { "styleLess": "font-size: 40px;" }, "tiny": { "styleLess": "font-size: 32px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-subtitle", "fake": false, "type": "class", "name": "rd-subtitle", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.4); max-width: 600px; margin: 24px auto 0;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-s7-list", "fake": false, "type": "class", "name": "rd-s-faq-list", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 12px; text-align: left;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s7-item", "fake": false, "type": "class", "name": "rd-s-faq-item", "namespace": "", "comb": "", "styleLess": "position: relative; border-radius: 5px; background-color: rgba(255,255,255,0.06); border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-width: 1px; border-right-style: solid; border-right-color: rgba(255,255,255,0.08); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.08); border-left-width: 1px; border-left-style: solid; border-left-color: rgba(255,255,255,0.08); overflow: hidden; transition: background-color 0.3s ease, border-color 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s7-question", "fake": false, "type": "class", "name": "rd-s-faq-question", "namespace": "", "comb": "", "styleLess": "width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; background-color: transparent; border: 0; cursor: pointer; color: #F5F5F7; font-family: 'Big Shoulders Text', sans-serif; font-weight: 500; font-size: 19px; text-align: left; transition: color 0.3s ease;", "variants": { "small": { "styleLess": "padding: 22px 22px; font-size: 16px;" } }, "children": [], "selector": null },
+      { "_id": "s-s7-icon", "fake": false, "type": "class", "name": "rd-s-faq-icon", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 400; font-size: 28px; line-height: 1; color: #FFD60A; flex-shrink: 0; transition: transform 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s7-answer-wrap", "fake": false, "type": "class", "name": "rd-s-faq-answer-wrap", "namespace": "", "comb": "", "styleLess": "max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s7-answer", "fake": false, "type": "class", "name": "rd-s-faq-answer", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.65); max-width: 700px; margin: 0; padding: 0 32px 28px;", "variants": { "small": { "styleLess": "font-size: 15px; padding: 0 22px 22px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-s7-cta", "fake": false, "type": "class", "name": "rd-s-faq-cta", "namespace": "", "comb": "", "styleLess": "position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; margin: 48px 0 0; padding: 28px 32px; border-radius: 5px; background-color: rgba(255,255,255,0.06); border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-width: 1px; border-right-style: solid; border-right-color: rgba(255,255,255,0.08); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.08); border-left-width: 1px; border-left-style: solid; border-left-color: rgba(255,255,255,0.08); flex-wrap: wrap; transition: background-color 0.3s ease, border-color 0.3s ease;", "variants": { "small": { "styleLess": "padding: 24px; flex-direction: column; text-align: center;" } }, "children": [], "selector": null },
+      { "_id": "s-s7-cta-text", "fake": false, "type": "class", "name": "rd-s-faq-cta-text", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.75);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s7-cta-btn", "fake": false, "type": "class", "name": "rd-s-faq-cta-btn", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; gap: 6px; padding: 0; background-color: transparent; color: #FFD60A; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.3s ease, transform 0.3s ease;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [], "ix1": [], "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": { "unlinkedSymbolCount": 0, "droppedLinks": 0, "dynBindRemovedCount": 0, "dynListBindRemovedCount": 0, "paginationRemovedCount": 0, "universalBindingsRemovedCount": 0 }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

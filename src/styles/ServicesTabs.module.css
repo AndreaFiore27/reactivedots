@@ -1,0 +1,286 @@
+/* ===== SERVICES TABS — Version E ===== */
+
+.wrapper {
+  width: 100%;
+}
+
+/* ----- Tab Bar ----- */
+.tabBar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--steel);
+  margin-bottom: 0;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 12px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab:hover {
+  opacity: 0.7;
+}
+
+.tabActive {
+  opacity: 1;
+  border-bottom-color: var(--giallo);
+}
+
+.tabNum {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--giallo);
+}
+
+.tabTitle {
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ----- Content Area ----- */
+.content {
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+}
+
+.contentInner {
+  display: flex;
+  width: 100%;
+  min-height: 460px;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.contentVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contentHidden {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* ----- Text Column ----- */
+.textCol {
+  flex: 0 0 55%;
+  padding: 64px 48px 64px 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.watermark {
+  font-family: var(--font-display);
+  font-size: 200px;
+  font-weight: 900;
+  color: var(--giallo);
+  opacity: 0.06;
+  position: absolute;
+  top: 20px;
+  left: -10px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.serviceTitle {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  margin: 0 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.serviceDesc {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  color: rgba(245, 245, 247, 0.55);
+  line-height: 1.65;
+  margin: 0 0 32px;
+  max-width: 480px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta {
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--giallo);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.cta:hover {
+  opacity: 0.7;
+}
+
+/* ----- Image Column ----- */
+.imageCol {
+  flex: 0 0 45%;
+  position: relative;
+  overflow: hidden;
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.imageGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 100%;
+  background: linear-gradient(to right, var(--black), transparent);
+  pointer-events: none;
+}
+
+/* ----- Mobile ----- */
+.mobileList {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .mobileList {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabBar,
+  .content {
+    display: none;
+  }
+
+  .mobileList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .mobileTab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--steel);
+    cursor: pointer;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+    text-align: left;
+  }
+
+  .mobileTabActive {
+    opacity: 1;
+  }
+
+  .mobileTabNum {
+    font-family: var(--font-label);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--giallo);
+  }
+
+  .mobileTabTitle {
+    font-family: var(--font-label);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .mobileContent {
+    margin-top: 24px;
+  }
+
+  .mobileImageWrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .mobileImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mobileText {
+    padding: 0;
+  }
+
+  .mobileServiceTitle {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    margin: 0 0 16px;
+  }
+
+  .mobileServiceDesc {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: rgba(245, 245, 247, 0.55);
+    line-height: 1.6;
+    margin: 0 0 20px;
+  }
+}

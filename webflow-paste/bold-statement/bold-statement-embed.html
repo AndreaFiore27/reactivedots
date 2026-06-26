@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Bold Statement Embed (standalone)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  pre.code-view { width: 100%; max-height: 500px; overflow: auto; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; margin-top: 12px; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<h1>Bold Statement — Embed standalone</h1>
+<p class="desc">Sezione completa autonoma da incollare come <strong>Embed element</strong> dentro Webflow. Contiene markup + CSS + JS. Nessuna dipendenza esterna, niente CMS, niente Designer setup. Scroll-driven: 400vh di sezione con sticky 100vh, 3 parole (<code>BOLD</code> / <code>WITH</code> / <code>PURPOSE</code>) che si alternano in crossfade mentre 4 colonne di immagini scorrono a velocità diverse.</p>
+
+<div class="step"><strong>1.</strong> In Webflow Designer, nella pagina dove vuoi la sezione, droppa un <strong>Embed element</strong> nel body.</div>
+<div class="step"><strong>2.</strong> Clicca "Copia Codice" e incolla dentro l'Embed.</div>
+<div class="step"><strong>3.</strong> (Opzionale) Sostituisci le 5 URL immagini nel CSS (<code>--rd-bold-img-1</code> a <code>-5</code>) con quelle del tuo progetto.</div>
+<div class="step"><strong>4.</strong> Save → Publish → scroll per testare.</div>
+
+<div class="section">
+  <h3>Codice Embed</h3>
+  <button class="copy-btn" onclick="copyCode(this)">Copia Codice</button>
+  <pre class="code-view" id="code-view">Loading…</pre>
+</div>
+
+<div class="note">
+  <strong>Come personalizzare</strong>:
+  <ul>
+    <li><strong>Parole</strong>: cambia <code>BOLD / WITH / PURPOSE</code> nell'HTML (3 <code>&lt;h2 class="rd-bold__word"&gt;</code>)</li>
+    <li><strong>Parola accent</strong>: la 3ª parola ha classe aggiuntiva <code>rd-bold__word--accent</code> (gialla con glow)</li>
+    <li><strong>Immagini</strong>: cambia le 5 URL nelle custom properties <code>--rd-bold-img-1</code>…<code>-5</code> all'inizio del CSS</li>
+    <li><strong>Altezza sezione</strong>: <code>.rd-bold { height: 400vh }</code> — più alto = più tempo per l'animazione</li>
+    <li><strong>Velocità colonne</strong>: array <code>SPEEDS</code> nel JS (valori negativi = scorrono all'ingiù, positivi = all'insù)</li>
+  </ul>
+  <br>
+  <strong>Funzionamento</strong>: un unico <code>&lt;script&gt;</code> con rAF ascolta scroll e calcola progress 0→1 sulla sezione. Per ogni parola calcola opacity/scale con curva a campana (crossfade) e translateY. Per ogni colonna applica translateY proporzionale al progress × speed.
+</div>
+
+<script>
+var RAW = '<style>\n' +
+'/* Fix Webflow default overflow-x: hidden that breaks position: sticky */\n' +
+'html, body { overflow-x: clip !important; overflow-y: auto !important; }\n' +
+'.rd-bold {\n' +
+'  --rd-bold-img-1: url(https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69d6ab1349526132a3b70887_project-vergnano.jpg);\n' +
+'  --rd-bold-img-2: url(https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69db82af1b3e6c9739bfa620_project-kff.jpg);\n' +
+'  --rd-bold-img-3: url(https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69db82ae472e99976680f644_project-ligier-campaign.jpg);\n' +
+'  --rd-bold-img-4: url(https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69db82af0b3a08d16251dd9a_placeholder-portfolio.jpg);\n' +
+'  --rd-bold-img-5: url(https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69db82aecd353d7543ba241a_project-ligier-lovemi.jpg);\n' +
+'  position: relative;\n' +
+'  width: 100%;\n' +
+'  height: 400vh;\n' +
+'  background: transparent;\n' +
+'}\n' +
+'.rd-bold__sticky {\n' +
+'  position: absolute;\n' +
+'  top: 0;\n' +
+'  left: 0;\n' +
+'  right: 0;\n' +
+'  height: 100vh;\n' +
+'  overflow: hidden;\n' +
+'  will-change: transform;\n' +
+'}\n' +
+'.rd-bold__columns {\n' +
+'  position: absolute;\n' +
+'  inset: 0;\n' +
+'  display: grid;\n' +
+'  grid-template-columns: repeat(4, 1fr);\n' +
+'  gap: 20px;\n' +
+'  z-index: 0;\n' +
+'  pointer-events: none;\n' +
+'  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);\n' +
+'  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);\n' +
+'}\n' +
+'.rd-bold__column {\n' +
+'  position: relative;\n' +
+'  display: flex;\n' +
+'  flex-direction: column;\n' +
+'  gap: 20px;\n' +
+'  will-change: transform;\n' +
+'}\n' +
+'.rd-bold__col--1 { transform: translateY(0); }\n' +
+'.rd-bold__col--2 { transform: translateY(-25%); }\n' +
+'.rd-bold__col--3 { transform: translateY(-10%); }\n' +
+'.rd-bold__col--4 { transform: translateY(-35%); }\n' +
+'.rd-bold__img {\n' +
+'  width: 100%;\n' +
+'  aspect-ratio: 3 / 4;\n' +
+'  border-radius: 5px;\n' +
+'  flex-shrink: 0;\n' +
+'  opacity: 0.45;\n' +
+'  filter: grayscale(0.5) brightness(0.65);\n' +
+'  background-size: cover;\n' +
+'  background-position: center;\n' +
+'}\n' +
+'.rd-bold__overlay {\n' +
+'  position: absolute;\n' +
+'  inset: 0;\n' +
+'  background:\n' +
+'    radial-gradient(ellipse 60% 50% at center,\n' +
+'      rgba(8,8,9,0.5) 0%,\n' +
+'      rgba(8,8,9,0.45) 40%,\n' +
+'      rgba(8,8,9,0.2) 75%,\n' +
+'      transparent 100%);\n' +
+'  z-index: 1;\n' +
+'  pointer-events: none;\n' +
+'}\n' +
+'.rd-bold__stage {\n' +
+'  position: absolute;\n' +
+'  inset: 0;\n' +
+'  z-index: 3;\n' +
+'  pointer-events: none;\n' +
+'}\n' +
+'.rd-bold__word {\n' +
+'  position: absolute;\n' +
+'  top: 50%;\n' +
+'  left: 50%;\n' +
+'  transform: translate3d(-50%, -50%, 0);\n' +
+'  margin: 0;\n' +
+'  font-weight: 900;\n' +
+'  font-size: clamp(80px, 24vw, 380px);\n' +
+'  line-height: 0.82;\n' +
+'  letter-spacing: 0.005em;\n' +
+'  text-transform: uppercase;\n' +
+'  color: #F5F5F7;\n' +
+'  text-align: center;\n' +
+'  white-space: nowrap;\n' +
+'  opacity: 0;\n' +
+'  will-change: transform, opacity;\n' +
+'  backface-visibility: hidden;\n' +
+'  -webkit-backface-visibility: hidden;\n' +
+'}\n' +
+'.rd-bold__word--accent {\n' +
+'  color: #FFD60A;\n' +
+'}\n' +
+'@media (max-width: 1024px) {\n' +
+'  .rd-bold__columns { grid-template-columns: repeat(3, 1fr); gap: 14px; }\n' +
+'  .rd-bold__col--4 { display: none; }\n' +
+'  .rd-bold__word { font-size: clamp(64px, 18vw, 160px); }\n' +
+'}\n' +
+'@media (max-width: 640px) {\n' +
+'  .rd-bold { height: 300vh; }\n' +
+'  .rd-bold__columns { grid-template-columns: repeat(3, 1fr); gap: 8px; }\n' +
+'  .rd-bold__col--4 { display: none; }\n' +
+'  .rd-bold__img { aspect-ratio: 2 / 3; border-radius: 4px; opacity: 0.5; }\n' +
+'  .rd-bold__overlay {\n' +
+'    background: radial-gradient(ellipse 70% 55% at center,\n' +
+'      rgba(8,8,9,0.55) 0%, rgba(8,8,9,0.5) 45%, rgba(8,8,9,0.2) 80%, transparent 100%);\n' +
+'  }\n' +
+'  .rd-bold__word { font-size: clamp(48px, 16vw, 110px); letter-spacing: 0; }\n' +
+'}\n' +
+'</style>\n' +
+'<section class="rd-bold" data-rd-bold>\n' +
+'  <div class="rd-bold__sticky">\n' +
+'    <div class="rd-bold__columns">\n' +
+'      <div class="rd-bold__column rd-bold__col--1" data-rd-col="0">\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-1)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-2)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-3)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-4)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-5)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-1)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-2)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-3)"></div>\n' +
+'      </div>\n' +
+'      <div class="rd-bold__column rd-bold__col--2" data-rd-col="1">\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-3)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-5)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-1)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-4)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-2)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-5)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-3)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-1)"></div>\n' +
+'      </div>\n' +
+'      <div class="rd-bold__column rd-bold__col--3" data-rd-col="2">\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-2)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-4)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-5)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-1)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-3)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-4)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-2)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-5)"></div>\n' +
+'      </div>\n' +
+'      <div class="rd-bold__column rd-bold__col--4" data-rd-col="3">\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-5)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-1)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-3)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-2)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-4)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-1)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-5)"></div>\n' +
+'        <div class="rd-bold__img" style="background-image:var(--rd-bold-img-3)"></div>\n' +
+'      </div>\n' +
+'    </div>\n' +
+'    <div class="rd-bold__overlay"></div>\n' +
+'    <div class="rd-bold__stage">\n' +
+'      <h2 class="rd-bold__word" data-rd-word="0">BOLD</h2>\n' +
+'      <h2 class="rd-bold__word" data-rd-word="1">WITH</h2>\n' +
+'      <h2 class="rd-bold__word rd-bold__word--accent" data-rd-word="2">PURPOSE</h2>\n' +
+'    </div>\n' +
+'  </div>\n' +
+'</section>\n' +
+'<script>\n' +
+'(function(){\n' +
+'  var section = document.querySelector(\'[data-rd-bold]\');\n' +
+'  if (!section) return;\n' +
+'  var stage = section.querySelector(\'.rd-bold__sticky\');\n' +
+'  var words = section.querySelectorAll(\'[data-rd-word]\');\n' +
+'  var cols = section.querySelectorAll(\'[data-rd-col]\');\n' +
+'  var SPEEDS = [0.3, -0.5, 0.45, -0.35];\n' +
+'  var N = words.length;\n' +
+'  var WIDTH = 0.26;\n' +
+'  var PLATEAU = 0.45;\n' +
+'  var raf;\n' +
+'  var lastState = \'\';\n' +
+'  function tick(){\n' +
+'    cancelAnimationFrame(raf);\n' +
+'    raf = requestAnimationFrame(function(){\n' +
+'      var rect = section.getBoundingClientRect();\n' +
+'      var vh = window.innerHeight;\n' +
+'      var sh = rect.height;\n' +
+'      var travel = sh - vh;\n' +
+'      var scrolled = -rect.top;\n' +
+'      /* State machine: fixed (pin active) / absolute top / absolute bottom */\n' +
+'      var state;\n' +
+'      if (scrolled < 0) state = \'before\';\n' +
+'      else if (scrolled >= travel) state = \'after\';\n' +
+'      else state = \'pin\';\n' +
+'      if (state !== lastState && stage) {\n' +
+'        if (state === \'pin\') {\n' +
+'          stage.style.position = \'fixed\';\n' +
+'          stage.style.top = \'0\';\n' +
+'          stage.style.bottom = \'auto\';\n' +
+'        } else if (state === \'before\') {\n' +
+'          stage.style.position = \'absolute\';\n' +
+'          stage.style.top = \'0\';\n' +
+'          stage.style.bottom = \'auto\';\n' +
+'        } else {\n' +
+'          stage.style.position = \'absolute\';\n' +
+'          stage.style.top = \'auto\';\n' +
+'          stage.style.bottom = \'0\';\n' +
+'        }\n' +
+'        lastState = state;\n' +
+'      }\n' +
+'      var progress = travel > 0 ? Math.max(0, Math.min(1, scrolled / travel)) : 0;\n' +
+'      for (var i = 0; i < words.length; i++) {\n' +
+'        var peak = (2*i + 1) / (2*N);\n' +
+'        var dist = Math.abs(progress - peak);\n' +
+'        var t = dist / WIDTH;\n' +
+'        var op;\n' +
+'        if (t < PLATEAU) op = 1;\n' +
+'        else if (t < 1) op = (1 - t) / (1 - PLATEAU);\n' +
+'        else op = 0;\n' +
+'        op = Math.max(0, Math.min(1, op));\n' +
+'        var scale = 0.92 + op * 0.08;\n' +
+'        var signedDist = progress - peak;\n' +
+'        var tY = Math.round(-signedDist * vh * 0.6);\n' +
+'        words[i].style.opacity = op.toFixed(2);\n' +
+'        words[i].style.transform = \'translate3d(-50%, calc(-50% + \' + tY + \'px), 0) scale(\' + scale.toFixed(3) + \')\';\n' +
+'      }\n' +
+'      for (var j = 0; j < cols.length; j++) {\n' +
+'        cols[j].style.transform = \'translate3d(0, \' + Math.round(scrolled * (SPEEDS[j]||0)) + \'px, 0)\';\n' +
+'      }\n' +
+'    });\n' +
+'  }\n' +
+'  window.addEventListener(\'scroll\', tick, { passive: true });\n' +
+'  window.addEventListener(\'resize\', tick, { passive: true });\n' +
+'  tick();\n' +
+'})();\n' +
+'<\/script>';
+
+document.getElementById('code-view').textContent = RAW;
+
+function copyCode(btn) {
+  var original = btn.textContent;
+  navigator.clipboard.writeText(RAW).then(function(){
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = original; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

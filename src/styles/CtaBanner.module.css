@@ -2,7 +2,7 @@
   position: relative;
   background-color: var(--giallo);
   padding: 120px 24px;
-  text-align: center;
+  text-align: left;
   overflow: hidden;
 }
 
@@ -32,7 +32,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 /* ── Tag ── */
@@ -52,7 +52,7 @@
 .heading {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(56px, 8vw, 110px);
+  font-size: clamp(36px, 7vw, 80px);
   text-transform: uppercase;
   letter-spacing: 0.01em;
   line-height: 0.88;
@@ -89,7 +89,7 @@
   gap: 16px;
   align-items: center;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .btnPrimary {

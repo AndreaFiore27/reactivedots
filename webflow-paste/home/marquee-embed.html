@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Marquee Track Embed (PNG separatore)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  pre.code-view { width: 100%; max-height: 380px; overflow: auto; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; margin-top: 12px; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Marquee Track — PNG separatore embed</h1>
+<p class="desc">HTML da incollare come <strong>Embed element</strong> dentro <code>.rd-h-marquee__track</code>. Contiene 6 copie ripetute dei 6 servizi separati dal pittogramma PNG, così l'animazione <code>rdHMqScroll</code> crea il loop seamless.</p>
+
+<div class="step"><strong>1.</strong> In Webflow Designer apri la sezione marquee (02).</div>
+<div class="step"><strong>2.</strong> Seleziona l'elemento con classe <code>rd-h-marquee__track</code>.</div>
+<div class="step"><strong>3.</strong> Droppa dentro un <strong>Embed element</strong> (icona <em>&lt;/&gt;</em>).</div>
+<div class="step"><strong>4.</strong> Click "Copia Codice" qui sotto e incolla nell'Embed.</div>
+<div class="step"><strong>5.</strong> Save → Publish → refresh.</div>
+
+<div class="section">
+  <h3>Codice embed</h3>
+  <button class="copy-btn" onclick="copyCode(this)">Copia Codice</button>
+  <pre class="code-view" id="code-view"></pre>
+</div>
+
+<div class="note">
+  <strong>Struttura</strong>: 6 copie della stessa sequenza di 6 parole (COMMERCIALS, BRAND FILMS, PHOTOGRAPHY, MOTION, EVENTS, BRANDED CONTENT) separate da <code>&lt;img class="rd-h-marquee__sep"&gt;</code> col pittogramma nero. La classe <code>.rd-h-marquee__sep</code> è gestita da un piccolo CSS inline all'inizio del blocco — se vuoi cambiarla, modificalo direttamente nel Designer o aggiungilo al <code>home-global-embed</code>.
+</div>
+
+<script>
+var RAW = `<style>
+  .rd-h-marquee__sep {
+    height: 0.55em;
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .rd-h-marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding-right: 0.6em;
+  }
+</style>
+<span class="rd-h-marquee__item">
+  <span>COMMERCIALS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRAND FILMS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>PHOTOGRAPHY</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>MOTION</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>EVENTS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRANDED CONTENT</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+</span>
+<span class="rd-h-marquee__item">
+  <span>COMMERCIALS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRAND FILMS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>PHOTOGRAPHY</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>MOTION</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>EVENTS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRANDED CONTENT</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+</span>
+<span class="rd-h-marquee__item">
+  <span>COMMERCIALS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRAND FILMS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>PHOTOGRAPHY</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>MOTION</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>EVENTS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRANDED CONTENT</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+</span>
+<span class="rd-h-marquee__item">
+  <span>COMMERCIALS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRAND FILMS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>PHOTOGRAPHY</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>MOTION</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>EVENTS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRANDED CONTENT</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+</span>
+<span class="rd-h-marquee__item">
+  <span>COMMERCIALS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRAND FILMS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>PHOTOGRAPHY</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>MOTION</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>EVENTS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRANDED CONTENT</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+</span>
+<span class="rd-h-marquee__item">
+  <span>COMMERCIALS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRAND FILMS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>PHOTOGRAPHY</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>MOTION</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>EVENTS</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+  <span>BRANDED CONTENT</span><img class="rd-h-marquee__sep" src="https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png" alt="">
+</span>`;
+
+document.getElementById('code-view').textContent = RAW;
+
+function copyCode(btn) {
+  var original = btn.textContent;
+  navigator.clipboard.writeText(RAW).then(function(){
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = original; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

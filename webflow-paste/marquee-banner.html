@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Marquee Banner</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; }
+  .section p { color: #666; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; }
+  textarea.code-area { width: 100%; height: 200px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; resize: vertical; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Marquee Banner</h1>
+<p class="desc">Nastro giallo ruotato -1.5deg con testo scrollante infinito. <strong>Versione aggiornata</strong>: wrapper esterno con overflow hidden + contain layout/paint per evitare lo scroll orizzontale residuo causato dalla rotazione.</p>
+
+<div class="section">
+  <h3>Struttura Banner — incolla nel canvas</h3>
+  <p>Sostituisce il marquee precedente. Va incollato tra le sezioni come divisore.</p>
+  <button class="copy-btn" onclick="copyJSON(this)">Copia Marquee</button>
+</div>
+
+<div class="section">
+  <h3>Embed — Animazione + Responsive</h3>
+  <p>Le regole di animazione sono già nel global-embed (<code>rdMarqueeScroll</code>). Se non lo hai aggiornato, incolla questo Embed dentro il banner come fallback.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly><style>
+.rd-marquee__track {
+  animation: rdMarqueeScroll 35s linear infinite;
+  will-change: transform;
+}
+@keyframes rdMarqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-16.666%); }
+}
+@media (max-width: 767px) {
+  .rd-marquee { padding-top: 10px !important; padding-bottom: 10px !important; }
+  .rd-marquee__item { font-size: 12px !important; }
+}
+</style></textarea>
+  </details>
+</div>
+
+<div class="note">
+  <strong>Fix scroll orizzontale</strong><br>
+  Il problema era che <code>.rd-marquee</code> era contemporaneamente l'elemento ruotato (-1.5°) <strong>e</strong> il contenitore con overflow hidden. La rotazione faceva sporgere il bounding box del banner oltre il viewport, causando scroll orizzontale anche con overflow:hidden su sé stesso.<br><br>
+  La nuova struttura introduce un wrapper esterno <code>rd-marquee-wrap</code> che fa da clipping mask:
+  <ul style="margin: 8px 0 0 18px; padding: 0;">
+    <li><code>.rd-marquee-wrap</code> — overflow hidden + <code>contain: layout paint</code> (isolation totale, niente bleed verso il page)</li>
+    <li><code>.rd-marquee</code> — interno, <code>width: 110%</code> + <code>margin-left: -5%</code> per coprire i triangoli vuoti lasciati dalla rotazione, può ruotare liberamente</li>
+    <li>Rimosso <code>scale(1.02)</code> e <code>margin: -8px 0</code> (non più necessari)</li>
+  </ul>
+</div>
+
+<script>
+var marqueeJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "mq-wrap-0001",
+        "tag": "div",
+        "classes": ["s-mq-wrap"],
+        "children": ["mq-banner-0001"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "mq-banner-0001",
+        "tag": "div",
+        "classes": ["s-mq-banner"],
+        "children": ["mq-track-0001"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "mq-track-0001",
+        "tag": "div",
+        "classes": ["s-mq-track"],
+        "children": [
+          "mq-item-01","mq-item-02","mq-item-03","mq-item-04","mq-item-05","mq-item-06"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "mq-item-01", "tag": "div", "classes": ["s-mq-item"], "children": ["mq-item-01-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "mq-item-01-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "mq-item-02", "tag": "div", "classes": ["s-mq-item"], "children": ["mq-item-02-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "mq-item-02-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "mq-item-03", "tag": "div", "classes": ["s-mq-item"], "children": ["mq-item-03-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "mq-item-03-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "mq-item-04", "tag": "div", "classes": ["s-mq-item"], "children": ["mq-item-04-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "mq-item-04-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "mq-item-05", "tag": "div", "classes": ["s-mq-item"], "children": ["mq-item-05-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "mq-item-05-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " },
+      { "_id": "mq-item-06", "tag": "div", "classes": ["s-mq-item"], "children": ["mq-item-06-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "mq-item-06-t", "text": true, "v": "COMMERCIALS \u25cf BRAND FILMS \u25cf PHOTOGRAPHY \u25cf MOTION \u25cf EVENTS \u25cf BRANDED CONTENT \u25cf " }
+    ],
+    "styles": [
+      {
+        "_id": "s-mq-wrap",
+        "fake": false, "type": "class", "name": "rd-marquee-wrap", "namespace": "", "comb": "",
+        "styleLess": "position: relative; width: 100%; overflow-x: clip; overflow-y: visible; z-index: 2;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-mq-banner",
+        "fake": false, "type": "class", "name": "rd-marquee", "namespace": "", "comb": "",
+        "styleLess": "position: relative; width: 110%; margin-left: -5%; overflow: hidden; white-space: nowrap; pointer-events: none; background-color: hsla(48, 100.00%, 52.16%, 1.00); padding-top: 14px; padding-bottom: 14px; transform: rotate(-1.5deg);",
+        "variants": { "small": { "styleLess": "padding-top: 10px; padding-bottom: 10px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-mq-track",
+        "fake": false, "type": "class", "name": "rd-marquee__track", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; width: max-content; will-change: transform;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-mq-item",
+        "fake": false, "type": "class", "name": "rd-marquee__item", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.08em; color: hsla(240, 5.88%, 3.33%, 1.00); flex-shrink: 0; padding-left: 8px; padding-right: 8px;",
+        "variants": { "small": { "styleLess": "font-size: 12px;" } },
+        "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn) {
+  var data = JSON.stringify(marqueeJSON);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

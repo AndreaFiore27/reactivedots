@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Home / 06 Process</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+</style>
+</head>
+<body>
+
+<h1>06 — The Process</h1>
+<p class="desc">4 step del processo creativo (BRIEF / IDEA / MAKE / SHIP) con card glass + connettori animati tra le card. <strong style="color:#FFD60A">Stili base già impostati nel Designer</strong> (section, grid, card, typography, variants responsive). Nel <code>home-global-embed</code> restano: Apple border glow rotante hover, linea scorrevole dei connettori (pseudo-element ::after con keyframe), IntersectionObserver cascade <code>is-lit</code>, backdrop-filter glass.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON nel Body della Home dopo Bold Statement.</div>
+<div class="step"><strong>2.</strong> Contenuto statico — non serve CMS (il processo è uguale per tutti).</div>
+<div class="step"><strong>3.</strong> Il JS nel <code>home-global-embed</code> gestisce automaticamente la cascade di "is-lit" quando la grid entra in viewport.</div>
+<div class="step"><strong>4.</strong> I 3 connettori tra le card hanno animazioni staggered (0s, 1.2s, 2.4s) per un effetto flusso continuo.</div>
+
+<div class="section">
+  <h3>Process Section — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('procJSON', this)">Copia Process</button>
+</div>
+
+<div class="note">
+  <strong>Struttura</strong>:
+  <ul>
+    <li>Grid orizzontale con 4 <code>card</code> intervallate da 3 <code>connector</code> (card, conn, card, conn, card, conn, card = 7 children)</li>
+    <li>Stagger delay definito via <code>:nth-child(2/4/6)</code> nel CSS del home-global-embed → niente JS inline style necessario</li>
+    <li>Ogni connettore ha una linea <code>rgba(255,214,10,.15)</code> base + un glow giallo scorrevole con keyframe <code>rdHProcLineFlow</code></li>
+  </ul>
+
+  <br><strong>Cards state</strong>:
+  <ul>
+    <li><strong>Default</strong>: border sottile, num giallo opacity 0.18</li>
+    <li><strong>is-lit</strong> (auto via IntersectionObserver): border giallo soft, num opacity 0.55 con text-shadow glow</li>
+    <li><strong>:hover</strong>: lift -6px, Apple border rotante, num opacity 0.85 con glow forte</li>
+  </ul>
+
+  <br><strong>Responsive</strong>:
+  <ul>
+    <li><strong>Desktop</strong>: 4 card in riga + 3 connettori orizzontali</li>
+    <li><strong>Tablet</strong> (≤1024px): grid 2×2, connettori nascosti</li>
+    <li><strong>Mobile</strong> (≤768px): stack verticale, layout grid interno "num a sinistra, title+desc a destra"</li>
+  </ul>
+</div>
+
+<script>
+var procJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "h6-sec", "tag": "section", "classes": ["s-rd-section"], "children": ["h6-inner"], "type": "Block", "data": { "attr": { "id": "processo" }, "tag": "section", "text": false } },
+      { "_id": "h6-inner", "tag": "div", "classes": ["s-rd-container"], "children": ["h6-header", "h6-grid"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h6-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["h6-tag", "h6-heading", "h6-subtitle"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h6-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["h6-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h6-tag-t", "text": true, "v": "COME LAVORIAMO" },
+      { "_id": "h6-heading", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["h6-heading-t"], "type": "Block", "data": { "tag": "h2", "text": true } },
+      { "_id": "h6-heading-t", "text": true, "v": "THE PROCESS" },
+      { "_id": "h6-subtitle", "tag": "div", "classes": ["s-h6-subtitle"], "children": ["h6-subtitle-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h6-subtitle-t", "text": true, "v": "Non separiamo il pensiero dalla produzione. Ogni progetto segue un percorso chiaro \u2014 dal primo incontro alla consegna finale \u2014 con un unico team che controlla qualit\u00e0, tempi e visione creativa." },
+
+      { "_id": "h6-grid", "tag": "div", "classes": ["s-h6-grid"], "children": [
+        "h6-card-1", "h6-conn-1",
+        "h6-card-2", "h6-conn-2",
+        "h6-card-3", "h6-conn-3",
+        "h6-card-4"
+      ], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h6-card-1", "tag": "div", "classes": ["s-h6-card"], "children": ["h6-num-1", "h6-title-1", "h6-desc-1"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h6-num-1", "tag": "div", "classes": ["s-h6-num"], "children": ["h6-num-1-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h6-num-1-t", "text": true, "v": "01" },
+      { "_id": "h6-title-1", "tag": "h3", "classes": ["s-h6-title"], "children": ["h6-title-1-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "h6-title-1-t", "text": true, "v": "BRIEF" },
+      { "_id": "h6-desc-1", "tag": "p", "classes": ["s-h6-desc"], "children": ["h6-desc-1-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "h6-desc-1-t", "text": true, "v": "Il brief non \u00e8 un modulo \u2014 \u00e8 una conversazione. Chi sei, cosa vuoi dire, a chi vuoi dirlo e perch\u00e9. Analizziamo contesto, posizionamento e obiettivi concreti." },
+
+      { "_id": "h6-conn-1", "tag": "div", "classes": ["s-h6-connector"], "children": ["h6-conn-1-line"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h6-conn-1-line", "tag": "div", "classes": ["s-h6-connector-line"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h6-card-2", "tag": "div", "classes": ["s-h6-card"], "children": ["h6-num-2", "h6-title-2", "h6-desc-2"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h6-num-2", "tag": "div", "classes": ["s-h6-num"], "children": ["h6-num-2-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h6-num-2-t", "text": true, "v": "02" },
+      { "_id": "h6-title-2", "tag": "h3", "classes": ["s-h6-title"], "children": ["h6-title-2-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "h6-title-2-t", "text": true, "v": "IDEA" },
+      { "_id": "h6-desc-2", "tag": "p", "classes": ["s-h6-desc"], "children": ["h6-desc-2-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "h6-desc-2-t", "text": true, "v": "Non presentiamo opzioni infinite \u2014 presentiamo la direzione giusta, motivata e realizzabile. Storyboard, moodboard, art direction. Il pensiero prima del set." },
+
+      { "_id": "h6-conn-2", "tag": "div", "classes": ["s-h6-connector"], "children": ["h6-conn-2-line"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h6-conn-2-line", "tag": "div", "classes": ["s-h6-connector-line"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h6-card-3", "tag": "div", "classes": ["s-h6-card"], "children": ["h6-num-3", "h6-title-3", "h6-desc-3"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h6-num-3", "tag": "div", "classes": ["s-h6-num"], "children": ["h6-num-3-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h6-num-3-t", "text": true, "v": "03" },
+      { "_id": "h6-title-3", "tag": "h3", "classes": ["s-h6-title"], "children": ["h6-title-3-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "h6-title-3-t", "text": true, "v": "MAKE" },
+      { "_id": "h6-desc-3", "tag": "p", "classes": ["s-h6-desc"], "children": ["h6-desc-3-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "h6-desc-3-t", "text": true, "v": "Sul set con team selezionato e attrezzatura professionale. Controllo totale dall'illuminazione all'ultimo frame girato. La strategia diventa immagine reale." },
+
+      { "_id": "h6-conn-3", "tag": "div", "classes": ["s-h6-connector"], "children": ["h6-conn-3-line"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h6-conn-3-line", "tag": "div", "classes": ["s-h6-connector-line"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h6-card-4", "tag": "div", "classes": ["s-h6-card"], "children": ["h6-num-4", "h6-title-4", "h6-desc-4"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h6-num-4", "tag": "div", "classes": ["s-h6-num"], "children": ["h6-num-4-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h6-num-4-t", "text": true, "v": "04" },
+      { "_id": "h6-title-4", "tag": "h3", "classes": ["s-h6-title"], "children": ["h6-title-4-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "h6-title-4-t", "text": true, "v": "SHIP" },
+      { "_id": "h6-desc-4", "tag": "p", "classes": ["s-h6-desc"], "children": ["h6-desc-4-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "h6-desc-4-t", "text": true, "v": "Editing, color grading, sound design, motion. File master pronti per ogni piattaforma e formato, con indicazioni di utilizzo. Nessuna sorpresa nell'ultimo miglio." }
+    ],
+    "styles": [
+      {
+        "_id": "s-rd-section",
+        "fake": false, "type": "class", "name": "rd-section", "namespace": "", "comb": "",
+        "styleLess": "position: relative; padding-top: 120px; padding-bottom: 120px; background-color: transparent; overflow: hidden;",
+        "variants": { "medium": { "styleLess": "padding-top: 100px; padding-bottom: 100px;" }, "small": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-container",
+        "fake": false, "type": "class", "name": "rd-container", "namespace": "", "comb": "",
+        "styleLess": "position: relative; max-width: 1400px; margin-left: auto; margin-right: auto; padding-left: 32px; padding-right: 32px;",
+        "variants": { "small": { "styleLess": "padding-left: 20px; padding-right: 20px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-section-header",
+        "fake": false, "type": "class", "name": "rd-section-header", "namespace": "", "comb": "",
+        "styleLess": "text-align: center; margin-bottom: 64px;",
+        "variants": { "small": { "styleLess": "margin-bottom: 40px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-tag",
+        "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 20px; display: block;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-heading-h2",
+        "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 88px; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;",
+        "variants": { "medium": { "styleLess": "font-size: 72px;" }, "small": { "styleLess": "font-size: 56px;" }, "tiny": { "styleLess": "font-size: 42px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h6-subtitle",
+        "fake": false, "type": "class", "name": "rd-h-process__subtitle", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: hsla(0, 0.00%, 100.00%, 0.60); max-width: 620px; margin-top: 20px; margin-right: auto; margin-bottom: 0px; margin-left: auto;",
+        "variants": { "small": { "styleLess": "font-size: 14px; max-width: 100%;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h6-grid",
+        "fake": false, "type": "class", "name": "rd-h-process__grid", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: stretch; gap: 0px;",
+        "variants": { "medium": { "styleLess": "display: grid; grid-template-columns: 1fr 1fr; gap: 16px;" }, "small": { "styleLess": "display: flex; flex-direction: column; gap: 0px; align-items: stretch;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h6-card",
+        "fake": false, "type": "class", "name": "rd-h-process__card", "namespace": "", "comb": "",
+        "styleLess": "flex: 1 1 0%; background-color: hsla(0, 0.00%, 100.00%, 0.06); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(0, 0.00%, 100.00%, 0.08); border-right-color: hsla(0, 0.00%, 100.00%, 0.08); border-bottom-color: hsla(0, 0.00%, 100.00%, 0.08); border-left-color: hsla(0, 0.00%, 100.00%, 0.08); padding-top: 36px; padding-right: 32px; padding-bottom: 36px; padding-left: 32px; display: flex; flex-direction: column; position: relative; overflow: hidden; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;",
+        "variants": { "medium": { "styleLess": "padding-top: 28px; padding-right: 28px; padding-bottom: 28px; padding-left: 28px;" }, "small": { "styleLess": "padding-top: 24px; padding-right: 22px; padding-bottom: 24px; padding-left: 22px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'num title' 'num desc'; column-gap: 20px; row-gap: 6px; align-items: start;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h6-num",
+        "fake": false, "type": "class", "name": "rd-h-process__num", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-size: 56px; font-weight: 900; color: hsla(48, 100.00%, 52.16%, 1.00); opacity: 0.18; line-height: 1; margin-bottom: 14px; display: block;",
+        "variants": { "medium": { "styleLess": "font-size: 48px;" }, "small": { "styleLess": "grid-area: num; font-size: 38px; margin-bottom: 0px; line-height: 0.9; opacity: 1;" }, "tiny": { "styleLess": "font-size: 32px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h6-title",
+        "fake": false, "type": "class", "name": "rd-h-process__title", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-size: 26px; font-weight: 900; text-transform: uppercase; color: hsla(240, 14.29%, 96.47%, 1.00); line-height: 1; letter-spacing: 0.01em; margin-top: 0px; margin-bottom: 16px;",
+        "variants": { "small": { "styleLess": "grid-area: title; font-size: 20px; margin-bottom: 0px;" }, "tiny": { "styleLess": "font-size: 18px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h6-desc",
+        "fake": false, "type": "class", "name": "rd-h-process__desc", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 300; line-height: 1.65; color: hsla(0, 0.00%, 100.00%, 0.70); margin-top: auto; margin-bottom: 0px;",
+        "variants": { "small": { "styleLess": "grid-area: desc; font-size: 13px; line-height: 1.55; margin-top: 0px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h6-connector",
+        "fake": false, "type": "class", "name": "rd-h-process__connector", "namespace": "", "comb": "",
+        "styleLess": "width: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;",
+        "variants": { "medium": { "styleLess": "display: none;" }, "small": { "styleLess": "display: flex; width: 100%; height: 36px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h6-connector-line",
+        "fake": false, "type": "class", "name": "rd-h-process__connector-line", "namespace": "", "comb": "",
+        "styleLess": "width: 100%; height: 2px; background-color: hsla(48, 100.00%, 52.16%, 0.15); position: relative; overflow: hidden; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px;",
+        "variants": { "small": { "styleLess": "width: 2px; height: 100%;" } },
+        "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

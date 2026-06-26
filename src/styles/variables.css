@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Text:wght@400;500;600&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Text:wght@400;500;600&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* Typography Families */
@@ -35,11 +35,11 @@
   --gradient-dark: linear-gradient(180deg, var(--void) 0%, var(--black) 100%);
 
   /* Glass Effects — Premium */
-  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-bg: rgba(255, 255, 255, 0.06);
   --glass-bg-accent: rgba(255, 214, 10, 0.05);
   --glass-border: rgba(255, 255, 255, 0.06);
   --glass-border-bright: rgba(255, 255, 255, 0.12);
-  --glass-blur: 20px;
+  --glass-blur: 40px;
 
   /* Typography Scale */
   --font-size-h1: clamp(64px, 12vw, 160px);
@@ -48,10 +48,11 @@
   --font-size-tag: 10px;
 
   /* Border Radius */
-  --radius: 0px;
+  --radius: 5px;
+  --radius-btn: 8px;
 
   /* Spacing */
-  --section-padding: 160px 0;
+  --section-padding: 100px 0;
   --container-width: 1300px;
   --container-padding: 0 56px;
 
@@ -65,9 +66,23 @@
   --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 0 40px;
+    --section-padding: 80px 0;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     --container-padding: 0 24px;
-    --section-padding: 100px 0;
+    --section-padding: 64px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 0 20px;
+    --section-padding: 56px 0;
   }
 }

@@ -1,85 +1,98 @@
 .section {
   position: relative;
   background-color: transparent;
-  padding: 48px 0;
+  padding: 64px 0;
   overflow: hidden;
-  border-top: 1px solid var(--glass-border);
-  border-bottom: 1px solid var(--glass-border);
 }
 
 .label {
   font-family: var(--font-label);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 11px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--silver);
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 40px;
 }
 
+/* Marquee wrapper — fade edges */
 .marqueeWrapper {
   position: relative;
   width: 100%;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 
+/* Track */
 .marqueeTrack {
   display: flex;
-  gap: 48px;
+  gap: 12px;
   align-items: center;
   width: max-content;
-  animation: scroll 45s linear infinite;
+  animation: scrollLeft 40s linear infinite;
 }
 
-.logo {
+/* Card squadrata */
+.card {
   flex-shrink: 0;
-  width: 140px;
-  height: 56px;
+  width: 120px;
+  height: 120px;
+  background: var(--space);
+  border: 1px solid var(--graphite);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 24px;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
 }
 
-.logo:hover {
-  transform: scale(1.08);
+.card:hover {
+  border-color: var(--giallo);
+  box-shadow: 0 0 20px rgba(255, 214, 10, 0.06);
+  transform: scale(1.05);
 }
 
+/* Logo image */
 .logoImg {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: grayscale(100%) brightness(1.8);
-  opacity: 0.35;
-  transition: filter 0.5s ease, opacity 0.5s ease;
+  filter: grayscale(100%) brightness(1.6);
+  opacity: 0.3;
+  transition: filter 0.4s ease, opacity 0.4s ease;
 }
 
-.logo:hover .logoImg {
+.card:hover .logoImg {
   filter: none;
   opacity: 1;
 }
 
-@keyframes scroll {
+/* Animations */
+@keyframes scrollLeft {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
+/* Mobile */
 @media (max-width: 768px) {
   .section {
-    padding: 36px 0;
+    padding: 48px 0;
+  }
+
+  .label {
+    margin-bottom: 28px;
+  }
+
+  .card {
+    width: 90px;
+    height: 90px;
+    padding: 18px;
   }
 
   .marqueeTrack {
-    gap: 36px;
+    gap: 10px;
   }
 
-  .logo {
-    width: 120px;
-    height: 48px;
-    padding: 8px;
-  }
 }

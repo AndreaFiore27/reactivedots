@@ -1,0 +1,26 @@
+Name,Slug,Display Order,Is Featured On Home,Industry,Website URL
+Caffè Vergnano,caffe-vergnano,1,true,Food & Beverage,https://www.caffevergnano.com
+Torino FC,torino-fc,2,true,Sport,https://www.torinofc.it
+Ligier,ligier,3,true,Automotive,https://www.ligier.com
+Kappa,kappa,4,true,Fashion & Sport,https://www.kappa.com
+Kappa FuturFestival,kappa-futurfestival,5,true,Music & Cultural,https://www.kappafuturfestival.it
+Lindt,lindt,6,true,Food & Beverage,https://www.lindt.com
+Stellantis,stellantis,7,true,Automotive,https://www.stellantis.com
+IQOS,iqos,8,true,Lifestyle,https://www.iqos.com
+Pepsi,pepsi,9,true,Food & Beverage,https://www.pepsi.com
+Peroni,peroni,10,true,Food & Beverage,https://www.peroni.it
+Red Bull,red-bull,11,true,Food & Beverage,https://www.redbull.com
+Caffarel,caffarel,12,true,Food & Beverage,https://www.caffarel.com
+Kozel,kozel,13,true,Food & Beverage,https://www.kozel.com
+Merlo,merlo,14,true,Industrial,https://www.merlo.com
+Acqua Sant'Anna,acqua-santanna,15,true,Food & Beverage,https://www.santanna.it
+Twinkly,twinkly,16,true,Tech,https://www.twinkly.com
+Boolean,boolean,17,true,Education,https://boolean.careers
+ANCI,anci,18,false,Public Sector,https://www.anci.it
+Natura Viva,natura-viva,19,false,Garden,https://www.naturaviva.it
+Lingotto Fiere,lingotto-fiere,20,false,Cultural,https://www.lingottofiere.it
+IEG,ieg,21,false,Cultural,https://www.iegexpo.it
+Credenza Group,credenza-group,22,false,Real Estate,
+Turismo Torino,turismo-torino,23,false,Cultural,https://www.turismotorino.org
+Zoom,zoom,24,false,Cultural,https://www.zoomtorino.it
+Promo Arredo,promo-arredo,25,false,Furniture,

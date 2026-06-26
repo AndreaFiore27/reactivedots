@@ -6,6 +6,9 @@ import imgLigierLoveMi from '../assets/project-ligier-lovemi.jpg';
 
 const PROJECTS = [
   {
+    slug: 'caffe-vergnano-milano-cortina-2026',
+    videoUrl: 'https://www.youtube.com/embed/phufmGhYjWY',
+    gallery: [imgVergnano, imgVergnano, imgVergnano, imgVergnano],
     title: 'Caffè Vergnano — Milano Cortina 2026',
     shortTitle: ['CAFFÈ', 'VERGNANO'],
     category: 'Content Strategy',
@@ -29,6 +32,9 @@ const PROJECTS = [
     gear: ['Sony A7S III', 'DJI RS 3 Pro', 'Aputure 600d', 'DaVinci Resolve'],
   },
   {
+    slug: 'torino-fc-eterna-amistad',
+    videoUrl: 'https://www.youtube.com/embed/phufmGhYjWY',
+    gallery: [imgTorinoFC, imgTorinoFC, imgTorinoFC, imgTorinoFC],
     title: 'Torino FC — Eterna Amistad',
     shortTitle: ['TORINO', 'FC'],
     category: 'Video Production',
@@ -52,6 +58,9 @@ const PROJECTS = [
     gear: ['RED V-Raptor', 'Cooke Anamorphic', 'DJI Ronin 4D', 'Sennheiser MKH 416'],
   },
   {
+    slug: 'kappa-futurfestival-2025',
+    videoUrl: 'https://www.youtube.com/embed/phufmGhYjWY',
+    gallery: [imgKFF, imgKFF, imgKFF, imgKFF],
     title: 'Kappa FuturFestival 2025',
     shortTitle: ['KAPPA', 'FUTURFEST'],
     category: 'Events & Live',
@@ -75,6 +84,9 @@ const PROJECTS = [
     gear: ['Sony FX6 (x6)', 'Blackmagic Pocket 6K (x4)', 'DJI Mavic 3 Pro', 'Hollyland Mars 4K'],
   },
   {
+    slug: 'ligier-feel-the-possibilities',
+    videoUrl: 'https://www.youtube.com/embed/phufmGhYjWY',
+    gallery: [imgLigierCampaign, imgLigierCampaign, imgLigierCampaign, imgLigierCampaign],
     title: 'Ligier — Feel the Possibilities',
     shortTitle: ['LIGIER', 'ELECTRIC'],
     category: 'Creative Direction',
@@ -98,6 +110,9 @@ const PROJECTS = [
     gear: ['Unreal Engine 5', 'LED Wall Volume', 'RED V-Raptor', 'DaVinci Resolve'],
   },
   {
+    slug: 'ligier-love-mi-brand-activation',
+    videoUrl: 'https://www.youtube.com/embed/phufmGhYjWY',
+    gallery: [imgLigierLoveMi, imgLigierLoveMi, imgLigierLoveMi, imgLigierLoveMi],
     title: 'Ligier x LOVE MI — Brand Activation',
     shortTitle: ['LIGIER', 'LOVE MI'],
     category: 'Brand Activation',
@@ -119,6 +134,32 @@ const PROJECTS = [
     workflow: ['Planning & Partnership', 'Influencer Selection', 'Social Activation', 'On-site Production', 'TikTok Content', 'Aftermovie'],
     services: ['Brand Activation', 'Event Marketing', 'Influencer Marketing', 'Content Production'],
     gear: ['Sony FX6', 'Sony A7S III', 'DJI RS 3 Pro', 'Rode Wireless GO II'],
+  },
+  {
+    slug: 'torino-fc-stagione-2024-25',
+    videoUrl: 'https://www.youtube.com/embed/phufmGhYjWY',
+    gallery: [imgTorinoFC, imgTorinoFC, imgTorinoFC, imgTorinoFC],
+    title: 'Torino FC — Stagione 2024/25',
+    shortTitle: ['TORINO', 'FC'],
+    category: 'Video Production',
+    tag: 'Sport · 2024',
+    client: 'Torino FC',
+    year: '2024',
+    image: imgTorinoFC,
+    duration: '10 mesi',
+    team: 6,
+    deliverables: 'Match day content, behind the scenes, social video, player features, brand storytelling',
+    desc: 'Produzione video continuativa per il Torino FC durante l\'intera stagione 2024/25. Contenuti match day, dietro le quinte dello spogliatoio, interviste esclusive ai giocatori e storytelling del brand granata.',
+    challenge: 'Mantenere freschezza e varietà nella produzione contenuti per un\'intera stagione calcistica, con deadline serrate post-partita.',
+    approach: 'Team dedicato presente a ogni match day con workflow ottimizzato per consegna entro 2 ore dal fischio finale. Format ricorrenti mixati a contenuti speciali per momenti chiave della stagione.',
+    results: [
+      { label: 'Video prodotti', value: '200+' },
+      { label: 'Views totali', value: '15M+' },
+      { label: 'Engagement rate', value: '+45%' },
+    ],
+    workflow: ['Pre-match Planning', 'Match Day Shoot', 'Quick Edit', 'Social Distribution', 'Monthly Review', 'Season Recap'],
+    services: ['Video Production', 'Content Strategy', 'Social Media', 'Brand Storytelling'],
+    gear: ['Sony FX6', 'Sony A7S III', 'DJI RS 3 Pro', 'Aputure 300d'],
   },
 ];
 

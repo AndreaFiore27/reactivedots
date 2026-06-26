@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Home / 07 About</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+  pre { background: #0a0a0a; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; color: #ccc; }
+</style>
+</head>
+<body>
+
+<h1>07 — About Us</h1>
+<p class="desc">Sezione About con tag + heading + <strong>placeholder video 16:9</strong> + 3 stats count-up + CTA finale giallo. Dopo aver incollato la sezione, dentro il placeholder <code>.rd-h-about__poster</code> droppa un <strong>Embed element</strong> col codice di <code>about-video-embed.html</code> (file separato con video autoplay + play button + modal fullscreen).</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON nel Body della Home dopo Process.</div>
+<div class="step"><strong>2.</strong> Sostituisci l'immagine poster del video con uno still del tuo showreel.</div>
+<div class="step"><strong>3.</strong> (Opzionale) Il video element <code>rd-h-about__video</code> può essere convertito in un Lightbox Webflow con video link, o collegato a un modal con iframe YouTube.</div>
+<div class="step"><strong>4.</strong> Le 3 stats animano count-up 0 → target al primo scroll in view, gestite dal JS nel home-global-embed.</div>
+
+<div class="section">
+  <h3>About Section — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('aboutJSON', this)">Copia About</button>
+</div>
+
+<div class="note">
+  <strong>Count-up stats</strong>:
+  <ul>
+    <li>Ogni numero ha attributi <code>data-target="100"</code> e <code>data-suffix="+"</code></li>
+    <li>Il JS IntersectionObserver triggera l'animazione al 50% in viewport, 1.8s con easing easeOutCubic</li>
+    <li>Default: 100+ progetti / 8 anni / 3 premi (modificabili in Designer)</li>
+    <li>Per cambiare numeri: edita il testo E l'attributo <code>data-target</code> (devono corrispondere)</li>
+  </ul>
+
+  <br><strong>Video interazione</strong>:
+  <ul>
+    <li>Il video è un placeholder statico con play button pulsante (animation <code>rdHAboutPlayPulse</code>)</li>
+    <li>Al hover si attiva l'Apple border glow rotante + scale 1.03 sul poster</li>
+    <li>Per farlo funzionare come trigger reale di un video modal: converti <code>rd-h-about__video</code> in Webflow Lightbox element oppure aggiungi un click interaction</li>
+  </ul>
+
+  <br><strong>Dividers between stats</strong>:
+  <ul>
+    <li>Desktop: 2 <code>.rd-h-about__stat-divider</code> (1px × 40px graphite) tra le 3 stats</li>
+    <li>Mobile: grid <code>3 colonne uguali</code> con <code>border-right</code> sulle stats (divider nascosto)</li>
+  </ul>
+</div>
+
+<script>
+var aboutJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "h7-sec", "tag": "section", "classes": ["s-rd-section"], "children": ["h7-inner"], "type": "Block", "data": { "attr": { "id": "chi-siamo" }, "tag": "section", "text": false } },
+      { "_id": "h7-inner", "tag": "div", "classes": ["s-h7-inner"], "children": ["h7-tag", "h7-heading", "h7-video", "h7-stats", "h7-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h7-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["h7-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h7-tag-t", "text": true, "v": "ABOUT US" },
+
+      { "_id": "h7-heading", "tag": "h2", "classes": ["s-rd-heading-h2", "s-h7-heading"], "children": ["h7-heading-t"], "type": "Block", "data": { "tag": "h2", "text": true } },
+      { "_id": "h7-heading-t", "text": true, "v": "A STUDIO THAT MAKES THINGS REAL" },
+
+      { "_id": "h7-video", "tag": "div", "classes": ["s-h7-video"], "children": ["h7-poster"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h7-poster", "tag": "div", "classes": ["s-h7-poster"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h7-stats", "tag": "div", "classes": ["s-h7-stats"], "children": ["h7-stat-1", "h7-div-1", "h7-stat-2", "h7-div-2", "h7-stat-3"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h7-stat-1", "tag": "div", "classes": ["s-h7-stat"], "children": ["h7-stat-1-num", "h7-stat-1-label"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h7-stat-1-num", "tag": "div", "classes": ["s-h7-stat-num"], "children": ["h7-stat-1-num-t"], "type": "Block", "data": { "attr": { "data-target": "100", "data-suffix": "+" }, "tag": "div", "text": true } },
+      { "_id": "h7-stat-1-num-t", "text": true, "v": "100+" },
+      { "_id": "h7-stat-1-label", "tag": "div", "classes": ["s-h7-stat-label"], "children": ["h7-stat-1-label-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h7-stat-1-label-t", "text": true, "v": "Progetti" },
+
+      { "_id": "h7-div-1", "tag": "div", "classes": ["s-h7-stat-divider"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h7-stat-2", "tag": "div", "classes": ["s-h7-stat"], "children": ["h7-stat-2-num", "h7-stat-2-label"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h7-stat-2-num", "tag": "div", "classes": ["s-h7-stat-num"], "children": ["h7-stat-2-num-t"], "type": "Block", "data": { "attr": { "data-target": "8", "data-suffix": "" }, "tag": "div", "text": true } },
+      { "_id": "h7-stat-2-num-t", "text": true, "v": "8" },
+      { "_id": "h7-stat-2-label", "tag": "div", "classes": ["s-h7-stat-label"], "children": ["h7-stat-2-label-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h7-stat-2-label-t", "text": true, "v": "Anni di esperienza" },
+
+      { "_id": "h7-div-2", "tag": "div", "classes": ["s-h7-stat-divider"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h7-stat-3", "tag": "div", "classes": ["s-h7-stat"], "children": ["h7-stat-3-num", "h7-stat-3-label"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h7-stat-3-num", "tag": "div", "classes": ["s-h7-stat-num"], "children": ["h7-stat-3-num-t"], "type": "Block", "data": { "attr": { "data-target": "3", "data-suffix": "" }, "tag": "div", "text": true } },
+      { "_id": "h7-stat-3-num-t", "text": true, "v": "3" },
+      { "_id": "h7-stat-3-label", "tag": "div", "classes": ["s-h7-stat-label"], "children": ["h7-stat-3-label-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h7-stat-3-label-t", "text": true, "v": "Premi creativi" },
+
+      { "_id": "h7-cta", "tag": "a", "classes": ["s-rd-btn", "s-rd-btn-primary"], "children": ["h7-cta-t"], "type": "Link", "data": { "link": { "url": "/#contatti" }, "tag": "a", "text": true } },
+      { "_id": "h7-cta-t", "text": true, "v": "START A PROJECT WITH US \u2192" }
+    ],
+    "styles": [
+      {
+        "_id": "s-rd-section",
+        "fake": false, "type": "class", "name": "rd-section", "namespace": "", "comb": "",
+        "styleLess": "position: relative; padding-top: 120px; padding-bottom: 120px; background-color: transparent; overflow: hidden;",
+        "variants": { "medium": { "styleLess": "padding-top: 100px; padding-bottom: 100px;" }, "small": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-inner",
+        "fake": false, "type": "class", "name": "rd-h-about__inner", "namespace": "", "comb": "",
+        "styleLess": "position: relative; max-width: 1400px; margin-left: auto; margin-right: auto; padding-left: 32px; padding-right: 32px; display: flex; flex-direction: column; align-items: center; text-align: center;",
+        "variants": { "small": { "styleLess": "padding-left: 20px; padding-right: 20px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-tag",
+        "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 20px; display: block;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-heading-h2",
+        "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 88px; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;",
+        "variants": { "medium": { "styleLess": "font-size: 72px;" }, "small": { "styleLess": "font-size: 56px;" }, "tiny": { "styleLess": "font-size: 42px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-heading",
+        "fake": false, "type": "class", "name": "rd-h-about__heading", "namespace": "", "comb": "&",
+        "styleLess": "margin-bottom: 48px; max-width: 900px;",
+        "variants": { "small": { "styleLess": "margin-bottom: 36px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-video",
+        "fake": false, "type": "class", "name": "rd-h-about__video", "namespace": "", "comb": "",
+        "styleLess": "position: relative; width: 100%; max-width: 900px; aspect-ratio: 16 / 9; overflow: hidden; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(0, 0.00%, 100.00%, 0.08); border-right-color: hsla(0, 0.00%, 100.00%, 0.08); border-bottom-color: hsla(0, 0.00%, 100.00%, 0.08); border-left-color: hsla(0, 0.00%, 100.00%, 0.08); border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; cursor: pointer; margin-bottom: 48px;",
+        "variants": { "medium": { "styleLess": "max-width: 100%;" }, "small": { "styleLess": "margin-bottom: 36px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-poster",
+        "fake": false, "type": "class", "name": "rd-h-about__poster", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; top: 0px; left: 0px; right: 0px; bottom: 0px; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-stats",
+        "fake": false, "type": "class", "name": "rd-h-about__stats", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; justify-content: center; margin-bottom: 40px;",
+        "variants": { "small": { "styleLess": "display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0px; width: 100%;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-stat",
+        "fake": false, "type": "class", "name": "rd-h-about__stat", "namespace": "", "comb": "",
+        "styleLess": "display: flex; flex-direction: column; align-items: center; gap: 4px; padding-left: 40px; padding-right: 40px;",
+        "variants": { "medium": { "styleLess": "padding-left: 28px; padding-right: 28px;" }, "small": { "styleLess": "padding-left: 0px; padding-right: 0px;" }, "tiny": { "styleLess": "padding-left: 16px; padding-right: 16px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-stat-num",
+        "fake": false, "type": "class", "name": "rd-h-about__stat-num", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 52px; color: hsla(48, 100.00%, 52.16%, 1.00); letter-spacing: 0.01em; line-height: 1; display: block;",
+        "variants": { "medium": { "styleLess": "font-size: 44px;" }, "tiny": { "styleLess": "font-size: 36px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-stat-label",
+        "fake": false, "type": "class", "name": "rd-h-about__stat-label", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: hsla(240, 4.00%, 56.47%, 1.00); display: block;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h7-stat-divider",
+        "fake": false, "type": "class", "name": "rd-h-about__stat-divider", "namespace": "", "comb": "",
+        "styleLess": "width: 1px; height: 40px; background-color: hsla(240, 5.00%, 15.29%, 1.00);",
+        "variants": { "small": { "styleLess": "display: none;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-btn",
+        "fake": false, "type": "class", "name": "rd-btn", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding-top: 14px; padding-right: 28px; padding-bottom: 14px; padding-left: 28px; font-family: 'Big Shoulders Display', sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1; border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: transparent; border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent; text-decoration: none; cursor: pointer; white-space: nowrap;",
+        "variants": { "small": { "styleLess": "width: 100%; padding-top: 18px; padding-bottom: 18px;" } },
+        "children": ["s-rd-btn-primary"], "selector": null
+      },
+      {
+        "_id": "s-rd-btn-primary",
+        "fake": false, "type": "class", "name": "rd-btn--primary", "namespace": "", "comb": "&",
+        "styleLess": "background-color: hsla(48, 100.00%, 52.16%, 1.00); color: hsla(240, 11.11%, 3.53%, 1.00); border-top-color: hsla(48, 100.00%, 52.16%, 1.00); border-right-color: hsla(48, 100.00%, 52.16%, 1.00); border-bottom-color: hsla(48, 100.00%, 52.16%, 1.00); border-left-color: hsla(48, 100.00%, 52.16%, 1.00);",
+        "variants": {}, "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

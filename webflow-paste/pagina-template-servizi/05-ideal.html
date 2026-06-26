@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Service Template / 05 Ideal For</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+</style>
+</head>
+<body>
+
+<h1>Service Template — 05 Ideal For</h1>
+<p class="desc">Lista 5 item "per chi è questo servizio" + inline CTA card.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON dopo Offer.</div>
+
+<div class="section">
+  <h3>Ideal — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('idealJSON', this)">Copia Ideal</button>
+</div>
+
+<script>
+var idealJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "s-s5-sec", "tag": "section", "classes": ["s-s5-sec"], "children": ["s-s5-inner"], "type": "Block", "data": { "tag": "section", "text": false } },
+      { "_id": "s-s5-inner", "tag": "div", "classes": ["s-rd-container"], "children": ["s-s5-header","s-s5-list","s-s5-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s-s5-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["s-s5-tag","s-s5-h","s-s5-sub"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "s-s5-tag", "tag": "p", "classes": ["s-rd-tag"], "children": ["s-s5-tag-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s5-tag-t", "text": true, "v": "IDEAL FOR" },
+      { "_id": "s-s5-h", "tag": "h2", "classes": ["s-rd-h2"], "children": ["s-s5-h-t"], "type": "Heading", "data": { "tag": "h2", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s5-h-t", "text": true, "v": "Questo servizio fa per te" },
+      { "_id": "s-s5-sub", "tag": "p", "classes": ["s-rd-subtitle"], "children": ["s-s5-sub-t"], "type": "Paragraph", "data": { "tag": "p", "text": true, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s5-sub-t", "text": true, "v": "Non siamo per tutti \u2014 ed e\u0300 un bene. Questo servizio da\u0300 il massimo con brand che hanno visione chiara e ambizione concreta." },
+
+      { "_id": "s-s5-list", "tag": "ul", "classes": ["s-s5-list"], "children": ["s5-li1","s5-li2","s5-li3","s5-li4","s5-li5"], "type": "List", "data": { "tag": "ul", "text": false } },
+
+      { "_id": "s5-li1", "tag": "li", "classes": ["s-s5-item"], "children": ["s5-li1-c","s5-li1-t"], "type": "ListItem", "data": { "tag": "li", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s5-li1-c", "tag": "span", "classes": ["s-s5-check"], "children": ["s5-li1-c-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li1-c-t", "text": true, "v": "\u2713" },
+      { "_id": "s5-li1-t", "tag": "span", "classes": ["s-s5-text"], "children": ["s5-li1-t-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li1-t-t", "text": true, "v": "Brand con una visione chiara e ambizioni concrete" },
+
+      { "_id": "s5-li2", "tag": "li", "classes": ["s-s5-item"], "children": ["s5-li2-c","s5-li2-t"], "type": "ListItem", "data": { "tag": "li", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s5-li2-c", "tag": "span", "classes": ["s-s5-check"], "children": ["s5-li2-c-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li2-c-t", "text": true, "v": "\u2713" },
+      { "_id": "s5-li2-t", "tag": "span", "classes": ["s-s5-text"], "children": ["s5-li2-t-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li2-t-t", "text": true, "v": "Progetti con budget production-grade (da 15k in su)" },
+
+      { "_id": "s5-li3", "tag": "li", "classes": ["s-s5-item"], "children": ["s5-li3-c","s5-li3-t"], "type": "ListItem", "data": { "tag": "li", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s5-li3-c", "tag": "span", "classes": ["s-s5-check"], "children": ["s5-li3-c-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li3-c-t", "text": true, "v": "\u2713" },
+      { "_id": "s5-li3-t", "tag": "span", "classes": ["s-s5-text"], "children": ["s5-li3-t-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li3-t-t", "text": true, "v": "Clienti che vogliono un interlocutore unico dal concept alla delivery" },
+
+      { "_id": "s5-li4", "tag": "li", "classes": ["s-s5-item"], "children": ["s5-li4-c","s5-li4-t"], "type": "ListItem", "data": { "tag": "li", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s5-li4-c", "tag": "span", "classes": ["s-s5-check"], "children": ["s5-li4-c-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li4-c-t", "text": true, "v": "\u2713" },
+      { "_id": "s5-li4-t", "tag": "span", "classes": ["s-s5-text"], "children": ["s5-li4-t-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li4-t-t", "text": true, "v": "Team marketing che sa cosa vuole e si fida della direzione creativa" },
+
+      { "_id": "s5-li5", "tag": "li", "classes": ["s-s5-item"], "children": ["s5-li5-c","s5-li5-t"], "type": "ListItem", "data": { "tag": "li", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s5-li5-c", "tag": "span", "classes": ["s-s5-check"], "children": ["s5-li5-c-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li5-c-t", "text": true, "v": "\u2713" },
+      { "_id": "s5-li5-t", "tag": "span", "classes": ["s-s5-text"], "children": ["s5-li5-t-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s5-li5-t-t", "text": true, "v": "Progetti con tempistiche realistiche (almeno 4-6 settimane)" },
+
+      { "_id": "s-s5-cta", "tag": "div", "classes": ["s-s5-inline-cta"], "children": ["s-s5-cta-text","s-s5-cta-btn"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-reveal": "fade" } } },
+      { "_id": "s-s5-cta-text", "tag": "span", "classes": ["s-s5-inline-cta-text"], "children": ["s-s5-cta-text-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "s-s5-cta-text-t", "text": true, "v": "Ti riconosci in questo profilo?" },
+      { "_id": "s-s5-cta-btn", "tag": "a", "classes": ["s-s5-inline-cta-btn"], "children": ["s-s5-cta-btn-t"], "type": "Link", "data": { "link": { "url": "#contatti" }, "tag": "a", "text": true } },
+      { "_id": "s-s5-cta-btn-t", "text": true, "v": "Parliamone \u2192" }
+    ],
+    "styles": [
+      { "_id": "s-s5-sec", "fake": false, "type": "class", "name": "rd-s-ideal", "namespace": "", "comb": "", "styleLess": "position: relative; padding: 120px 0; background-color: transparent; text-align: center;", "variants": { "medium": { "styleLess": "padding: 96px 0;" }, "small": { "styleLess": "padding: 72px 0;" }, "tiny": { "styleLess": "padding: 56px 0;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-container", "fake": false, "type": "class", "name": "rd-container", "namespace": "", "comb": "", "styleLess": "max-width: 900px; margin: 0 auto; padding: 0 32px;", "variants": { "small": { "styleLess": "padding: 0 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-section-header", "fake": false, "type": "class", "name": "rd-section-header", "namespace": "", "comb": "", "styleLess": "text-align: center; max-width: 760px; margin: 0 auto 64px;", "variants": { "small": { "styleLess": "margin-bottom: 48px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-tag", "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #FFD60A; margin: 0 0 20px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-h2", "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase; color: #F5F5F7; margin: 0;", "variants": { "medium": { "styleLess": "font-size: 56px;" }, "small": { "styleLess": "font-size: 40px;" }, "tiny": { "styleLess": "font-size: 32px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-subtitle", "fake": false, "type": "class", "name": "rd-subtitle", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.4); max-width: 600px; margin: 24px auto 0;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-s5-list", "fake": false, "type": "class", "name": "rd-s-ideal-list", "namespace": "", "comb": "", "styleLess": "list-style: none; padding: 0; margin: 0 auto; max-width: 700px; display: flex; flex-direction: column; gap: 12px; text-align: left;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s5-item", "fake": false, "type": "class", "name": "rd-s-ideal-item", "namespace": "", "comb": "", "styleLess": "position: relative; display: flex; align-items: center; gap: 20px; padding: 22px 28px; border-radius: 5px; background-color: rgba(255,255,255,0.06); border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-width: 1px; border-right-style: solid; border-right-color: rgba(255,255,255,0.08); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.08); border-left-width: 1px; border-left-style: solid; border-left-color: rgba(255,255,255,0.08); text-align: left; transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;", "variants": { "small": { "styleLess": "padding: 18px 22px; gap: 14px;" } }, "children": [], "selector": null },
+      { "_id": "s-s5-check", "fake": false, "type": "class", "name": "rd-s-ideal-check", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background-color: #FFD60A; color: #080809; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 14px; line-height: 1; flex-shrink: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s5-text", "fake": false, "type": "class", "name": "rd-s-ideal-text", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 17px; line-height: 1.5; color: rgba(255,255,255,0.85);", "variants": { "small": { "styleLess": "font-size: 15px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-s5-inline-cta", "fake": false, "type": "class", "name": "rd-s-inline-cta", "namespace": "", "comb": "", "styleLess": "position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 700px; margin: 48px auto 0; padding: 28px 32px; border-radius: 5px; background-color: rgba(255,255,255,0.06); border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-width: 1px; border-right-style: solid; border-right-color: rgba(255,255,255,0.08); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.08); border-left-width: 1px; border-left-style: solid; border-left-color: rgba(255,255,255,0.08); flex-wrap: wrap; transition: background-color 0.3s ease, border-color 0.3s ease;", "variants": { "small": { "styleLess": "padding: 24px; flex-direction: column; text-align: center;" } }, "children": [], "selector": null },
+      { "_id": "s-s5-inline-cta-text", "fake": false, "type": "class", "name": "rd-s-inline-cta-text", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.75);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-s5-inline-cta-btn", "fake": false, "type": "class", "name": "rd-s-inline-cta-btn", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; gap: 6px; padding: 0; background-color: transparent; color: #FFD60A; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.3s ease, transform 0.3s ease;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [], "ix1": [], "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": { "unlinkedSymbolCount": 0, "droppedLinks": 0, "dynBindRemovedCount": 0, "dynListBindRemovedCount": 0, "paginationRemovedCount": 0, "universalBindingsRemovedCount": 0 }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

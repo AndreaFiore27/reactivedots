@@ -1,0 +1,263 @@
+.section {
+  position: relative;
+  padding: 120px 0;
+  background: var(--void);
+  overflow: hidden;
+  border-top: 1px solid var(--graphite);
+  border-bottom: 1px solid var(--graphite);
+}
+
+/* Soft yellow glow behind */
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 620px;
+  height: 620px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 214, 10, 0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Floating blurred yellow bubbles — depth + subtle motion */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.b1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -80px;
+  background: radial-gradient(circle, var(--yellow-mid) 0%, transparent 70%);
+  animation: drift1 26s ease-in-out infinite;
+}
+
+.b2 {
+  width: 340px;
+  height: 340px;
+  bottom: -110px;
+  right: -60px;
+  background: radial-gradient(circle, var(--yellow-mid) 0%, transparent 70%);
+  animation: drift2 32s ease-in-out infinite;
+}
+
+.b3 {
+  width: 260px;
+  height: 260px;
+  top: 20%;
+  right: 14%;
+  background: radial-gradient(circle, rgba(255, 214, 10, 0.18) 0%, transparent 70%);
+  animation: drift3 22s ease-in-out infinite;
+}
+
+.b4 {
+  width: 300px;
+  height: 300px;
+  bottom: 8%;
+  left: 16%;
+  background: radial-gradient(circle, var(--yellow-lo) 0%, transparent 70%);
+  animation: drift4 29s ease-in-out infinite;
+}
+
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(90px, 60px) scale(1.15); }
+}
+
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-80px, -70px) scale(1.2); }
+}
+
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-60px, 70px) scale(0.85); }
+}
+
+@keyframes drift4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(70px, -60px) scale(1.1); }
+}
+
+/* Dark veil over the bubbles so the copy stays crisp */
+.veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 0%, rgba(8, 8, 9, 0.55) 100%),
+    linear-gradient(180deg, rgba(8, 8, 9, 0.35) 0%, transparent 22%, transparent 78%, rgba(8, 8, 9, 0.35) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tag {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--giallo);
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 88px);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.88;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.dot {
+  color: var(--giallo);
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.4);
+  max-width: 480px;
+  margin-bottom: 48px;
+}
+
+/* Variante "large" del btn-primary per la CTA finale */
+.cta {
+  padding: 20px 56px;
+  font-size: 16px;
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.cta:hover .arrow {
+  transform: translateX(5px);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .section {
+    padding: 100px 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 0;
+  }
+
+  /* Mobile: small, faint corner orbs (not a full-screen wash) + stronger veil */
+  .bubble {
+    filter: blur(44px);
+  }
+
+  .b1 {
+    width: 230px;
+    height: 230px;
+    top: -70px;
+    left: -80px;
+    background: radial-gradient(circle, rgba(255, 214, 10, 0.15) 0%, transparent 70%);
+  }
+
+  .b2 {
+    width: 210px;
+    height: 210px;
+    bottom: -70px;
+    right: -80px;
+    background: radial-gradient(circle, rgba(255, 214, 10, 0.15) 0%, transparent 70%);
+  }
+
+  .b3 {
+    display: none;
+  }
+
+  .b4 {
+    width: 190px;
+    height: 190px;
+    bottom: 4%;
+    left: 6%;
+    background: radial-gradient(circle, var(--yellow-lo) 0%, transparent 70%);
+  }
+
+  .veil {
+    background:
+      radial-gradient(ellipse at center, transparent 0%, rgba(8, 8, 9, 0.74) 100%),
+      linear-gradient(180deg, rgba(8, 8, 9, 0.45) 0%, transparent 30%, transparent 70%, rgba(8, 8, 9, 0.45) 100%);
+  }
+
+  .glow {
+    width: 420px;
+    height: 420px;
+  }
+
+  .heading {
+    font-size: clamp(32px, 9vw, 52px);
+  }
+
+  .subtitle {
+    font-size: 15px;
+    margin-bottom: 36px;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .heading {
+    font-size: clamp(28px, 9vw, 40px);
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .cta {
+    font-size: 14px;
+    padding: 16px 24px;
+  }
+}

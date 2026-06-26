@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Process Section</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; }
+  .section p { color: #666; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 300px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; resize: vertical; margin-top: 12px; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>Process Section</h1>
+<p class="desc">4 step (BRIEF, IDEA, MAKE, SHIP) in fila con connettori gialli animati. Classi nuove: rd-process__grid, rd-process__card, rd-process__num, rd-process__connector, rd-process__connector-line.</p>
+
+<div class="section">
+  <h3>Sezione completa</h3>
+  <p>Incolla nel canvas. Header centrato + 4 card con 3 connettori.</p>
+  <button class="copy-btn" onclick="copyJSON(this)">Copia Process</button>
+</div>
+
+<div class="section">
+  <h3>Embed — Pulse animations + Responsive</h3>
+  <p>Aggiungi un blocco Embed dentro la section.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly style="height:420px"><style>
+/* ── SCROLL REVEAL ── */
+.rd-section__header > *,
+.rd-process__grid > .rd-process__card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rd-section__header > *:nth-child(1) { transition-delay: 0ms; }
+.rd-section__header > *:nth-child(2) { transition-delay: 80ms; }
+.rd-section__header > *:nth-child(3) { transition-delay: 160ms; }
+.rd-process__grid > *:nth-child(1) { transition-delay: 200ms; }
+.rd-process__grid > *:nth-child(2) { transition-delay: 280ms; }
+.rd-process__grid > *:nth-child(3) { transition-delay: 320ms; }
+.rd-process__grid > *:nth-child(4) { transition-delay: 400ms; }
+.rd-process__grid > *:nth-child(5) { transition-delay: 440ms; }
+.rd-process__grid > *:nth-child(6) { transition-delay: 520ms; }
+.rd-process__grid > *:nth-child(7) { transition-delay: 560ms; }
+
+.is-revealed .rd-section__header > *,
+.is-revealed .rd-process__grid > .rd-process__card {
+  opacity: 1;
+  transform: none;
+}
+/* Connectors don't animate in */
+.rd-process__connector { opacity: 1 !important; transform: none !important; }
+
+/* ── CARD PULSE (loop) ── */
+.rd-process__card {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+  animation: rdCardPulse 6s ease-in-out infinite;
+}
+.rd-process__card:nth-child(1) { animation-delay: 0s; }
+.rd-process__card:nth-child(3) { animation-delay: 1.5s; }
+.rd-process__card:nth-child(5) { animation-delay: 3s; }
+.rd-process__card:nth-child(7) { animation-delay: 4.5s; }
+@keyframes rdCardPulse {
+  0%, 10% { border-color: rgba(255,255,255,0.08); }
+  15%, 35% { border-color: rgba(255,214,10,0.25); box-shadow: 0 0 20px rgba(255,214,10,0.04); }
+  50%, 100% { border-color: rgba(255,255,255,0.08); box-shadow: none; }
+}
+
+/* ── CARD HOVER ── */
+.rd-process__card:hover {
+  border-color: #FFD60A !important;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(255,214,10,0.03);
+}
+/* Yellow top line */
+.rd-process__card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: #FFD60A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+.rd-process__card:hover::before {
+  transform: scaleX(1);
+}
+/* Radial glow */
+.rd-process__card::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 120%; height: 120%;
+  background: radial-gradient(ellipse, rgba(255,214,10,0.02) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.rd-process__card:hover::after {
+  opacity: 1;
+}
+
+/* ── NUM PULSE ── */
+.rd-process__num {
+  animation: rdNumPulse 6s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+.rd-process__card:nth-child(1) .rd-process__num { animation-delay: 0s; }
+.rd-process__card:nth-child(3) .rd-process__num { animation-delay: 1.5s; }
+.rd-process__card:nth-child(5) .rd-process__num { animation-delay: 3s; }
+.rd-process__card:nth-child(7) .rd-process__num { animation-delay: 4.5s; }
+@keyframes rdNumPulse {
+  0%, 10% { opacity: 0.15; }
+  15%, 35% { opacity: 0.5; }
+  50%, 100% { opacity: 0.15; }
+}
+.rd-process__card:hover .rd-process__num {
+  opacity: 0.5;
+}
+
+/* ── CONNECTOR LINE FLOW ── */
+.rd-process__connector-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #FFD60A;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: rdLineFlow 6s ease-in-out infinite;
+}
+.rd-process__connector:nth-child(3) .rd-process__connector-line::after { animation-delay: 1.5s; }
+.rd-process__connector:nth-child(5) .rd-process__connector-line::after { animation-delay: 3s; }
+@keyframes rdLineFlow {
+  0% { transform: scaleX(0); transform-origin: left; }
+  15% { transform: scaleX(1); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+  65% { transform: scaleX(0); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 991px) {
+  .rd-process__grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-column-gap: 16px !important;
+    grid-row-gap: 16px !important;
+  }
+  .rd-process__connector { display: none !important; }
+}
+@media (max-width: 767px) {
+  .rd-process__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    var section = document.querySelector('.rd-section');
+    if (!section) return;
+    var sections = document.querySelectorAll('.rd-section');
+    sections.forEach(function(sec) {
+      if (!sec.querySelector('.rd-process__grid')) return;
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            sec.classList.add('is-revealed');
+            observer.unobserve(sec);
+          }
+        });
+      }, { threshold: 0.1 });
+      observer.observe(sec);
+    });
+  }, 200);
+});
+</script></textarea>
+  </details>
+</div>
+
+<script>
+var processJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000001",
+        "tag": "div",
+        "classes": ["s-rd-section"],
+        "children": ["pr-00000001-0001-0001-0001-000000000002"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000002",
+        "tag": "div",
+        "classes": ["s-rd-container"],
+        "children": ["pr-00000001-0001-0001-0001-000000000003", "pr-00000001-0001-0001-0001-000000000020"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000003",
+        "tag": "div",
+        "classes": ["s-rd-section-header"],
+        "children": ["pr-00000001-0001-0001-0001-000000000004", "pr-00000001-0001-0001-0001-000000000006", "pr-00000001-0001-0001-0001-000000000008"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000004",
+        "tag": "div",
+        "classes": ["s-rd-tag"],
+        "children": ["pr-00000001-0001-0001-0001-000000000005"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000005", "text": true, "v": "COME LAVORIAMO" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000006",
+        "tag": "h2",
+        "classes": ["s-rd-heading-h2"],
+        "children": ["pr-00000001-0001-0001-0001-000000000007"],
+        "type": "Heading",
+        "data": { "tag": "h2", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000007", "text": true, "v": "THE PROCESS" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000008",
+        "tag": "div",
+        "classes": ["s-rd-subtitle"],
+        "children": ["pr-00000001-0001-0001-0001-000000000009"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000009", "text": true, "v": "Non separiamo il pensiero dalla produzione. Ogni progetto segue un percorso chiaro \u2014 dal primo incontro alla consegna finale \u2014 con un unico team che controlla qualit\u00e0, tempi e visione creativa." },
+
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000020",
+        "tag": "div",
+        "classes": ["s-pr-grid"],
+        "children": [
+          "pr-00000001-0001-0001-0001-000000000100",
+          "pr-00000001-0001-0001-0001-000000000150",
+          "pr-00000001-0001-0001-0001-000000000200",
+          "pr-00000001-0001-0001-0001-000000000250",
+          "pr-00000001-0001-0001-0001-000000000300",
+          "pr-00000001-0001-0001-0001-000000000350",
+          "pr-00000001-0001-0001-0001-000000000400"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000100",
+        "tag": "div",
+        "classes": ["s-pr-card"],
+        "children": ["pr-00000001-0001-0001-0001-000000000101", "pr-00000001-0001-0001-0001-000000000103", "pr-00000001-0001-0001-0001-000000000105"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000101",
+        "tag": "div",
+        "classes": ["s-pr-num"],
+        "children": ["pr-00000001-0001-0001-0001-000000000102"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000102", "text": true, "v": "01" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000103",
+        "tag": "h3",
+        "classes": ["s-rd-heading-h3"],
+        "children": ["pr-00000001-0001-0001-0001-000000000104"],
+        "type": "Heading",
+        "data": { "tag": "h3", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000104", "text": true, "v": "BRIEF" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000105",
+        "tag": "div",
+        "classes": ["s-rd-body"],
+        "children": ["pr-00000001-0001-0001-0001-000000000106"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000106", "text": true, "v": "Il brief non \u00e8 un modulo \u2014 \u00e8 una conversazione. Chi sei, cosa vuoi dire, a chi vuoi dirlo e perch\u00e9. Analizziamo contesto, posizionamento e obiettivi concreti." },
+
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000150",
+        "tag": "div",
+        "classes": ["s-pr-connector"],
+        "children": ["pr-00000001-0001-0001-0001-000000000151"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000151",
+        "tag": "div",
+        "classes": ["s-pr-connline"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000200",
+        "tag": "div",
+        "classes": ["s-pr-card"],
+        "children": ["pr-00000001-0001-0001-0001-000000000201", "pr-00000001-0001-0001-0001-000000000203", "pr-00000001-0001-0001-0001-000000000205"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000201",
+        "tag": "div",
+        "classes": ["s-pr-num"],
+        "children": ["pr-00000001-0001-0001-0001-000000000202"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000202", "text": true, "v": "02" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000203",
+        "tag": "h3",
+        "classes": ["s-rd-heading-h3"],
+        "children": ["pr-00000001-0001-0001-0001-000000000204"],
+        "type": "Heading",
+        "data": { "tag": "h3", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000204", "text": true, "v": "IDEA" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000205",
+        "tag": "div",
+        "classes": ["s-rd-body"],
+        "children": ["pr-00000001-0001-0001-0001-000000000206"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000206", "text": true, "v": "Non presentiamo opzioni infinite \u2014 presentiamo la direzione giusta, motivata e realizzabile. Storyboard, moodboard, art direction. Il pensiero prima del set." },
+
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000250",
+        "tag": "div",
+        "classes": ["s-pr-connector"],
+        "children": ["pr-00000001-0001-0001-0001-000000000251"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000251",
+        "tag": "div",
+        "classes": ["s-pr-connline"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000300",
+        "tag": "div",
+        "classes": ["s-pr-card"],
+        "children": ["pr-00000001-0001-0001-0001-000000000301", "pr-00000001-0001-0001-0001-000000000303", "pr-00000001-0001-0001-0001-000000000305"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000301",
+        "tag": "div",
+        "classes": ["s-pr-num"],
+        "children": ["pr-00000001-0001-0001-0001-000000000302"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000302", "text": true, "v": "03" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000303",
+        "tag": "h3",
+        "classes": ["s-rd-heading-h3"],
+        "children": ["pr-00000001-0001-0001-0001-000000000304"],
+        "type": "Heading",
+        "data": { "tag": "h3", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000304", "text": true, "v": "MAKE" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000305",
+        "tag": "div",
+        "classes": ["s-rd-body"],
+        "children": ["pr-00000001-0001-0001-0001-000000000306"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000306", "text": true, "v": "Sul set con team selezionato e attrezzatura professionale. Controllo totale dall\u2019illuminazione all\u2019ultimo frame girato. La strategia diventa immagine reale." },
+
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000350",
+        "tag": "div",
+        "classes": ["s-pr-connector"],
+        "children": ["pr-00000001-0001-0001-0001-000000000351"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000351",
+        "tag": "div",
+        "classes": ["s-pr-connline"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000400",
+        "tag": "div",
+        "classes": ["s-pr-card"],
+        "children": ["pr-00000001-0001-0001-0001-000000000401", "pr-00000001-0001-0001-0001-000000000403", "pr-00000001-0001-0001-0001-000000000405"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000401",
+        "tag": "div",
+        "classes": ["s-pr-num"],
+        "children": ["pr-00000001-0001-0001-0001-000000000402"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000402", "text": true, "v": "04" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000403",
+        "tag": "h3",
+        "classes": ["s-rd-heading-h3"],
+        "children": ["pr-00000001-0001-0001-0001-000000000404"],
+        "type": "Heading",
+        "data": { "tag": "h3", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000404", "text": true, "v": "SHIP" },
+      {
+        "_id": "pr-00000001-0001-0001-0001-000000000405",
+        "tag": "div",
+        "classes": ["s-rd-body"],
+        "children": ["pr-00000001-0001-0001-0001-000000000406"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pr-00000001-0001-0001-0001-000000000406", "text": true, "v": "Editing, color grading, sound design, motion. File master pronti per ogni piattaforma e formato, con indicazioni di utilizzo. Nessuna sorpresa nell\u2019ultimo miglio." }
+    ],
+    "styles": [
+      {
+        "_id": "s-rd-section",
+        "fake": false, "type": "class", "name": "rd-section", "namespace": "", "comb": "",
+        "styleLess": "padding-top: 100px; padding-bottom: 100px; position: relative; overflow: hidden;",
+        "variants": { "medium": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" }, "small": { "styleLess": "padding-top: 72px; padding-bottom: 72px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-container",
+        "fake": false, "type": "class", "name": "rd-container", "namespace": "", "comb": "",
+        "styleLess": "max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;",
+        "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-section-header",
+        "fake": false, "type": "class", "name": "rd-section__header", "namespace": "", "comb": "",
+        "styleLess": "text-align: center; margin-bottom: 48px;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-tag",
+        "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 20px; margin-top: 0px; display: block;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-heading-h2",
+        "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;",
+        "variants": { "small": { "styleLess": "font-size: 48px;" }, "tiny": { "styleLess": "font-size: 36px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-heading-h3",
+        "fake": false, "type": "class", "name": "rd-heading-h3", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-size: 24px; font-weight: 900; text-transform: uppercase; color: hsla(240, 14.29%, 96.47%, 1.00); line-height: 1; letter-spacing: 0.01em; margin-bottom: 16px; margin-top: 0px;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-subtitle",
+        "fake": false, "type": "class", "name": "rd-subtitle", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: hsla(0, 0.00%, 100.00%, 0.40); max-width: 600px; margin-left: auto; margin-right: auto; margin-top: 20px; margin-bottom: 0px;",
+        "variants": { "small": { "styleLess": "font-size: 15px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-body",
+        "fake": false, "type": "class", "name": "rd-body", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 300; line-height: 1.6; color: hsla(0, 0.00%, 100.00%, 0.40); margin-top: 0px; margin-bottom: 0px;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-pr-grid",
+        "fake": false, "type": "class", "name": "rd-process__grid", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: stretch;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-pr-card",
+        "fake": false, "type": "class", "name": "rd-process__card", "namespace": "", "comb": "",
+        "styleLess": "flex: 1; background-color: hsla(0, 0.00%, 100.00%, 0.03); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(0, 0.00%, 100.00%, 0.08); border-right-color: hsla(0, 0.00%, 100.00%, 0.08); border-bottom-color: hsla(0, 0.00%, 100.00%, 0.08); border-left-color: hsla(0, 0.00%, 100.00%, 0.08); padding-top: 32px; padding-right: 32px; padding-bottom: 32px; padding-left: 32px; display: flex; flex-direction: column; position: relative; overflow: hidden;",
+        "variants": { "small": { "styleLess": "padding-top: 24px; padding-right: 24px; padding-bottom: 24px; padding-left: 24px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-pr-num",
+        "fake": false, "type": "class", "name": "rd-process__num", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-size: 48px; font-weight: 900; color: hsla(48, 100.00%, 52.16%, 1.00); opacity: 0.15; line-height: 1; margin-bottom: 12px;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-pr-connector",
+        "fake": false, "type": "class", "name": "rd-process__connector", "namespace": "", "comb": "",
+        "styleLess": "width: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-pr-connline",
+        "fake": false, "type": "class", "name": "rd-process__connector-line", "namespace": "", "comb": "",
+        "styleLess": "width: 100%; height: 2px; background-color: hsla(48, 100.00%, 52.16%, 0.15); position: relative; overflow: hidden;",
+        "variants": {},
+        "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn) {
+  var data = JSON.stringify(processJSON);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

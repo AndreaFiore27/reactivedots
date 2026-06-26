@@ -1,213 +1,157 @@
+/* ════════════════════════════════════════
+   BOLD STATEMENT — cascading image columns +
+   word-by-word giant text reveal on scroll
+   ════════════════════════════════════════ */
+
 .section {
   position: relative;
-  padding: 180px 0;
-  overflow: hidden;
+  width: 100%;
+  height: 400vh; /* 4 screens: pins sticky for 300vh of scroll-through */
   background: transparent;
 }
 
-.inner {
-  position: relative;
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: var(--container-padding);
-  min-height: 600px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Sticky wrapper — stays fixed (100vh viewport) during the entire animation */
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
 }
 
-/* ── Giant text ── */
-.textBlock {
-  position: relative;
-  z-index: 2;
-  text-align: center;
+/* ─── Image cascade columns ─── */
+.columns {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Fade images at top/bottom edges — no hard cut into adjacent sections */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
 }
 
-.headline {
+.column {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.line {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(80px, 14vw, 200px);
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  line-height: 0.88;
-  color: var(--bianco);
-  display: block;
-  position: relative;
-  z-index: 2;
-}
-
-.dot {
-  color: var(--giallo);
-  animation: dotPulse 2s ease-in-out infinite;
-}
-
-@keyframes dotPulse {
-  0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(255, 214, 10, 0.4); }
-  50% { opacity: 0.4; text-shadow: 0 0 24px rgba(255, 214, 10, 0.8); }
-}
-
-/* ── Floating images ── */
-.floatingImg {
-  position: absolute;
-  overflow: hidden;
+  gap: 20px;
   will-change: transform;
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-  transition: box-shadow 0.5s ease, border-color 0.5s ease;
 }
 
-.floatingImg img {
+/* Offset each column vertically at start so the animation doesn't feel synchronized */
+.col1 { transform: translateY(0); }
+.col2 { transform: translateY(-25%); }
+.col3 { transform: translateY(-10%); }
+.col4 { transform: translateY(-35%); }
+
+.imgWrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 5px;
+  flex-shrink: 0;
+  opacity: 0.45;
+  filter: grayscale(0.5) brightness(0.65);
+}
+
+.img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: saturate(0.7) brightness(0.8);
-  transition: filter 0.5s ease, transform 0.5s ease;
 }
 
-.floatingImg:hover {
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 214, 10, 0.06);
-  border-color: rgba(255, 214, 10, 0.2);
-}
 
-.floatingImg:hover img {
-  filter: saturate(1) brightness(0.9);
-  transform: scale(1.05);
-}
-
-/* Image 1 — top left, slightly tilted */
-.img1 {
-  top: 2%;
-  left: 6%;
-  width: 280px;
-  height: 200px;
-  z-index: 1;
-  transform: rotate(-3deg);
-}
-
-/* Image 2 — top right, overlaps text */
-.img2 {
-  top: -4%;
-  right: 4%;
-  width: 320px;
-  height: 220px;
-  z-index: 1;
-  transform: rotate(2deg);
-}
-
-/* Image 3 — bottom left, overlaps text */
-.img3 {
-  bottom: 8%;
-  left: 2%;
-  width: 270px;
-  height: 190px;
-  z-index: 3;
-  transform: rotate(2.5deg);
-}
-
-/* Image 4 — bottom right */
-.img4 {
-  bottom: 2%;
-  right: 6%;
-  width: 250px;
-  height: 210px;
-  z-index: 3;
-  transform: rotate(-2deg);
-}
-
-/* ── Bottom labels ── */
-.labels {
+/* ─── Soft vignette — blends images but lets video bg show through ─── */
+.overlay {
   position: absolute;
-  bottom: 24px;
-  left: 0;
-  right: 0;
-  padding: 0 56px;
-  display: flex;
-  justify-content: space-between;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at center,
+      rgba(8, 8, 9, 0.5) 0%,
+      rgba(8, 8, 9, 0.45) 40%,
+      rgba(8, 8, 9, 0.2) 75%,
+      transparent 100%);
+  z-index: 1;
+  pointer-events: none;
 }
 
-.label {
-  font-family: var(--font-label);
-  font-weight: 400;
-  font-size: 11px;
-  letter-spacing: 0.15em;
+/* ─── Word stage (centered, absolute) ─── */
+.wordStage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(80px, 24vw, 380px);
+  line-height: 0.82;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.25);
+  color: var(--bianco);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  text-shadow: 0 8px 60px rgba(0, 0, 0, 0.7);
+  will-change: transform, opacity;
+  transition: none;
 }
 
-/* ── Border top/bottom ── */
-.section::before,
-.section::after {
-  content: '';
-  position: absolute;
-  left: 56px;
-  right: 56px;
-  height: 1px;
-  background: var(--glass-border);
+.wordAccent {
+  color: var(--giallo);
+  text-shadow: 0 8px 60px rgba(255, 214, 10, 0.25), 0 0 120px rgba(255, 214, 10, 0.15);
 }
 
-.section::before { top: 0; }
-.section::after { bottom: 0; }
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .columns {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .col4 { display: none; }
+  .word { font-size: clamp(64px, 18vw, 160px); }
+}
 
-/* ── Mobile ── */
-@media (max-width: 900px) {
+@media (max-width: 640px) {
   .section {
-    padding: 120px 0;
+    height: 300vh;
   }
-
-  .inner {
-    min-height: 400px;
+  .columns {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
-
-  .line {
-    font-size: clamp(56px, 16vw, 100px);
+  .col4 { display: none; }
+  .col3 { display: flex; }
+  .imgWrap {
+    aspect-ratio: 2 / 3;
+    border-radius: 4px;
+    opacity: 0.5;
   }
-
-  .floatingImg {
-    opacity: 0.45;
+  .overlay {
+    background:
+      radial-gradient(ellipse 70% 55% at center,
+        rgba(8, 8, 9, 0.55) 0%,
+        rgba(8, 8, 9, 0.5) 45%,
+        rgba(8, 8, 9, 0.2) 80%,
+        transparent 100%);
   }
-
-  .img1 {
-    width: 150px;
-    height: 110px;
-    top: 2%;
-    left: 2%;
+  .word {
+    font-size: clamp(48px, 16vw, 110px);
+    letter-spacing: 0;
   }
-
-  .img2 {
-    width: 170px;
-    height: 125px;
-    top: -3%;
-    right: 0;
-  }
-
-  .img3 {
-    width: 140px;
-    height: 105px;
-    bottom: 8%;
-    left: 0;
-  }
-
-  .img4 {
-    width: 130px;
-    height: 115px;
-    bottom: 2%;
-    right: 2%;
-  }
-
-  .labels {
-    padding: 0 24px;
-  }
-
-  .section::before,
-  .section::after {
-    left: 24px;
-    right: 24px;
+  .wordAccent {
+    text-shadow: 0 8px 40px rgba(255, 214, 10, 0.3), 0 0 60px rgba(255, 214, 10, 0.12);
   }
 }

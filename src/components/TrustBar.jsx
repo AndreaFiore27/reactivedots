@@ -63,11 +63,12 @@ export default function TrustBar() {
   return (
     <section className={styles.section} ref={ref}>
       <DotBackground />
-      <p className={styles.label} data-reveal="fade">Hanno lavorato con noi</p>
+      <p className={styles.label} data-reveal="fade">TRUSTED BY</p>
+
       <div className={styles.marqueeWrapper} data-reveal="fade">
         <div className={styles.marqueeTrack}>
           {[...LOGOS, ...LOGOS].map((logo, i) => (
-            <div key={i} className={styles.logo}>
+            <div key={i} className={styles.card}>
               <img src={logo.src} alt={logo.alt} className={styles.logoImg} />
             </div>
           ))}

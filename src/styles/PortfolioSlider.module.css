@@ -1,0 +1,381 @@
+.section {
+  position: relative;
+  padding: var(--section-padding);
+  background: transparent;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+/* Header */
+.headerWrap {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+.header {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.tag {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--giallo);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h2);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--white);
+}
+
+/* ── Stage ── */
+.stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+/* ── Track — flex row che scorre orizzontalmente ── */
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  height: 100%;
+  will-change: transform;
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid var(--graphite);
+  will-change: width, opacity;
+  isolation: isolate;
+}
+
+/* Apple-style rotating border glow on hover */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--rd-card-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(255, 214, 10, 0.15) 270deg,
+    rgba(255, 214, 10, 0.9) 315deg,
+    rgba(255, 214, 10, 0.4) 340deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.card:hover::after {
+  opacity: 1;
+  
+}
+
+.cardActive {
+  border-color: var(--graphite);
+}
+
+.cardActive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--giallo);
+  z-index: 5;
+}
+
+.cardActive:hover {
+  border-color: rgba(255,214,10,0.15);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 24px rgba(255, 214, 10, 0.05);
+}
+
+.cardSide:hover {
+  border-color: rgba(255,214,10,0.15);
+}
+
+/* Image */
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardSide:hover .img {
+  transform: scale(1.05);
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 8, 9, 0.9) 0%, rgba(8, 8, 9, 0.25) 50%, transparent 100%);
+  z-index: 1;
+}
+
+/* Content */
+.content {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardActive .content {
+  bottom: 32px;
+  left: 32px;
+  right: 32px;
+}
+
+.cardSide .content {
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+}
+
+.tagInner {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--giallo);
+  opacity: 0.9;
+}
+
+.cardActive .tagInner {
+  font-size: 11px;
+}
+
+.titleActive {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  margin: 0;
+}
+
+.titleSide {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  margin: 0;
+}
+
+.cta {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 12px 24px;
+  background: var(--giallo);
+  color: var(--nero);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 214, 10, 0.3);
+}
+
+/* ── Fade gradients ai bordi ── */
+.fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(to right, #080809 0%, rgba(8, 8, 9, 0.9) 30%, rgba(8, 8, 9, 0) 100%);
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(to left, #080809 0%, rgba(8, 8, 9, 0.9) 30%, rgba(8, 8, 9, 0) 100%);
+}
+
+/* ── Controls ── */
+.controlsWrap {
+  max-width: var(--container-width);
+  margin: 36px auto 0;
+  padding: var(--container-padding);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.arrow {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--graphite);
+  color: var(--white);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.arrow:hover {
+  border-color: rgba(255,214,10,0.15);
+  color: var(--giallo);
+  transform: translateY(-2px);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: var(--graphite);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.dot:hover {
+  background: rgba(255, 214, 10, 0.5);
+}
+
+.dotActive {
+  background: var(--giallo);
+  width: 28px;
+  border-radius: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1400px) {
+  .stage {
+    transform: scale(0.85);
+    transform-origin: center top;
+    margin-bottom: -50px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    transform: scale(0.7);
+    margin-bottom: -120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stage {
+    transform: none;
+    height: auto !important;
+    overflow: visible;
+    padding: 0 24px;
+    margin-bottom: 0;
+  }
+
+  .track {
+    position: relative !important;
+    transform: none !important;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+  }
+
+  .card {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    opacity: 1 !important;
+  }
+
+  .cardSide {
+    display: none !important;
+  }
+
+  .fade {
+    display: none;
+  }
+
+  .titleActive {
+    font-size: 28px;
+  }
+
+  .cardActive .content {
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading {
+    font-size: clamp(36px, 9vw, 56px);
+  }
+
+  .titleActive {
+    font-size: 24px;
+  }
+}

@@ -11,6 +11,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -20,7 +21,16 @@ body {
   background-color: var(--black);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* ══════════════════════════════════════════
+   Apple-style rotating border glow
+   --rd-card-angle aggiornato da JS rAF globale
+   (vedi App.jsx). Default 0deg per fallback.
+   ══════════════════════════════════════════ */
+:root {
+  --rd-card-angle: 0deg;
 }
 
 /* Selection */
@@ -50,7 +60,9 @@ button {
   font-family: inherit;
 }
 
-/* Global Buttons */
+/* ══════════════════════════════════════════
+   Global Buttons — flat, semplici, omogenei
+   ══════════════════════════════════════════ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -62,44 +74,86 @@ button {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  transition: all var(--transition-base);
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.3s ease,
+              border-color 0.3s ease,
+              color 0.3s ease;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  border-radius: var(--radius);
+  border-radius: var(--radius-btn);
+  border: 1px solid transparent;
+  outline: none;
 }
 
+/* Active/pressed feedback */
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Focus ring accessibilità */
+.btn:focus-visible {
+  outline: 2px solid rgba(255, 214, 10, 0.6);
+  outline-offset: 3px;
+}
+
+/* Disabled */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ── Primary — pieno giallo flat ── */
 .btn-primary {
   background: var(--yellow);
   color: var(--black);
-  border: none;
+  border-color: var(--yellow);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: var(--white);
+  background: #ffe04a;
+  border-color: #ffe04a;
 }
 
+/* ── Secondary — bordo sottile, fondo trasparente ── */
 .btn-secondary {
   background: transparent;
   color: var(--white);
-  border: 1px solid var(--steel);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .btn-secondary:hover {
-  border-color: var(--yellow);
   color: var(--yellow);
+  border-color: rgba(255, 214, 10, 0.45);
   transform: translateY(-2px);
 }
 
+/* ── Dark — sfondo nero, testo giallo ── */
 .btn-dark {
   background: var(--black);
   color: var(--yellow);
-  border: none;
+  border-color: rgba(255, 214, 10, 0.2);
 }
 
 .btn-dark:hover {
   transform: translateY(-2px);
+  border-color: rgba(255, 214, 10, 0.5);
+}
+
+/* ── Size variants ── */
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.btn-lg {
+  padding: 18px 40px;
+  font-size: 15px;
 }
 
 ul, ol {
@@ -150,5 +204,48 @@ img {
   100% {
     transform: scale(2.8);
     opacity: 0;
+  }
+}
+
+/* Scroll reveal base */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+[data-reveal="scale"] {
+  transform: scale(0.95);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-40px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(40px);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .btn {
+    padding: 16px 28px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 14px 24px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
   }
 }

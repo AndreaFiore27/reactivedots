@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Pagina Tutti i Progetti</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui; background: #0f0f10; color: #fff; padding: 40px; max-width: 920px; margin: 0 auto; line-height: 1.5; }
+  h1 { margin-bottom: 8px; font-size: 32px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 28px; padding: 24px; border: 1px solid #2a2a2a; border-radius: 12px; background: #161618; }
+  .section h3 { margin: 0 0 12px; color: #FFD60A; font-size: 17px; }
+  .section p { color: #aaa; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 14px 28px; font-size: 15px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; transition: opacity 0.2s; }
+  .copy-btn:hover { opacity: 0.85; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 280px; background: #0a0a0a; color: #ccc; border: 1px solid #2a2a2a; border-radius: 8px; padding: 12px; font-family: 'SF Mono', Monaco, monospace; font-size: 11px; resize: vertical; margin-top: 12px; }
+  .step-num { display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; background: #FFD60A; color: #080809; font-weight: 700; border-radius: 50%; margin-right: 8px; font-size: 13px; }
+  .substep { background: #0a0a0a; padding: 14px 18px; border-left: 3px solid #FFD60A; margin: 12px 0; border-radius: 4px; font-size: 14px; color: #ccc; }
+  .substep strong { color: #FFD60A; }
+  .substep code { background: #1a1a1a; color: #FFD60A; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th { background: #0a0a0a; color: #FFD60A; text-align: left; padding: 10px 12px; border: 1px solid #2a2a2a; font-weight: 600; }
+  td { padding: 8px 12px; border: 1px solid #2a2a2a; color: #ccc; }
+  td code { background: #1a1a1a; color: #FFD60A; padding: 2px 6px; border-radius: 3px; font-size: 11px; }
+  kbd { background: #2a2a2a; padding: 2px 6px; border-radius: 4px; font-size: 12px; border: 1px solid #3a3a3a; }
+  .warn { background: #2a1f00; border: 1px solid #FFD60A; padding: 14px 18px; border-radius: 8px; color: #FFD60A; font-size: 13px; margin-top: 12px; }
+  pre { background: #0a0a0a; padding: 12px; border-radius: 6px; font-size: 11px; color: #FFD60A; overflow: auto; margin: 8px 0; }
+  ol { padding-left: 20px; }
+  ol li { margin-bottom: 8px; color: #ccc; font-size: 14px; }
+  ol li code { background: #1a1a1a; color: #FFD60A; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Pagina Tutti i Progetti — Webflow Paste</h1>
+<p class="desc">Pagina archivio progetti con filtri categoria multi-select, search dinamica, sort, counter risultati. Stile identico al sito React, responsive completo, integrazione Finsweet CMS.</p>
+
+<!-- ════════════════════════════════════════
+     STEP 1 — SETUP FINSWEET
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">1</span>Setup Finsweet (una sola volta)</h3>
+  <p>Webflow → <strong>Project Settings → Custom Code → Footer Code</strong>. Aggiungi questi due script (sotto al global-embed che hai già messo):</p>
+  <pre><code>&lt;script async src="https://cdn.jsdelivr.net/npm/@finsweet/attributes-cmsfilter@1/cmsfilter.js"&gt;&lt;/script&gt;
+&lt;script async src="https://cdn.jsdelivr.net/npm/@finsweet/attributes-cmssort@1/cmssort.js"&gt;&lt;/script&gt;</code></pre>
+  Save Changes.
+</div>
+
+<!-- ════════════════════════════════════════
+     STEP 2 — CREA STATIC PAGE
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">2</span>Crea la Static Page</h3>
+  <ol>
+    <li>Webflow → Pages → <strong>+ Add New Page</strong></li>
+    <li>Name: <code>Progetti</code></li>
+    <li>Slug: <code>progetti</code></li>
+    <li>Save → apri la nuova pagina</li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════
+     STEP 3 — INCOLLA STRUTTURA
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">3</span>Incolla la Struttura della Pagina</h3>
+  <p>Click sul bottone qui sotto, poi vai nel canvas Webflow vuoto e premi <kbd>Cmd+V</kbd>. Verrà incollata l'intera sezione con tutti i div placeholder già nominati e visibili nel Navigator.</p>
+  <button class="copy-btn" onclick="copyJSON('pageJSON', this)">Copia Struttura Pagina</button>
+  <div class="warn"><strong>Dopo l'incollata vedrai nel Navigator:</strong>
+    <ul style="margin-top:8px">
+      <li><code>rd-pp</code> (section root)
+        <ul>
+          <li><code>rd-pp__inner</code> (container)
+            <ul>
+              <li><code>rd-pp__header</code> ✓ già pronto (back link, tag, h1, subtitle)</li>
+              <li><code>rd-pp__toolbar-slot</code> 📦 div vuoto — Step 4</li>
+              <li><code>rd-pp__filters-slot</code> 📦 div vuoto — Step 5</li>
+              <li><code>rd-pp__counter</code> ✓ già pronto</li>
+              <li><code>rd-pp__grid</code> 📦 div vuoto — Step 6</li>
+              <li><code>rd-pp__empty</code> ✓ già pronto</li>
+              <li><code>rd-pp__embed-slot</code> 📦 div vuoto — Step 8</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     STEP 4 — EMBED TOOLBAR
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">4</span>Embed Toolbar (Search + Sort)</h3>
+  <ol>
+    <li>Nel Navigator, click sul div <code>rd-pp__toolbar-slot</code></li>
+    <li>Nel canvas, dovresti vedere il div selezionato (ha una linea tratteggiata)</li>
+    <li>Add Elements (A) → Components → <strong>Embed</strong> → trascina dentro il div</li>
+    <li>Click "Copia Toolbar HTML" qui sotto</li>
+    <li>Incolla nell'editor dell'embed → Save & Close</li>
+  </ol>
+  <button class="copy-btn" onclick="copyTextarea('toolbar-html', this)">Copia Toolbar HTML</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="toolbar-html" readonly></textarea>
+  </details>
+</div>
+
+<!-- ════════════════════════════════════════
+     STEP 5 — EMBED FILTERS
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">5</span>Embed Filters (7 checkbox multi-select)</h3>
+  <ol>
+    <li>Nel Navigator, click sul div <code>rd-pp__filters-slot</code></li>
+    <li>Trascina dentro un blocco <strong>Embed</strong></li>
+    <li>Click "Copia Filters HTML"</li>
+    <li>Incolla → Save & Close</li>
+  </ol>
+  <button class="copy-btn" onclick="copyTextarea('filters-html', this)">Copia Filters HTML</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="filters-html" readonly></textarea>
+  </details>
+  <div class="warn"><strong>⚠️ Importante:</strong> i 7 valori categoria nel codice (Content Strategy, Video Production, ecc) devono corrispondere ESATTAMENTE alle categorie nel CMS Projects (case-sensitive, accenti).</div>
+</div>
+
+<!-- ════════════════════════════════════════
+     STEP 6 — COLLECTION LIST CARD
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">6</span>Collection List + Card</h3>
+  <p>Devi creare la Collection List manualmente (Webflow CMS richiede setup nel Designer), poi incollare la card pre-fatta dentro il Collection Item.</p>
+
+  <div class="substep"><strong>6.1 — Crea la Collection List dentro rd-pp__grid</strong>
+    <ol style="margin-top:10px">
+      <li>Nel Navigator → click sul div <code>rd-pp__grid</code></li>
+      <li>Add Elements (A) → CMS → <strong>Collection List</strong> → trascina dentro <code>rd-pp__grid</code></li>
+      <li>Settings (D) della Collection List Wrapper:
+        <ul style="margin-top:6px">
+          <li>Source: <strong>Projects</strong></li>
+          <li>Limit: <strong>100</strong></li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="substep"><strong>6.2 — Aggiungi attributo Finsweet alla Collection List Wrapper</strong>
+    <ol style="margin-top:10px">
+      <li>Selezionata la <strong>Collection List Wrapper</strong> (l'elemento più esterno della Collection List)</li>
+      <li>Settings (D) → scrolla in fondo → <strong>Custom Attributes</strong> → Add Attribute</li>
+      <li>Name: <code>fs-cmsfilter-element</code></li>
+      <li>Value: <code>list</code></li>
+      <li>Save</li>
+    </ol>
+  </div>
+
+  <div class="substep"><strong>6.3 — Crea il Link Block dentro il Collection Item</strong>
+    <ol style="margin-top:10px">
+      <li>Nel Navigator, click sul <strong>Collection Item</strong> (il div figlio della Collection List)</li>
+      <li>Add Elements (A) → Basic → <strong>Link Block</strong> → trascinalo dentro il Collection Item</li>
+      <li>Selezionato il Link Block → Settings (D) → Link Settings → Type: <strong>Page</strong> → dropdown CMS (icona a database viola) → seleziona <strong>Current Project</strong></li>
+      <li>Nessuna classe ancora — la classe arriva con il paste della card</li>
+    </ol>
+  </div>
+
+  <div class="substep"><strong>6.4 — Incolla la Card dentro il Link Block</strong>
+    <ol style="margin-top:10px">
+      <li>Nel Navigator, click sul <strong>Link Block</strong> appena creato (deve essere selezionato)</li>
+      <li>Click "Copia Card" qui sotto</li>
+      <li><kbd>Cmd+V</kbd> → tutta la struttura interna della card viene incollata dentro il Link Block</li>
+      <li>Selezionato il Link Block → aggiungi la classe <code>rd-pp__card</code> nello Style panel (S)</li>
+    </ol>
+    <div style="margin-top:12px">
+      <button class="copy-btn" onclick="copyJSON('cardJSON', this)">Copia Card</button>
+    </div>
+    <div style="margin-top:10px;color:#888;font-size:12px">Nota: la card paste è un div con classe <code>s-pp-card</code> che aggiungerà a se stessa anche la classe <code>rd-pp__card</code> (la stessa). Il div interno verrà ignorato visivamente perché il Link Block è il vero wrapper.</div>
+  </div>
+
+  <div class="substep"><strong>6.5 — IMPORTANTE: rimuovi il div wrapper duplicato</strong>
+    <ol style="margin-top:10px">
+      <li>Dopo aver incollato, nel Navigator vedrai: Link Block → div <code>rd-pp__card</code> → contenuto</li>
+      <li><strong>Trascina</strong> i 3 figli del div interno (img-wrap, overlay, content) <strong>fuori</strong> dal div interno e <strong>dentro</strong> al Link Block direttamente</li>
+      <li>Cancella il div interno vuoto <code>rd-pp__card</code></li>
+      <li>Aggiungi la classe <code>rd-pp__card</code> al Link Block esterno</li>
+    </ol>
+  </div>
+
+  <div class="substep"><strong>6.6 — Bind dei field CMS</strong><br>
+    Per ogni elemento, click → Settings → "Get text/image from..." → seleziona il field:
+    <ol style="margin-top:10px">
+      <li><strong>Image</strong> dentro <code>rd-pp__card-img-wrap</code> → Get image from → <strong>Cover Image</strong></li>
+      <li><strong>Text Block</strong> <code>rd-pp__card-cat</code> → Get text from → <strong>Category</strong></li>
+      <li><strong>Heading H3</strong> <code>rd-pp__card-title</code> → Get text from → <strong>Name</strong></li>
+      <li>Text Block <code>rd-pp__card-client</code> → Get text from → <strong>Client</strong></li>
+      <li>Text Block <code>rd-pp__card-year</code> → Get text from → <strong>Year</strong></li>
+      <li>Il <code>rd-pp__card-dot</code> resta statico ("•")</li>
+    </ol>
+  </div>
+
+  <table>
+    <thead><tr><th>Elemento</th><th>Tag</th><th>Field CMS</th></tr></thead>
+    <tbody>
+      <tr><td><code>rd-pp__card</code></td><td>Link Block</td><td>Current Project (Page)</td></tr>
+      <tr><td><code>rd-pp__card-img</code></td><td>Image</td><td>Cover Image</td></tr>
+      <tr><td><code>rd-pp__card-cat</code></td><td>Text Block</td><td>Category</td></tr>
+      <tr><td><code>rd-pp__card-title</code></td><td>Heading H3</td><td>Name</td></tr>
+      <tr><td><code>rd-pp__card-client</code></td><td>Text Block</td><td>Client</td></tr>
+      <tr><td><code>rd-pp__card-dot</code></td><td>Text Block</td><td>(statico "•")</td></tr>
+      <tr><td><code>rd-pp__card-year</code></td><td>Text Block</td><td>Year</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════
+     STEP 7 — COUNTER + EMPTY ATTRIBUTES
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">7</span>Aggiungi attributi Finsweet a Counter + Empty</h3>
+  <ol>
+    <li>Nel Navigator → click su <code>rd-pp__counter-num</code> (mostra "0")</li>
+    <li>Settings → Custom Attributes → Add: <code>fs-cmsfilter-element</code> = <code>results-count</code></li>
+    <li>Click su <code>rd-pp__empty</code></li>
+    <li>Settings → Custom Attributes → Add: <code>fs-cmsfilter-element</code> = <code>empty</code></li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════
+     STEP 8 — EMBED CSS
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">8</span>Embed CSS (stili + hover + responsive)</h3>
+  <ol>
+    <li>Nel Navigator, click sul div <code>rd-pp__embed-slot</code> (in fondo)</li>
+    <li>Trascina dentro un blocco <strong>Embed</strong></li>
+    <li>Click "Copia Embed CSS" → incolla → Save</li>
+  </ol>
+  <button class="copy-btn" onclick="copyTextarea('embed-css', this)">Copia Embed CSS</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-css" readonly style="height:380px"></textarea>
+  </details>
+</div>
+
+<!-- ════════════════════════════════════════
+     STEP 9 — PUBBLICA E TESTA
+     ════════════════════════════════════════ -->
+<div class="section">
+  <h3><span class="step-num">9</span>Pubblica e Testa</h3>
+  <ol>
+    <li>Save → Publish</li>
+    <li>Vai su <code>tuosito.webflow.io/progetti</code></li>
+    <li>Verifica:
+      <ul>
+        <li>Cards visibili in grid 2 colonne 16:9</li>
+        <li>Search funziona live</li>
+        <li>Filtri multi-select (puoi attivare 2+ categorie)</li>
+        <li>Sort cambia ordine</li>
+        <li>Counter aggiornato dinamicamente</li>
+        <li>Click su card → va alla pagina dettaglio progetto</li>
+        <li>Mobile (<768px): grid 1 colonna, toolbar verticale</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   PROJECTS PAGE — STRUCTURE PASTE
+   Tutti i placeholder sono div veri con classi visibili nel Navigator
+   ════════════════════════════════════════════════════════════ */
+var pageJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "pp-001",
+        "tag": "section",
+        "classes": ["s-pp-page"],
+        "children": ["pp-inner"],
+        "type": "Section",
+        "data": { "tag": "section", "text": false }
+      },
+      {
+        "_id": "pp-inner",
+        "tag": "div",
+        "classes": ["s-pp-inner"],
+        "children": ["pp-header", "pp-toolbar-slot", "pp-filters-slot", "pp-counter", "pp-grid", "pp-empty", "pp-embed-slot"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pp-header",
+        "tag": "div",
+        "classes": ["s-pp-header"],
+        "children": ["pp-back", "pp-tag", "pp-h1", "pp-sub"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pp-back",
+        "tag": "a",
+        "classes": ["s-pp-backlink"],
+        "children": ["pp-back-t"],
+        "type": "Link",
+        "data": { "link": { "url": "/" }, "tag": "a", "text": true }
+      },
+      { "_id": "pp-back-t", "text": true, "v": "\u2190 Torna alla home" },
+
+      {
+        "_id": "pp-tag",
+        "tag": "div",
+        "classes": ["s-pp-tag"],
+        "children": ["pp-tag-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pp-tag-t", "text": true, "v": "PORTFOLIO COMPLETO" },
+
+      {
+        "_id": "pp-h1",
+        "tag": "h1",
+        "classes": ["s-pp-heading"],
+        "children": ["pp-h1-t"],
+        "type": "Heading",
+        "data": { "tag": "h1", "text": true }
+      },
+      { "_id": "pp-h1-t", "text": true, "v": "TUTTI I PROGETTI" },
+
+      {
+        "_id": "pp-sub",
+        "tag": "div",
+        "classes": ["s-pp-subtitle"],
+        "children": ["pp-sub-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pp-sub-t", "text": true, "v": "Filtra, cerca, esplora" },
+
+      {
+        "_id": "pp-toolbar-slot",
+        "tag": "div",
+        "classes": ["s-pp-toolbar-slot"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pp-filters-slot",
+        "tag": "div",
+        "classes": ["s-pp-filters-slot"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pp-counter",
+        "tag": "div",
+        "classes": ["s-pp-counter"],
+        "children": ["pp-counter-num", "pp-counter-label"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pp-counter-num",
+        "tag": "div",
+        "classes": ["s-pp-counter-num"],
+        "children": ["pp-counter-num-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pp-counter-num-t", "text": true, "v": "0" },
+      {
+        "_id": "pp-counter-label",
+        "tag": "div",
+        "classes": ["s-pp-counter-label"],
+        "children": ["pp-counter-label-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pp-counter-label-t", "text": true, "v": "PROGETTI TROVATI" },
+
+      {
+        "_id": "pp-grid",
+        "tag": "div",
+        "classes": ["s-pp-grid"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pp-empty",
+        "tag": "div",
+        "classes": ["s-pp-empty"],
+        "children": ["pp-empty-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pp-empty-t", "text": true, "v": "Nessun progetto trovato. Prova a cambiare filtri o ricerca." },
+
+      {
+        "_id": "pp-embed-slot",
+        "tag": "div",
+        "classes": ["s-pp-embed-slot"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      }
+    ],
+    "styles": [
+      { "_id": "s-pp-page", "fake": false, "type": "class", "name": "rd-pp", "namespace": "", "comb": "", "styleLess": "position: relative; z-index: 1; background-color: transparent; min-height: 100vh; padding-top: 140px; padding-bottom: 100px;", "variants": { "medium": { "styleLess": "padding-top: 120px; padding-bottom: 80px;" }, "small": { "styleLess": "padding-top: 100px; padding-bottom: 64px;" }, "tiny": { "styleLess": "padding-top: 90px; padding-bottom: 56px;" } }, "children": [], "selector": null },
+      { "_id": "s-pp-inner", "fake": false, "type": "class", "name": "rd-pp__inner", "namespace": "", "comb": "", "styleLess": "position: relative; z-index: 1; max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-pp-header", "fake": false, "type": "class", "name": "rd-pp__header", "namespace": "", "comb": "", "styleLess": "text-align: center; margin-bottom: 64px;", "variants": { "medium": { "styleLess": "margin-bottom: 48px;" }, "small": { "styleLess": "margin-bottom: 36px;" } }, "children": [], "selector": null },
+      { "_id": "s-pp-backlink", "fake": false, "type": "class", "name": "rd-pp__back-link", "namespace": "", "comb": "", "styleLess": "display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 32px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-tag", "fake": false, "type": "class", "name": "rd-pp__tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1); margin-bottom: 20px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-heading", "fake": false, "type": "class", "name": "rd-pp__heading", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 96px; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: hsla(240,14.29%,96.47%,1); margin-top: 0px; margin-bottom: 16px;", "variants": { "small": { "styleLess": "font-size: 56px;" }, "tiny": { "styleLess": "font-size: 44px;" } }, "children": [], "selector": null },
+      { "_id": "s-pp-subtitle", "fake": false, "type": "class", "name": "rd-pp__subtitle", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; color: rgba(255,255,255,0.4); margin-top: 0px; margin-bottom: 0px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pp-toolbar-slot", "fake": false, "type": "class", "name": "rd-pp__toolbar-slot", "namespace": "", "comb": "", "styleLess": "margin-bottom: 32px; min-height: 50px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-filters-slot", "fake": false, "type": "class", "name": "rd-pp__filters-slot", "namespace": "", "comb": "", "styleLess": "margin-bottom: 40px; min-height: 50px;", "variants": { "small": { "styleLess": "margin-bottom: 32px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-pp-counter", "fake": false, "type": "class", "name": "rd-pp__counter", "namespace": "", "comb": "", "styleLess": "display: flex; align-items: baseline; gap: 12px; margin-bottom: 32px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-counter-num", "fake": false, "type": "class", "name": "rd-pp__counter-num", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 32px; color: hsla(48,100%,52.16%,1); line-height: 1;", "variants": { "small": { "styleLess": "font-size: 28px;" } }, "children": [], "selector": null },
+      { "_id": "s-pp-counter-label", "fake": false, "type": "class", "name": "rd-pp__counter-label", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pp-grid", "fake": false, "type": "class", "name": "rd-pp__grid", "namespace": "", "comb": "", "styleLess": "min-height: 200px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pp-empty", "fake": false, "type": "class", "name": "rd-pp__empty", "namespace": "", "comb": "", "styleLess": "display: none; padding-top: 80px; padding-bottom: 80px; text-align: center; font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 18px; color: rgba(255,255,255,0.4);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pp-embed-slot", "fake": false, "type": "class", "name": "rd-pp__embed-slot", "namespace": "", "comb": "", "styleLess": "min-height: 1px;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   CARD JSON — da incollare dentro il Collection Item (Step 6.3)
+   ════════════════════════════════════════════════════════════ */
+var cardJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "ppc-001",
+        "tag": "div",
+        "classes": ["s-pp-card"],
+        "children": ["ppc-imgwrap", "ppc-overlay", "ppc-content"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ppc-imgwrap",
+        "tag": "div",
+        "classes": ["s-pp-cardimgwrap"],
+        "children": ["ppc-img"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ppc-img",
+        "tag": "img",
+        "classes": ["s-pp-cardimg"],
+        "children": [],
+        "type": "Image",
+        "data": { "attr": { "src": "https://dummyimage.com/800x450/1a1a1d/333.png&text=Cover", "alt": "Cover", "loading": "lazy" } }
+      },
+      {
+        "_id": "ppc-overlay",
+        "tag": "div",
+        "classes": ["s-pp-cardoverlay"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ppc-content",
+        "tag": "div",
+        "classes": ["s-pp-cardcontent"],
+        "children": ["ppc-cat", "ppc-title", "ppc-meta"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ppc-cat",
+        "tag": "div",
+        "classes": ["s-pp-cardcat"],
+        "children": ["ppc-cat-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "ppc-cat-t", "text": true, "v": "[Bind: Category]" },
+      {
+        "_id": "ppc-title",
+        "tag": "h3",
+        "classes": ["s-pp-cardtitle"],
+        "children": ["ppc-title-t"],
+        "type": "Heading",
+        "data": { "tag": "h3", "text": true }
+      },
+      { "_id": "ppc-title-t", "text": true, "v": "[Bind: Name]" },
+      {
+        "_id": "ppc-meta",
+        "tag": "div",
+        "classes": ["s-pp-cardmeta"],
+        "children": ["ppc-client", "ppc-dot", "ppc-year"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ppc-client",
+        "tag": "div",
+        "classes": ["s-pp-cardclient"],
+        "children": ["ppc-client-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "ppc-client-t", "text": true, "v": "[Bind: Client]" },
+      {
+        "_id": "ppc-dot",
+        "tag": "div",
+        "classes": ["s-pp-carddot"],
+        "children": ["ppc-dot-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "ppc-dot-t", "text": true, "v": "\u2022" },
+      {
+        "_id": "ppc-year",
+        "tag": "div",
+        "classes": ["s-pp-cardyear"],
+        "children": ["ppc-year-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "ppc-year-t", "text": true, "v": "[Bind: Year]" }
+    ],
+    "styles": [
+      { "_id": "s-pp-card", "fake": false, "type": "class", "name": "rd-pp__card", "namespace": "", "comb": "", "styleLess": "position: relative; overflow: hidden; cursor: pointer; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(240,4%,15.69%,1); border-right-color: hsla(240,4%,15.69%,1); border-bottom-color: hsla(240,4%,15.69%,1); border-left-color: hsla(240,4%,15.69%,1); text-decoration: none; color: hsla(240,14.29%,96.47%,1); width: 100%; padding-bottom: 56.25%; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-cardimgwrap", "fake": false, "type": "class", "name": "rd-pp__card-img-wrap", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; z-index: 0; overflow: hidden;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-cardimg", "fake": false, "type": "class", "name": "rd-pp__card-img", "namespace": "", "comb": "", "styleLess": "width: 100%; height: 100%; object-fit: cover;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-cardoverlay", "fake": false, "type": "class", "name": "rd-pp__card-overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: linear-gradient(to top, rgba(8,8,9,0.92) 0%, rgba(8,8,9,0.3) 50%, transparent 100%); z-index: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-cardcontent", "fake": false, "type": "class", "name": "rd-pp__card-content", "namespace": "", "comb": "", "styleLess": "position: absolute; bottom: 24px; left: 24px; right: 24px; z-index: 2; display: flex; flex-direction: column; gap: 6px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-cardcat", "fake": false, "type": "class", "name": "rd-pp__card-cat", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1); opacity: 0.9;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-cardtitle", "fake": false, "type": "class", "name": "rd-pp__card-title", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 28px; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: hsla(240,14.29%,96.47%,1); margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 22px;" } }, "children": [], "selector": null },
+      { "_id": "s-pp-cardmeta", "fake": false, "type": "class", "name": "rd-pp__card-meta", "namespace": "", "comb": "", "styleLess": "display: flex; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-cardclient", "fake": false, "type": "class", "name": "rd-pp__card-client", "namespace": "", "comb": "", "styleLess": "color: rgba(255,255,255,0.5);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-carddot", "fake": false, "type": "class", "name": "rd-pp__card-dot", "namespace": "", "comb": "", "styleLess": "color: rgba(255,214,10,0.5);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pp-cardyear", "fake": false, "type": "class", "name": "rd-pp__card-year", "namespace": "", "comb": "", "styleLess": "color: rgba(255,255,255,0.5);", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   TOOLBAR HTML — search + sort
+   ════════════════════════════════════════════════════════════ */
+var toolbarHTML = `<div class="rd-pp__toolbar">
+  <div class="rd-pp__search-wrap">
+    <input
+      type="text"
+      class="rd-pp__search-input"
+      placeholder="Cerca progetto, cliente, categoria..."
+      fs-cmsfilter-field="name,client,category"
+      fs-cmsfilter-element="search"
+    />
+  </div>
+
+  <div class="rd-pp__sort-wrap" fs-cmssort-element="trigger">
+    <span class="rd-pp__sort-label">ORDINA</span>
+    <div class="rd-pp__sort-opts">
+      <span class="rd-pp__sort-opt is-active" fs-cmssort-field="year" fs-cmssort-type="number" fs-cmssort-direction="desc">Più recenti</span>
+      <span class="rd-pp__sort-opt" fs-cmssort-field="year" fs-cmssort-type="number" fs-cmssort-direction="asc">Più vecchi</span>
+      <span class="rd-pp__sort-opt" fs-cmssort-field="name" fs-cmssort-type="text" fs-cmssort-direction="asc">Nome A-Z</span>
+      <span class="rd-pp__sort-opt" fs-cmssort-field="name" fs-cmssort-type="text" fs-cmssort-direction="desc">Nome Z-A</span>
+    </div>
+  </div>
+</div>`;
+
+/* ════════════════════════════════════════════════════════════
+   FILTERS HTML — 7 checkbox come pill (multi-select)
+   ════════════════════════════════════════════════════════════ */
+var filtersHTML = `<div class="rd-pp__filters" fs-cmsfilter-element="filters" fs-cmsfilter-active="is-active" fs-cmsfilter-match="any">
+  <label class="rd-pp__filter-btn">
+    <input type="checkbox" name="category" value="Content Strategy" fs-cmsfilter-field="category" fs-cmsfilter-value="Content Strategy" class="rd-pp__filter-cb" />
+    <span class="rd-pp__filter-dot"></span>
+    <span class="rd-pp__filter-label">Content Strategy</span>
+  </label>
+
+  <label class="rd-pp__filter-btn">
+    <input type="checkbox" name="category" value="Video Production" fs-cmsfilter-field="category" fs-cmsfilter-value="Video Production" class="rd-pp__filter-cb" />
+    <span class="rd-pp__filter-dot"></span>
+    <span class="rd-pp__filter-label">Video Production</span>
+  </label>
+
+  <label class="rd-pp__filter-btn">
+    <input type="checkbox" name="category" value="Events & Live" fs-cmsfilter-field="category" fs-cmsfilter-value="Events & Live" class="rd-pp__filter-cb" />
+    <span class="rd-pp__filter-dot"></span>
+    <span class="rd-pp__filter-label">Events & Live</span>
+  </label>
+
+  <label class="rd-pp__filter-btn">
+    <input type="checkbox" name="category" value="Creative Direction" fs-cmsfilter-field="category" fs-cmsfilter-value="Creative Direction" class="rd-pp__filter-cb" />
+    <span class="rd-pp__filter-dot"></span>
+    <span class="rd-pp__filter-label">Creative Direction</span>
+  </label>
+
+  <label class="rd-pp__filter-btn">
+    <input type="checkbox" name="category" value="Brand Activation" fs-cmsfilter-field="category" fs-cmsfilter-value="Brand Activation" class="rd-pp__filter-cb" />
+    <span class="rd-pp__filter-dot"></span>
+    <span class="rd-pp__filter-label">Brand Activation</span>
+  </label>
+
+  <label class="rd-pp__filter-btn">
+    <input type="checkbox" name="category" value="Brand Identity" fs-cmsfilter-field="category" fs-cmsfilter-value="Brand Identity" class="rd-pp__filter-cb" />
+    <span class="rd-pp__filter-dot"></span>
+    <span class="rd-pp__filter-label">Brand Identity</span>
+  </label>
+
+  <label class="rd-pp__filter-btn">
+    <input type="checkbox" name="category" value="Photography" fs-cmsfilter-field="category" fs-cmsfilter-value="Photography" class="rd-pp__filter-cb" />
+    <span class="rd-pp__filter-dot"></span>
+    <span class="rd-pp__filter-label">Photography</span>
+  </label>
+</div>`;
+
+/* ════════════════════════════════════════════════════════════
+   EMBED CSS — stili specifici per la pagina + responsive
+   ════════════════════════════════════════════════════════════ */
+var embedCSS = `<style>
+/* ── BACK LINK ── */
+.rd-pp__back-link { transition: color 0.3s ease; }
+.rd-pp__back-link:hover { color: #FFD60A; }
+
+/* ── TOOLBAR ── */
+.rd-pp__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.rd-pp__search-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.rd-pp__search-input {
+  width: 100%;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  color: #F5F5F7;
+  background-color: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 16px 18px;
+  height: 50px;
+  outline: none;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.rd-pp__search-input::placeholder { color: rgba(255,255,255,0.3); }
+.rd-pp__search-input:focus {
+  border-color: rgba(255,214,10,0.4);
+  background-color: rgba(255,255,255,0.05);
+}
+
+.rd-pp__sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0 18px;
+  height: 50px;
+}
+.rd-pp__sort-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+.rd-pp__sort-opts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rd-pp__sort-opt {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  padding: 6px 10px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+  user-select: none;
+}
+.rd-pp__sort-opt:hover { color: #FFD60A; }
+.rd-pp__sort-opt.is-active { color: #FFD60A; }
+
+/* ── FILTERS (multi-select pill) ── */
+.rd-pp__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.rd-pp__filter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  background-color: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+.rd-pp__filter-btn:hover {
+  color: #F5F5F7;
+  border-color: rgba(255,255,255,0.25);
+}
+.rd-pp__filter-btn:hover .rd-pp__filter-dot { background: #FFD60A; }
+.rd-pp__filter-cb {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+.rd-pp__filter-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: rgba(255,255,255,0.2);
+  transition: all 0.3s ease;
+}
+.rd-pp__filter-btn.is-active {
+  color: #F5F5F7;
+  border-color: #FFD60A;
+  background-color: rgba(255,214,10,0.04);
+}
+.rd-pp__filter-btn.is-active .rd-pp__filter-dot {
+  background: #FFD60A;
+  box-shadow: 0 0 8px #FFD60A;
+}
+
+/* ── GRID ── */
+.rd-pp__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* La Collection List Wrapper di Webflow ha display block di default,
+   forziamo a contents così la grid viene applicata sui Collection Item */
+.rd-pp__grid > .w-dyn-list {
+  display: contents;
+}
+.rd-pp__grid .w-dyn-items {
+  display: contents;
+}
+
+/* ── CARD HOVER ── */
+.rd-pp__card { transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease; }
+.rd-pp__card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: #FFD60A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+  z-index: 3;
+}
+.rd-pp__card:hover::before { transform: scaleX(1); }
+.rd-pp__card:hover {
+  border-color: #FFD60A;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(255,214,10,0.05);
+}
+.rd-pp__card-img {
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.rd-pp__card:hover .rd-pp__card-img { transform: scale(1.06); }
+
+/* ── EMPTY STATE ── */
+.rd-pp__empty {
+  display: none;
+}
+.rd-pp__empty.fs-cmsfilter_active,
+[fs-cmsfilter-element="empty"].fs-cmsfilter_active {
+  display: block !important;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .rd-pp__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .rd-pp__sort-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .rd-pp__filters {
+    gap: 6px;
+    padding: 20px 0;
+  }
+  .rd-pp__filter-btn {
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+  .rd-pp__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rd-pp__filter-btn {
+    padding: 8px 12px;
+  }
+}
+</style>`;
+
+document.getElementById('toolbar-html').value = toolbarHTML;
+document.getElementById('filters-html').value = filtersHTML;
+document.getElementById('embed-css').value = embedCSS;
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyTextarea(id, btn) {
+  var ta = document.getElementById(id);
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value.trim()).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

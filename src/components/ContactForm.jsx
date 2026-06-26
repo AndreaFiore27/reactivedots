@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import DotBackground from './DotBackground';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import styles from '../styles/ContactForm.module.css';
 
@@ -57,7 +56,6 @@ export default function ContactForm() {
 
   return (
     <section id="contatti" className={styles.section}>
-      <DotBackground />
       <div className={styles.inner}>
         <div className={styles.header} ref={headerRef}>
           <p className={styles.tag} data-reveal="fade">LET'S WORK TOGETHER</p>

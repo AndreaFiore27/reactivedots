@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Home / 08 CTA Finale</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+</style>
+</head>
+<body>
+
+<h1>08 — CTA Finale</h1>
+<p class="desc">Sezione finale di conversione. Sfondo <code>#111113</code> (void) con border top/bottom, glow giallo soft al centro, tag + heading "HAI UN PROGETTO IN MENTE?" su 2 righe + subtitle + bottone large "INIZIA UN PROGETTO". <strong style="color:#FFD60A">Stili base già impostati nel Designer</strong> (section, glow, container, typography, bottone large, variants responsive). Nel <code>home-global-embed</code> resta solo: hover arrow translate sul bottone e modal click delegato su <code>href="/#contatti"</code>.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON nel Body della Home come ultima section (prima del footer).</div>
+<div class="step"><strong>2.</strong> Il bottone punta a <code>/#contatti</code> → apre il modal contatti (gestito dal global Footer Code site-wide).</div>
+<div class="step"><strong>3.</strong> Su mobile il bottone diventa full width.</div>
+
+<div class="section">
+  <h3>CTA Finale — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('ctaJSON', this)">Copia CTA Finale</button>
+</div>
+
+<div class="note">
+  <strong>Struttura</strong>:
+  <ul>
+    <li><code>.rd-h-cta__glow</code> — radial gradient giallo 500×500 centrato</li>
+    <li><code>.rd-h-cta__tag</code> — small caps gialle "FROM CONCEPT TO CONTENT"</li>
+    <li><code>.rd-h-cta__heading</code> — H2 clamp 40-88px bianco con <code>&lt;br&gt;</code> tra "HAI UN PROGETTO" e "IN MENTE"</li>
+    <li><code>.rd-h-cta__dot</code> — <code>?</code> giallo come accent</li>
+    <li><code>.rd-h-cta__sub</code> — body copy ridotto (rgba 0.4) max-width 480</li>
+    <li><code>.rd-btn.rd-btn--primary</code> large variant (padding 20×56, font 16)</li>
+  </ul>
+
+  <br><strong>Modal trigger</strong>:
+  <ul>
+    <li>Il bottone ha <code>href="/#contatti"</code> che matcha la rule globale <code>a[href*="#contatti"]</code></li>
+    <li>Il click delegato nel Footer Code site-wide cattura l'event in capture phase e apre il modal <code>.rd-cm</code></li>
+    <li>Niente onclick o data-attribute necessari</li>
+  </ul>
+
+  <br><strong>Responsive</strong>:
+  <ul>
+    <li><strong>Desktop</strong>: padding 120px, heading clamp 40-88px</li>
+    <li><strong>Tablet</strong> (≤1024px): padding 100px</li>
+    <li><strong>Mobile</strong> (≤768px): padding 80px, heading 32-52px, bottone full width</li>
+  </ul>
+</div>
+
+<script>
+var ctaJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "h8-sec", "tag": "section", "classes": ["s-h8-section"], "children": ["h8-glow", "h8-inner"], "type": "Block", "data": { "attr": { "id": "contatti" }, "tag": "section", "text": false } },
+
+      { "_id": "h8-glow", "tag": "div", "classes": ["s-h8-glow"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h8-inner", "tag": "div", "classes": ["s-h8-inner"], "children": ["h8-tag", "h8-heading", "h8-sub", "h8-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h8-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["h8-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h8-tag-t", "text": true, "v": "FROM CONCEPT TO CONTENT" },
+
+      { "_id": "h8-heading", "tag": "h2", "classes": ["s-rd-heading-h2", "s-h8-heading"], "children": ["h8-line-1", "h8-line-2"], "type": "Block", "data": { "tag": "h2", "text": false } },
+      { "_id": "h8-line-1", "tag": "div", "classes": ["s-h8-line"], "children": ["h8-line-1-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h8-line-1-t", "text": true, "v": "HAI UN PROGETTO" },
+      { "_id": "h8-line-2", "tag": "div", "classes": ["s-h8-line"], "children": ["h8-line-2-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h8-line-2-t", "text": true, "v": "IN MENTE?" },
+
+      { "_id": "h8-sub", "tag": "div", "classes": ["s-h8-sub"], "children": ["h8-sub-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h8-sub-t", "text": true, "v": "Raccontaci la tua idea. Ti rispondiamo entro 48 ore con una proposta concreta \u2014 nessun impegno, solo una conversazione." },
+
+      { "_id": "h8-cta", "tag": "a", "classes": ["s-rd-btn", "s-rd-btn-primary"], "children": ["h8-cta-t"], "type": "Link", "data": { "link": { "url": "/#contatti" }, "tag": "a", "text": true } },
+      { "_id": "h8-cta-t", "text": true, "v": "INIZIA UN PROGETTO \u2192" }
+    ],
+    "styles": [
+      {
+        "_id": "s-h8-section",
+        "fake": false, "type": "class", "name": "rd-h-cta", "namespace": "", "comb": "",
+        "styleLess": "position: relative; padding-top: 120px; padding-bottom: 120px; background-color: hsla(240, 7.69%, 7.65%, 1.00); overflow: hidden; border-top-width: 1px; border-bottom-width: 1px; border-top-style: solid; border-bottom-style: solid; border-top-color: hsla(240, 5.41%, 16.86%, 1.00); border-bottom-color: hsla(240, 5.41%, 16.86%, 1.00);",
+        "variants": { "medium": { "styleLess": "padding-top: 100px; padding-bottom: 100px;" }, "small": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" }, "tiny": { "styleLess": "padding-top: 64px; padding-bottom: 64px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h8-glow",
+        "fake": false, "type": "class", "name": "rd-h-cta__glow", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; top: 50%; left: 50%; width: 500px; height: 500px; transform: translate(-50%, -50%); background-image: radial-gradient(circle, hsla(48, 100.00%, 52.16%, 0.06) 0%, transparent 70%); pointer-events: none;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h8-inner",
+        "fake": false, "type": "class", "name": "rd-h-cta__inner", "namespace": "", "comb": "",
+        "styleLess": "position: relative; z-index: 1; max-width: 1400px; margin-left: auto; margin-right: auto; padding-left: 32px; padding-right: 32px; display: flex; flex-direction: column; align-items: center; text-align: center;",
+        "variants": { "small": { "styleLess": "padding-left: 20px; padding-right: 20px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-tag",
+        "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 24px; display: block;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-heading-h2",
+        "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 88px; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;",
+        "variants": { "medium": { "styleLess": "font-size: 72px;" }, "small": { "styleLess": "font-size: 52px;" }, "tiny": { "styleLess": "font-size: 40px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-h8-heading",
+        "fake": false, "type": "class", "name": "rd-h-cta__heading", "namespace": "", "comb": "&",
+        "styleLess": "display: flex; flex-direction: column; align-items: center; margin-bottom: 24px;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h8-line",
+        "fake": false, "type": "class", "name": "rd-h-cta__line", "namespace": "", "comb": "",
+        "styleLess": "display: block;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h8-sub",
+        "fake": false, "type": "class", "name": "rd-h-cta__sub", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 17px; line-height: 1.7; color: hsla(0, 0.00%, 100.00%, 0.40); max-width: 480px; margin-top: 0px; margin-bottom: 48px;",
+        "variants": { "small": { "styleLess": "font-size: 15px; margin-bottom: 36px;" }, "tiny": { "styleLess": "font-size: 14px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-btn",
+        "fake": false, "type": "class", "name": "rd-btn", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding-top: 20px; padding-right: 56px; padding-bottom: 20px; padding-left: 56px; font-family: 'Big Shoulders Display', sans-serif; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1; border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: transparent; border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent; text-decoration: none; cursor: pointer; white-space: nowrap;",
+        "variants": { "small": { "styleLess": "width: 100%; padding-top: 16px; padding-right: 28px; padding-bottom: 16px; padding-left: 28px; font-size: 14px;" } },
+        "children": ["s-rd-btn-primary"], "selector": null
+      },
+      {
+        "_id": "s-rd-btn-primary",
+        "fake": false, "type": "class", "name": "rd-btn--primary", "namespace": "", "comb": "&",
+        "styleLess": "background-color: hsla(48, 100.00%, 52.16%, 1.00); color: hsla(240, 11.11%, 3.53%, 1.00); border-top-color: hsla(48, 100.00%, 52.16%, 1.00); border-right-color: hsla(48, 100.00%, 52.16%, 1.00); border-bottom-color: hsla(48, 100.00%, 52.16%, 1.00); border-left-color: hsla(48, 100.00%, 52.16%, 1.00);",
+        "variants": {}, "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

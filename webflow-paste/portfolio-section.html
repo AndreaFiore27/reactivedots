@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Portfolio Section (CMS-ready)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; color: #FFD60A; }
+  .section p { color: #aaa; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 280px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; resize: vertical; margin-top: 12px; }
+  .step { background: #1a1a1a; padding: 16px 20px; border-left: 3px solid #FFD60A; margin-bottom: 12px; border-radius: 4px; color: #ccc; font-size: 14px; }
+  .step strong { color: #FFD60A; }
+  .warning { background: #2a1a1a; padding: 16px 20px; border-left: 3px solid #ff6b6b; margin-bottom: 12px; border-radius: 4px; color: #ffb3b3; font-size: 14px; }
+  .warning strong { color: #ff6b6b; }
+  .bindings { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  .bindings th { background: #1a1a1a; color: #FFD60A; text-align: left; padding: 10px 12px; border: 1px solid #333; }
+  .bindings td { padding: 10px 12px; border: 1px solid #2a2a2a; color: #ccc; }
+  .bindings code { background: #1a1a1a; color: #FFD60A; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+  kbd { background: #2a2a2a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Portfolio Section — Home (CMS Collection List)</h1>
+<p class="desc">Sezione "Selected Work" della home page. Header centrato + grid 2 colonne con card progetti collegate alla Collection <strong>Projects</strong> del CMS. Ogni card è un Link al template page <code>/progetti/[slug]</code>. Bottone "Tutti i progetti →" sotto la grid.</p>
+
+<div class="section">
+  <h3>Workflow di setup</h3>
+  <div class="step"><strong>1.</strong> Webflow Designer → Home Page → trova la sezione Portfolio attuale (con 6 card hardcoded) → cancellala</div>
+  <div class="step"><strong>2.</strong> Click <strong>"Copia Struttura"</strong> qui sotto → vai sul canvas dove era la vecchia sezione → <kbd>Cmd+V</kbd></div>
+  <div class="step"><strong>3.</strong> Webflow incolla: header (PORTFOLIO / SELECTED WORK) + grid con <strong>1 card placeholder</strong> + bottone "Tutti i progetti →"</div>
+  <div class="step"><strong>4.</strong> Nel Navigator trova <code>rd-portfolio__grid</code> → trasformala in Collection List:
+    <ul style="margin:8px 0 0 20px">
+      <li>Add element → <strong>Collection List Wrapper</strong></li>
+      <li>Source: <strong>Projects</strong></li>
+      <li>Sort: <strong>Featured Order</strong> (o Display Order, dipende dal tuo schema) ascending</li>
+      <li>Limit: <strong>6</strong> (o 8 se preferisci 4 righe)</li>
+      <li>Filter (opzionale): <strong>Show in Homepage = true</strong></li>
+      <li>Sposta <code>rd-portfolio__item</code> DENTRO il Collection Item</li>
+    </ul>
+  </div>
+  <div class="step"><strong>5.</strong> Bindings (vedi tabella sotto): collega image, tag, title e l'intera card al CMS</div>
+  <div class="step"><strong>6.</strong> Aggiungi un blocco <strong>Embed</strong> (Step 2) dentro la section per gli hover effects + responsive</div>
+  <div class="warning"><strong>⚠️ Card cliccabile:</strong> trasforma <code>rd-portfolio__item</code> in <strong>Link Block</strong> (tag = <code>a</code>) con URL = Current Project. Le classi CSS restano le stesse.</div>
+</div>
+
+<div class="section">
+  <h3>📋 Step 1 — Copia Struttura Section</h3>
+  <p>Contiene: section &gt; container &gt; header (tag + h2) + grid con 1 card placeholder + bottone "Tutti i progetti".</p>
+  <button class="copy-btn" onclick="copyJSON(this)">Copia Portfolio Section</button>
+</div>
+
+<div class="section">
+  <h3>⚡ Step 2 — Copia Embed (Hover effects + Responsive)</h3>
+  <p>Aggiungi un blocco Embed come ultimo figlio dentro la section <code>rd-section</code>.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly><style>
+.rd-portfolio__item {
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+.rd-portfolio__item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: #FFD60A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+.rd-portfolio__item:hover {
+  border-color: #FFD60A !important;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(255,214,10,0.03);
+}
+.rd-portfolio__item:hover::before {
+  transform: scaleX(1);
+}
+.rd-portfolio__img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rd-portfolio__item:hover .rd-portfolio__img {
+  transform: scale(1.05);
+}
+@media (max-width: 767px) {
+  .rd-portfolio__grid {
+    grid-template-columns: 1fr !important;
+  }
+  .rd-portfolio__controls .rd-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+</style></textarea>
+  </details>
+</div>
+
+<div class="section">
+  <h3>🔗 Step 3 — Tabella Bindings CMS</h3>
+  <p>4 binding totali. Tutto il resto è statico.</p>
+  <table class="bindings">
+    <thead>
+      <tr><th>Elemento</th><th>Field CMS (Projects)</th><th>Tipo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>rd-portfolio__img</code></td><td>Cover Image</td><td>Get image from</td></tr>
+      <tr><td><code>rd-portfolio__tag</code></td><td>Category + " · " + Year (oppure Tag custom)</td><td>Get text from</td></tr>
+      <tr><td><code>rd-portfolio__title</code></td><td>Name</td><td>Get text from</td></tr>
+      <tr><td><code>rd-portfolio__item</code> (Link Block intero)</td><td>Current Project</td><td>Settings → URL → Current Project</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h3>📐 Layout grid — 2 colonne 16:9</h3>
+  <p>Grid <strong>2 colonne</strong> con card aspect-ratio <strong>16:9</strong> (padding-bottom 56.25%). Ogni card ha:</p>
+  <ul style="color:#aaa;font-size:14px;margin-left:20px">
+    <li>Immagine cover full bleed</li>
+    <li>Overlay gradient nero dal basso</li>
+    <li>Tag yellow + Title in basso a sinistra</li>
+    <li>Yellow line top animata su hover</li>
+    <li>Lift -6px + glow su hover</li>
+    <li>Image scale 1.05 su hover</li>
+  </ul>
+  <p style="margin-top:12px"><strong>Mobile (≤767px)</strong>: collassa a 1 colonna full-width.</p>
+</div>
+
+<script>
+var portfolioJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "pf-pg", "tag": "div", "classes": ["s-rd-section"], "children": ["pf-cont"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pf-cont", "tag": "div", "classes": ["s-rd-container"], "children": ["pf-header", "pf-grid", "pf-controls"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "pf-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["pf-tag", "pf-h2"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pf-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["pf-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pf-tag-t", "text": true, "v": "PORTFOLIO" },
+      { "_id": "pf-h2", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["pf-h2-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "pf-h2-t", "text": true, "v": "SELECTED WORK" },
+
+      { "_id": "pf-grid", "tag": "div", "classes": ["s-pf-grid"], "children": ["pf-card"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "pf-card", "tag": "a", "classes": ["s-pf-item"], "children": ["pf-card-imgwrap", "pf-card-overlay", "pf-card-content"], "type": "Link", "data": { "link": { "url": "#" }, "tag": "a", "text": false } },
+      { "_id": "pf-card-imgwrap", "tag": "div", "classes": ["s-pf-imgwrap"], "children": ["pf-card-img"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pf-card-img", "tag": "img", "classes": ["s-pf-img"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/800x450/1a1a1d/333.png&text=Project+Cover", "alt": "Project cover", "loading": "lazy" } } },
+      { "_id": "pf-card-overlay", "tag": "div", "classes": ["s-pf-overlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pf-card-content", "tag": "div", "classes": ["s-pf-content"], "children": ["pf-card-tag", "pf-card-title"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pf-card-tag", "tag": "div", "classes": ["s-pf-tag"], "children": ["pf-card-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pf-card-tag-t", "text": true, "v": "[Bind: Tag]" },
+      { "_id": "pf-card-title", "tag": "h3", "classes": ["s-pf-title"], "children": ["pf-card-title-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pf-card-title-t", "text": true, "v": "[Bind: Name]" },
+
+      { "_id": "pf-controls", "tag": "div", "classes": ["s-pf-controls"], "children": ["pf-controls-btn"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pf-controls-btn", "tag": "a", "classes": ["s-rd-btn", "s-rd-btn-secondary"], "children": ["pf-controls-btn-t"], "type": "Link", "data": { "link": { "url": "/progetti" }, "tag": "a", "text": true } },
+      { "_id": "pf-controls-btn-t", "text": true, "v": "Tutti i progetti \u2192" }
+    ],
+    "styles": [
+      { "_id": "s-rd-section", "fake": false, "type": "class", "name": "rd-section", "namespace": "", "comb": "", "styleLess": "padding-top: 100px; padding-bottom: 100px; position: relative; overflow: hidden;", "variants": { "medium": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" }, "small": { "styleLess": "padding-top: 72px; padding-bottom: 72px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-container", "fake": false, "type": "class", "name": "rd-container", "namespace": "", "comb": "", "styleLess": "max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-section-header", "fake": false, "type": "class", "name": "rd-section__header", "namespace": "", "comb": "", "styleLess": "text-align: center; margin-bottom: 48px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-tag", "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 20px; margin-top: 0px; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-heading-h2", "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 48px;" }, "tiny": { "styleLess": "font-size: 36px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-rd-btn", "fake": false, "type": "class", "name": "rd-btn", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; justify-content: center; padding-top: 14px; padding-bottom: 14px; padding-left: 28px; padding-right: 28px; font-family: 'Big Shoulders Display', sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none; cursor: pointer; white-space: nowrap;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-btn-secondary", "fake": false, "type": "class", "name": "rd-btn--secondary", "namespace": "", "comb": "&", "styleLess": "background-color: transparent; color: hsla(240, 14.29%, 96.47%, 1.00); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(240, 2.56%, 23.53%, 1.00); border-right-color: hsla(240, 2.56%, 23.53%, 1.00); border-bottom-color: hsla(240, 2.56%, 23.53%, 1.00); border-left-color: hsla(240, 2.56%, 23.53%, 1.00);", "variants": { "main_hover": { "styleLess": "border-top-color: hsla(48, 100.00%, 52.16%, 1.00); border-right-color: hsla(48, 100.00%, 52.16%, 1.00); border-bottom-color: hsla(48, 100.00%, 52.16%, 1.00); border-left-color: hsla(48, 100.00%, 52.16%, 1.00); color: hsla(48, 100.00%, 52.16%, 1.00);" } }, "children": [], "selector": null },
+
+      { "_id": "s-pf-grid", "fake": false, "type": "class", "name": "rd-portfolio__grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 16px; grid-row-gap: 16px;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-pf-item", "fake": false, "type": "class", "name": "rd-portfolio__item", "namespace": "", "comb": "", "styleLess": "position: relative; overflow: hidden; padding-bottom: 56.25%; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(240, 4.00%, 15.69%, 1.00); border-right-color: hsla(240, 4.00%, 15.69%, 1.00); border-bottom-color: hsla(240, 4.00%, 15.69%, 1.00); border-left-color: hsla(240, 4.00%, 15.69%, 1.00); text-decoration: none; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pf-imgwrap", "fake": false, "type": "class", "name": "rd-portfolio__img-wrap", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pf-img", "fake": false, "type": "class", "name": "rd-portfolio__img", "namespace": "", "comb": "", "styleLess": "width: 100%; height: 100%; object-fit: cover;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pf-overlay", "fake": false, "type": "class", "name": "rd-portfolio__overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: linear-gradient(to top, hsla(240, 5.88%, 3.33%, 0.85) 0%, hsla(240, 5.88%, 3.33%, 0.20) 50%, transparent 100%); z-index: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pf-content", "fake": false, "type": "class", "name": "rd-portfolio__content", "namespace": "", "comb": "", "styleLess": "position: absolute; bottom: 24px; left: 24px; z-index: 2;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pf-tag", "fake": false, "type": "class", "name": "rd-portfolio__tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); opacity: 0.8; margin-bottom: 8px; margin-top: 0px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pf-title", "fake": false, "type": "class", "name": "rd-portfolio__title", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-size: 32px; font-weight: 900; text-transform: uppercase; line-height: 0.88; letter-spacing: 0.01em; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 22px;" } }, "children": [], "selector": null },
+      { "_id": "s-pf-controls", "fake": false, "type": "class", "name": "rd-portfolio__controls", "namespace": "", "comb": "", "styleLess": "display: flex; justify-content: center; margin-top: 32px;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn) {
+  var data = JSON.stringify(portfolioJSON);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

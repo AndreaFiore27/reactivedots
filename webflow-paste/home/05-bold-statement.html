@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Home / 05 Bold Statement</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+</style>
+</head>
+<body>
+
+<h1>05 — Bold Statement</h1>
+<p class="desc">Sezione manifesto con titolo gigante "BOLD WITH PURPOSE" scroll-driven (slide verticale) + 5 immagini floating con parallax. <strong style="color:#FFD60A">Stili base già impostati nel Designer</strong> (section, floats, typography, variants responsive). Nel <code>home-global-embed</code> restano solo: scroll-driven slide JS del titolo + parallax JS delle immagini. <strong>Niente divider</strong> sopra/sotto.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON nel Body della Home dopo Portfolio.</div>
+<div class="step"><strong>2.</strong> Sostituisci le 5 immagini placeholder con asset reali dei progetti.</div>
+<div class="step"><strong>3.</strong> Il JS nel <code>home-global-embed</code> gestisce scroll-driven slide del titolo + parallax delle immagini.</div>
+
+<div class="section">
+  <h3>Bold Statement — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('boldJSON', this)">Copia Bold Statement</button>
+</div>
+
+<div class="note">
+  <strong>Struttura</strong>:
+  <ul>
+    <li><code>.rd-bold</code> — section full width, padding 140px 0, overflow hidden</li>
+    <li><code>.rd-bold__images</code> — absolute full bleed, z-index 1, container delle 5 floating</li>
+    <li><code>.rd-bold__float</code> + modifier <code>--1/--2/--3/--4/--5</code> — 5 box posizionati con size/top/left custom</li>
+    <li><code>.rd-bold__inner</code> — container centrato max 1400px</li>
+    <li><code>.rd-bold__headline</code> — H2 flex column con 3 righe (BOLD, WITH, PURPOSE gialla)</li>
+  </ul>
+
+  <br><strong>JS nel home-global-embed</strong>:
+  <ul>
+    <li>Scroll-driven slide: <code>.rd-bold__headline</code> trasla verticalmente basato sulla posizione della section nel viewport (−150 → +150px) con fade in/out ai bordi</li>
+    <li>Parallax: ogni <code>.rd-bold__float</code> trasla con velocità e rotazione diverse (speeds 0.22, −0.18, 0.20, −0.14, 0.16)</li>
+  </ul>
+
+  <br><strong>Responsive</strong>:
+  <ul>
+    <li>Già gestito via <code>variants</code> nello styleLess (medium/small)</li>
+    <li>Mobile: <code>.rd-bold__float--5</code> nascosta, font-size titolo cala, floats riducono</li>
+  </ul>
+</div>
+
+<script>
+var boldJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "bl-00001",
+        "tag": "section",
+        "classes": ["s-bl-section"],
+        "children": ["bl-00010", "bl-00050"],
+        "type": "Block",
+        "data": { "tag": "section", "text": false }
+      },
+
+      {
+        "_id": "bl-00010",
+        "tag": "div",
+        "classes": ["s-bl-images"],
+        "children": ["bl-00011", "bl-00014", "bl-00017", "bl-0001a", "bl-0001d"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "bl-00011",
+        "tag": "div",
+        "classes": ["s-bl-float", "s-bl-float1"],
+        "children": ["bl-00012"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "bl-00012",
+        "tag": "img",
+        "classes": ["s-bl-floatimg"],
+        "children": [],
+        "type": "Image",
+        "data": { "attr": { "src": "https://dummyimage.com/400x540/1a1a1d/333.png&text=Project+1", "alt": "", "loading": "lazy" } }
+      },
+
+      {
+        "_id": "bl-00014",
+        "tag": "div",
+        "classes": ["s-bl-float", "s-bl-float2"],
+        "children": ["bl-00015"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "bl-00015",
+        "tag": "img",
+        "classes": ["s-bl-floatimg"],
+        "children": [],
+        "type": "Image",
+        "data": { "attr": { "src": "https://dummyimage.com/340x440/1a1a1d/333.png&text=Project+2", "alt": "", "loading": "lazy" } }
+      },
+
+      {
+        "_id": "bl-00017",
+        "tag": "div",
+        "classes": ["s-bl-float", "s-bl-float3"],
+        "children": ["bl-00018"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "bl-00018",
+        "tag": "img",
+        "classes": ["s-bl-floatimg"],
+        "children": [],
+        "type": "Image",
+        "data": { "attr": { "src": "https://dummyimage.com/440x310/1a1a1d/333.png&text=Project+3", "alt": "", "loading": "lazy" } }
+      },
+
+      {
+        "_id": "bl-0001a",
+        "tag": "div",
+        "classes": ["s-bl-float", "s-bl-float4"],
+        "children": ["bl-0001b"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "bl-0001b",
+        "tag": "img",
+        "classes": ["s-bl-floatimg"],
+        "children": [],
+        "type": "Image",
+        "data": { "attr": { "src": "https://dummyimage.com/360x480/1a1a1d/333.png&text=Project+4", "alt": "", "loading": "lazy" } }
+      },
+
+      {
+        "_id": "bl-0001d",
+        "tag": "div",
+        "classes": ["s-bl-float", "s-bl-float5"],
+        "children": ["bl-0001e"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "bl-0001e",
+        "tag": "img",
+        "classes": ["s-bl-floatimg"],
+        "children": [],
+        "type": "Image",
+        "data": { "attr": { "src": "https://dummyimage.com/290x400/1a1a1d/333.png&text=Project+5", "alt": "", "loading": "lazy" } }
+      },
+
+      {
+        "_id": "bl-00050",
+        "tag": "div",
+        "classes": ["s-bl-inner"],
+        "children": ["bl-00051"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "bl-00051",
+        "tag": "div",
+        "classes": ["s-bl-textblock"],
+        "children": ["bl-00060"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "bl-00060",
+        "tag": "h2",
+        "classes": ["s-bl-headline"],
+        "children": ["bl-00061", "bl-00063", "bl-00065"],
+        "type": "Block",
+        "data": { "tag": "h2", "text": false }
+      },
+      {
+        "_id": "bl-00061",
+        "tag": "div",
+        "classes": ["s-bl-line"],
+        "children": ["bl-00062"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "bl-00062", "text": true, "v": "BOLD" },
+      {
+        "_id": "bl-00063",
+        "tag": "div",
+        "classes": ["s-bl-line"],
+        "children": ["bl-00064"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "bl-00064", "text": true, "v": "WITH" },
+      {
+        "_id": "bl-00065",
+        "tag": "div",
+        "classes": ["s-bl-lineaccent"],
+        "children": ["bl-00066"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "bl-00066", "text": true, "v": "PURPOSE" }
+    ],
+    "styles": [
+      {
+        "_id": "s-bl-section",
+        "fake": false, "type": "class", "name": "rd-bold", "namespace": "", "comb": "",
+        "styleLess": "position: relative; padding-top: 140px; padding-bottom: 140px; overflow: hidden; background-color: transparent; z-index: 2;",
+        "variants": { "medium": { "styleLess": "padding-top: 120px; padding-bottom: 120px;" }, "small": { "styleLess": "padding-top: 100px; padding-bottom: 100px;" }, "tiny": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-images",
+        "fake": false, "type": "class", "name": "rd-bold__images", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; pointer-events: none; z-index: 1;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-float",
+        "fake": false, "type": "class", "name": "rd-bold__float", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; overflow: hidden; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(0, 0.00%, 100.00%, 0.10); border-right-color: hsla(0, 0.00%, 100.00%, 0.10); border-bottom-color: hsla(0, 0.00%, 100.00%, 0.10); border-left-color: hsla(0, 0.00%, 100.00%, 0.10); background-color: hsla(240, 6.25%, 3.14%, 0.40); box-shadow: 0 20px 60px 0 hsla(0, 0.00%, 0.00%, 0.50);",
+        "variants": {},
+        "children": ["s-bl-float1", "s-bl-float2", "s-bl-float3", "s-bl-float4", "s-bl-float5"],
+        "selector": null
+      },
+      {
+        "_id": "s-bl-float1",
+        "fake": false, "type": "class", "name": "rd-bold__float--1", "namespace": "", "comb": "&",
+        "styleLess": "width: 200px; height: 270px; top: 10%; left: 5%;",
+        "variants": { "medium": { "styleLess": "width: 150px; height: 205px;" }, "small": { "styleLess": "width: 110px; height: 145px; top: 3%; left: 3%;" }, "tiny": { "styleLess": "width: 80px; height: 105px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-float2",
+        "fake": false, "type": "class", "name": "rd-bold__float--2", "namespace": "", "comb": "&",
+        "styleLess": "width: 170px; height: 220px; top: 6%; right: 7%;",
+        "variants": { "medium": { "styleLess": "width: 130px; height: 175px;" }, "small": { "styleLess": "width: 100px; height: 130px; top: 3%; right: 3%;" }, "tiny": { "styleLess": "width: 75px; height: 100px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-float3",
+        "fake": false, "type": "class", "name": "rd-bold__float--3", "namespace": "", "comb": "&",
+        "styleLess": "width: 220px; height: 155px; bottom: 14%; left: 9%;",
+        "variants": { "medium": { "styleLess": "width: 170px; height: 120px;" }, "small": { "styleLess": "width: 120px; height: 85px; bottom: 5%; left: 3%;" }, "tiny": { "styleLess": "width: 90px; height: 65px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-float4",
+        "fake": false, "type": "class", "name": "rd-bold__float--4", "namespace": "", "comb": "&",
+        "styleLess": "width: 180px; height: 240px; bottom: 10%; right: 5%;",
+        "variants": { "medium": { "styleLess": "width: 140px; height: 190px;" }, "small": { "styleLess": "width: 105px; height: 140px; bottom: 3%; right: 3%;" }, "tiny": { "styleLess": "width: 80px; height: 105px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-float5",
+        "fake": false, "type": "class", "name": "rd-bold__float--5", "namespace": "", "comb": "&",
+        "styleLess": "width: 145px; height: 200px; top: 38%; right: 21%;",
+        "variants": { "medium": { "styleLess": "display: none;" }, "small": { "styleLess": "width: 80px; height: 110px; top: 42%; right: 38%; display: block;" }, "tiny": { "styleLess": "display: none;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-floatimg",
+        "fake": false, "type": "class", "name": "rd-bold__float-img", "namespace": "", "comb": "",
+        "styleLess": "width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.55;",
+        "variants": { "small": { "styleLess": "opacity: 0.85;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-inner",
+        "fake": false, "type": "class", "name": "rd-bold__inner", "namespace": "", "comb": "",
+        "styleLess": "position: relative; max-width: 1400px; margin-left: auto; margin-right: auto; padding-left: 32px; padding-right: 32px; display: flex; align-items: center; justify-content: center; min-height: 400px; z-index: 3;",
+        "variants": { "small": { "styleLess": "padding-left: 20px; padding-right: 20px; min-height: 280px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-textblock",
+        "fake": false, "type": "class", "name": "rd-bold__text", "namespace": "", "comb": "",
+        "styleLess": "position: relative; z-index: 4; text-align: center;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-headline",
+        "fake": false, "type": "class", "name": "rd-bold__headline", "namespace": "", "comb": "",
+        "styleLess": "display: flex; flex-direction: column; align-items: center; margin-top: 0px; margin-bottom: 0px;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-line",
+        "fake": false, "type": "class", "name": "rd-bold__line", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 14vw; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: hsla(240, 14.29%, 96.47%, 1.00); display: block;",
+        "variants": { "small": { "styleLess": "font-size: 16vw; line-height: 0.92;" }, "tiny": { "styleLess": "font-size: 18vw;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-bl-lineaccent",
+        "fake": false, "type": "class", "name": "rd-bold__line-accent", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 14vw; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: hsla(48, 100.00%, 52.16%, 1.00); display: block;",
+        "variants": { "small": { "styleLess": "font-size: 16vw; line-height: 0.92;" }, "tiny": { "styleLess": "font-size: 18vw;" } },
+        "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

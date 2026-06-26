@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Home / 02 Marquee Banner</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+</style>
+</head>
+<body>
+
+<h1>02 — Marquee Banner</h1>
+<p class="desc">Nastro giallo con texture tessuto (2 repeating gradient crossati 45°/-45° per trama/ordito) ruotato -1.5° con testo scorrevole infinito. <strong style="color:#FFD60A">Struttura nativa Webflow</strong>: il track contiene 1 item template con 6 parole div + 6 img element come separatori (pittogramma nero). Dopo il paste duplica l'item 5 volte nel Designer (click destro → Duplicate) così il loop marquee ha 6 copie seamless. Animazione <code>rdHMqScroll</code> resta nel <code>home-global-embed</code>.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON nel Body della Home tra Hero e Services.</div>
+<div class="step"><strong>2.</strong> L'animazione di scroll infinito parte automaticamente dal CSS nel <code>home-global-embed</code>.</div>
+<div class="step"><strong>3.</strong> Il wrapper esterno <code>rd-h-marquee-wrap</code> clippa horizontal (<code>overflow-x: clip</code>) così la rotazione del banner interno non causa scroll orizzontale della pagina.</div>
+
+<div class="section">
+  <h3>Marquee Banner — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('mqJSON', this)">Copia Marquee</button>
+</div>
+
+<div class="note">
+  <strong>Struttura</strong>:
+  <ul>
+    <li><code>.rd-h-marquee-wrap</code> — outer wrapper <code>overflow-x: clip; overflow-y: visible</code> per clippare solo orizzontalmente (la rotazione può debordare top/bottom)</li>
+    <li><code>.rd-h-marquee</code> — banner giallo 110% larghezza, ruotato -1.5°, con box-shadow sotto</li>
+    <li><code>.rd-h-marquee__track</code> — flex container inline con animazione <code>rdHMqScroll 35s linear infinite</code> (translateX -16.666% = sposta di 1/6 per loop seamless con 6 item)</li>
+    <li><code>.rd-h-marquee__item</code> — 6 copie del testo con separatori ●</li>
+  </ul>
+
+  <br><strong>Come fare loop seamless</strong>:
+  <ul>
+    <li>Il track contiene 6 copie identiche del testo</li>
+    <li>L'animazione trasla di -16.666% = 1/6 della width totale</li>
+    <li>Quando arriva a 1/6, il ciclo ricomincia e sembra continuo perché ci sono 5 copie visibili dopo quella "completata"</li>
+  </ul>
+
+  <br><strong>Modifica del testo</strong>:
+  <ul>
+    <li>Il testo è inline ripetuto 6 volte nello stesso paste → se vuoi cambiarlo, modifica TUTTE e 6 le occorrenze</li>
+    <li>Default: <code>COMMERCIALS ● BRAND FILMS ● PHOTOGRAPHY ● MOTION ● EVENTS ● BRANDED CONTENT ●</code></li>
+  </ul>
+
+  <br><strong>Responsive</strong>:
+  <ul>
+    <li><strong>Desktop</strong>: font clamp 14-20px, padding 16px 0</li>
+    <li><strong>Mobile</strong> (≤768px): font 12px, padding 10px 0</li>
+  </ul>
+</div>
+
+<script>
+var mqJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "h2-wrap", "tag": "div", "classes": ["s-h2-wrap"], "children": ["h2-banner"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h2-banner", "tag": "div", "classes": ["s-h2-banner"], "children": ["h2-track"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h2-track", "tag": "div", "classes": ["s-h2-track"], "children": ["h2-item-1"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h2-item-1", "tag": "div", "classes": ["s-h2-item"], "children": [
+        "h2-w-1", "h2-sep-1",
+        "h2-w-2", "h2-sep-2",
+        "h2-w-3", "h2-sep-3",
+        "h2-w-4", "h2-sep-4",
+        "h2-w-5", "h2-sep-5",
+        "h2-w-6", "h2-sep-6"
+      ], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h2-w-1", "tag": "div", "classes": ["s-h2-word"], "children": ["h2-w-1-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h2-w-1-t", "text": true, "v": "COMMERCIALS" },
+      { "_id": "h2-sep-1", "tag": "img", "classes": ["s-h2-sep"], "children": [], "type": "Image", "data": { "attr": { "src": "https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png", "alt": "", "loading": "lazy" } } },
+
+      { "_id": "h2-w-2", "tag": "div", "classes": ["s-h2-word"], "children": ["h2-w-2-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h2-w-2-t", "text": true, "v": "BRAND FILMS" },
+      { "_id": "h2-sep-2", "tag": "img", "classes": ["s-h2-sep"], "children": [], "type": "Image", "data": { "attr": { "src": "https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png", "alt": "", "loading": "lazy" } } },
+
+      { "_id": "h2-w-3", "tag": "div", "classes": ["s-h2-word"], "children": ["h2-w-3-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h2-w-3-t", "text": true, "v": "PHOTOGRAPHY" },
+      { "_id": "h2-sep-3", "tag": "img", "classes": ["s-h2-sep"], "children": [], "type": "Image", "data": { "attr": { "src": "https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png", "alt": "", "loading": "lazy" } } },
+
+      { "_id": "h2-w-4", "tag": "div", "classes": ["s-h2-word"], "children": ["h2-w-4-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h2-w-4-t", "text": true, "v": "MOTION" },
+      { "_id": "h2-sep-4", "tag": "img", "classes": ["s-h2-sep"], "children": [], "type": "Image", "data": { "attr": { "src": "https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png", "alt": "", "loading": "lazy" } } },
+
+      { "_id": "h2-w-5", "tag": "div", "classes": ["s-h2-word"], "children": ["h2-w-5-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h2-w-5-t", "text": true, "v": "EVENTS" },
+      { "_id": "h2-sep-5", "tag": "img", "classes": ["s-h2-sep"], "children": [], "type": "Image", "data": { "attr": { "src": "https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png", "alt": "", "loading": "lazy" } } },
+
+      { "_id": "h2-w-6", "tag": "div", "classes": ["s-h2-word"], "children": ["h2-w-6-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "h2-w-6-t", "text": true, "v": "BRANDED CONTENT" },
+      { "_id": "h2-sep-6", "tag": "img", "classes": ["s-h2-sep"], "children": [], "type": "Image", "data": { "attr": { "src": "https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69df7c6bb436fb7dd548e10a_reactiveDots_pittogramma_NERO%400.5x.png", "alt": "", "loading": "lazy" } } }
+    ],
+    "styles": [
+      {
+        "_id": "s-h2-wrap",
+        "fake": false, "type": "class", "name": "rd-h-marquee-wrap", "namespace": "", "comb": "",
+        "styleLess": "position: relative; width: 100%; overflow-x: clip; overflow-y: visible; z-index: 2;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h2-banner",
+        "fake": false, "type": "class", "name": "rd-h-marquee", "namespace": "", "comb": "",
+        "styleLess": "position: relative; width: 110%; margin-left: -5%; white-space: nowrap; pointer-events: none; overflow: hidden; padding-top: 16px; padding-bottom: 16px; transform: rotate(-1.5deg); background-color: hsla(48, 100.00%, 52.16%, 1.00); background-image: repeating-linear-gradient(45deg, hsla(0, 0.00%, 0.00%, 0.055) 0px, hsla(0, 0.00%, 0.00%, 0.055) 1px, transparent 1px, transparent 3px), repeating-linear-gradient(-45deg, hsla(0, 0.00%, 100.00%, 0.07) 0px, hsla(0, 0.00%, 100.00%, 0.07) 1px, transparent 1px, transparent 3px); box-shadow: 0 8px 20px 0 hsla(0, 0.00%, 0.00%, 0.35), 0 2px 6px 0 hsla(0, 0.00%, 0.00%, 0.2), inset 0 1px 0 0 hsla(0, 0.00%, 100.00%, 0.2), inset 0 -1px 0 0 hsla(0, 0.00%, 0.00%, 0.15);",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h2-track",
+        "fake": false, "type": "class", "name": "rd-h-marquee__track", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; width: max-content; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.08em; color: hsla(240, 11.11%, 3.53%, 1.00); animation: rdHMqScroll 35s linear infinite;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h2-item",
+        "fake": false, "type": "class", "name": "rd-h-marquee__item", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; gap: 0.6em; padding-right: 0.6em;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h2-word",
+        "fake": false, "type": "class", "name": "rd-h-marquee__word", "namespace": "", "comb": "",
+        "styleLess": "display: inline-block;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-h2-sep",
+        "fake": false, "type": "class", "name": "rd-h-marquee__sep", "namespace": "", "comb": "",
+        "styleLess": "height: 10px; width: auto; display: inline-block; flex-shrink: 0;",
+        "variants": {}, "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

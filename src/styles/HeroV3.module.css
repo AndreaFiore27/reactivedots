@@ -1,0 +1,455 @@
+/* ════════════════════════════════════════
+   HERO V3 — Cinematic Fullscreen
+   Video bg full bleed + minimal centered text
+   Top bar + bottom bar with client logo marquee
+   ════════════════════════════════════════ */
+
+/* ─── INTRO — pure CSS timeline ───
+   0.0s  Logo fades in + slight scale up
+   1.6s  Logo zooms through (scale up + blur + fade) while overlay lightens
+   2.2s  Content cascade starts (overline → title → divider → tagline → CTA)
+   3.8s  Bottom bar fades in
+   ──────────────────────────────────── */
+/* The fullscreen entrance lives in Intro.jsx now — the hero only keeps
+   its staggered content reveal, gated to start when the intro clears. */
+
+@keyframes overlayLighten {
+  0% { background: rgba(8, 8, 9, 0.92); }
+  55% { background: rgba(8, 8, 9, 0.85); }
+  100% { background: rgba(8, 8, 9, 0.55); }
+}
+
+/* Content elements — staggered reveal, gated to start when the intro clears */
+.overline, .title, .divider, .tagline, .ctas {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: contentReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.overline   { animation-delay: 0.15s; }
+.title      { animation-delay: 0.30s; }
+.divider    { animation-delay: 0.45s; }
+.tagline    { animation-delay: 0.55s; }
+.ctas       { animation-delay: 0.70s; }
+
+@keyframes contentReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Bottom bar fades in just after the rest */
+.bottomBar {
+  opacity: 0;
+  animation: contentReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+
+/* While the fullscreen intro plays, hold the cascade paused. Intro.jsx
+   removes body.intro-playing on the last frame, so the stagger starts
+   exactly as the yellow lifts. (No intro / reduced-motion → animates at once.) */
+:global(body.intro-playing) .overline,
+:global(body.intro-playing) .title,
+:global(body.intro-playing) .divider,
+:global(body.intro-playing) .tagline,
+:global(body.intro-playing) .ctas,
+:global(body.intro-playing) .bottomBar {
+  animation-play-state: paused;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+/* ─── Fade wrapper — contiene video + gradients + vignette ─── */
+.fadeWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+}
+
+/* ─── VIDEO BG full bleed ─── */
+.videoBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.videoFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  min-width: 177.77vh;
+  min-height: 56.25vw;
+  transform: translate(-50%, -50%);
+  border: none;
+  pointer-events: none;
+}
+
+/* Gradients per leggibilità */
+/* Overlay scuro uniforme sopra il video per leggibilità testi */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 9, 0.92);
+  z-index: 1;
+  pointer-events: none;
+  animation: overlayLighten 2.8s cubic-bezier(0.33, 0, 0.2, 1) 0s forwards;
+}
+
+.gradientTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28%;
+  background: linear-gradient(180deg, rgba(8, 8, 9, 0.95) 0%, transparent 100%);
+  z-index: 1;
+}
+
+.gradientBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(0deg, rgba(8, 8, 9, 0.97) 0%, rgba(8, 8, 9, 0.6) 50%, transparent 100%);
+  z-index: 1;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(8, 8, 9, 0.55) 100%);
+  z-index: 1;
+}
+
+/* ─── TOP BAR (cinema interface) ─── */
+.topBar {
+  position: absolute;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 24px 0;
+}
+
+.topBarInner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.recDot {
+  width: 8px;
+  height: 8px;
+  background: #ff3344;
+  border-radius: 50%;
+  animation: recBlink 1.5s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(255, 51, 68, 0.6);
+}
+
+@keyframes recBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.year {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ─── CENTER content ─── */
+.center {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  padding: var(--container-padding);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.overline {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 32px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 9vw, 144px);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.85;
+  color: var(--white);
+  margin: 0 0 36px;
+  text-shadow: 0 8px 60px rgba(0, 0, 0, 0.8);
+}
+
+.titleAccent {
+  color: var(--giallo);
+}
+
+/* Hero logo — replaces the headline, inherits the cascade timing via .title */
+.heroLogo {
+  display: block;
+  width: clamp(300px, 60vw, 760px);
+  height: auto;
+  /* image equivalent of the headline's drop shadow */
+  filter: drop-shadow(0 8px 60px rgba(0, 0, 0, 0.8));
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 280px;
+  max-width: 70%;
+  margin-bottom: 32px;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+}
+
+.dividerDot {
+  width: 6px;
+  height: 6px;
+  background: var(--giallo);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(255, 214, 10, 0.6);
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 40px;
+  max-width: 580px;
+}
+
+.brDesktop {
+  display: inline;
+}
+
+.ctas {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ─── BOTTOM BAR (cinema interface + marquee) ─── */
+.bottomBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 24px 0 28px;
+}
+
+.bottomBarInner {
+  max-width: var(--container-width);
+  margin: 0 auto 20px;
+  padding: var(--container-padding);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scrollHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scrollLabel {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.scrollLine {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--giallo), transparent);
+  animation: scrollHintLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollHintLine {
+  0%, 100% { transform: scaleX(0.4); transform-origin: left; opacity: 0.4; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+
+.trustLabel {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ─── Logo marquee ─── */
+.trustMarquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.trustTrack {
+  display: flex;
+  gap: 64px;
+  align-items: center;
+  width: max-content;
+  animation: heroV3Scroll 45s linear infinite;
+}
+
+@keyframes heroV3Scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.trustLogo {
+  height: 28px;
+  width: auto;
+  filter: grayscale(1) brightness(1.8) contrast(0.8);
+  opacity: 0.45;
+  transition: filter 0.4s ease, opacity 0.4s ease;
+  flex-shrink: 0;
+}
+
+.trustLogo:hover {
+  filter: grayscale(0) brightness(1) contrast(1);
+  opacity: 1;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .title { font-size: clamp(48px, 10vw, 96px); }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    min-height: 100dvh;
+    height: 100svh;
+    height: 100dvh;
+  }
+  .bottomBar {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Riduco padding center per fare spazio al bottomBar */
+  .center {
+    padding-bottom: 140px;
+  }
+  .topBar {
+    top: var(--nav-height-compact);
+    padding: 14px 0;
+  }
+  .topBarInner {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .recIndicator { font-size: 10px; gap: 8px; letter-spacing: 0.2em; }
+  .year { font-size: 10px; letter-spacing: 0.2em; }
+  .center {
+    padding: 0 20px;
+    width: 100%;
+  }
+  .overline { font-size: 10px; margin-bottom: 20px; letter-spacing: 0.25em; }
+  .title {
+    font-size: clamp(42px, 13vw, 72px);
+    line-height: 0.88;
+    margin-bottom: 24px;
+  }
+  .divider { width: 200px; margin-bottom: 24px; }
+  .tagline {
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    padding: 0 8px;
+  }
+  .brDesktop { display: none; }
+  .ctas { width: 100%; flex-direction: column; gap: 12px; }
+  .ctas :global(.btn) { width: 100%; max-width: 320px; }
+
+  .bottomBar { padding: 16px 0 20px; }
+  .bottomBarInner {
+    margin-bottom: 14px;
+    padding: 0 20px;
+    gap: 12px;
+  }
+  .scrollHint { display: none; }
+  .trustLabel {
+    width: 100%;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 0.24em;
+  }
+  .trustTrack { gap: 40px; animation-duration: 35s; }
+  .trustLogo { height: 22px; }
+  .trustMarquee {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+}
+
+@media (max-width: 480px) {
+  .title { font-size: clamp(38px, 14vw, 60px); }
+  .overline { font-size: 9px; }
+  .trustLogo { height: 20px; }
+  .trustTrack { gap: 32px; }
+}

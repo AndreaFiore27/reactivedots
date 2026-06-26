@@ -16,21 +16,22 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 40px;
-  margin-bottom: 80px;
+  margin-bottom: 48px;
 }
 
 .headerTitle {
   flex: 1;
+  text-align: center;
 }
 
 .tag {
   font-family: var(--font-label);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--giallo);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   display: block;
 }
 
@@ -42,6 +43,12 @@
   text-transform: uppercase;
   letter-spacing: 0.01em;
   color: var(--bianco);
+}
+
+.sectionCta {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
 }
 
 .pulseDot {
@@ -230,21 +237,34 @@
   opacity: 1;
 }
 
-/* Responsive */
+/* Responsive — tablet */
 @media (max-width: 1200px) {
   .card, .featuredCard {
     grid-column: span 6;
   }
 }
 
+@media (max-width: 1024px) {
+  .card, .featuredCard {
+    grid-column: span 6;
+    padding: 32px;
+    min-height: 320px;
+  }
+
+  .number {
+    font-size: 140px;
+  }
+}
+
+/* Responsive — mobile */
 @media (max-width: 768px) {
   .header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 24px;
     margin-bottom: 48px;
   }
-  
+
   .subheading {
     max-width: 100%;
   }
@@ -257,15 +277,29 @@
   .card, .featuredCard {
     grid-column: span 1;
     padding: 32px;
-    min-height: 320px;
+    min-height: auto;
   }
 
   .heading {
-    font-size: 48px;
+    font-size: 36px;
   }
-  
+
   .number {
-    font-size: 140px;
+    font-size: 100px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card, .featuredCard {
+    padding: 24px;
+  }
+
+  .heading {
+    font-size: clamp(28px, 9vw, 40px);
   }
 }
 
@@ -845,10 +879,40 @@
   color: rgba(255, 255, 255, 0.5);
 }
 
+/* Modal tablet */
+@media (max-width: 1024px) {
+  .modalHero {
+    height: 55vh;
+  }
+
+  .modalHeroContent {
+    padding: 0 40px;
+    bottom: 40px;
+  }
+
+  .modalBody {
+    padding: 60px 40px 80px;
+    gap: 60px;
+  }
+
+  .modalRelatedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modalNum {
+    font-size: 36px;
+  }
+
+  .modalTitle {
+    font-size: clamp(28px, 5vw, 48px);
+  }
+}
+
 /* Modal mobile */
 @media (max-width: 768px) {
   .modalHero {
-    height: 50vh;
+    height: 45vh;
+    min-height: 280px;
   }
 
   .modalHeroContent {
@@ -894,6 +958,46 @@
   .modalClose {
     top: 16px;
     right: 16px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .modalNum {
+    font-size: 28px;
+  }
+
+  .modalPlayBtn {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalHero {
+    height: 40vh;
+    min-height: 240px;
+  }
+
+  .modalTitle {
+    font-size: 24px;
+  }
+
+  .modalWorkflow {
+    grid-template-columns: 1fr;
+  }
+
+  .modalGearGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modalSectionTitle {
+    font-size: 16px;
+  }
+
+  .modalFormInput,
+  .modalFormSelect,
+  .modalFormTextarea {
+    font-size: 16px; /* prevents iOS zoom */
   }
 }
 

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Foundation (Design System)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; }
+  .section p { color: #666; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .class-list { margin-top: 16px; }
+  .class-list code { display: inline-block; background: #1a1a1a; color: #FFD60A; padding: 4px 10px; border-radius: 4px; margin: 3px; font-size: 13px; }
+  .instructions { background: #1a1a1a; padding: 20px; border-radius: 8px; margin-top: 24px; }
+  .instructions ol { padding-left: 20px; }
+  .instructions li { margin-bottom: 8px; color: #ccc; }
+</style>
+</head>
+<body>
+
+<h1>Foundation — Design System REACTIVEDOTS</h1>
+<p class="desc">Incolla una sola volta in Webflow Designer per registrare tutte le classi globali. Dopo, cancella il div wrapper — le classi restano nel progetto.</p>
+
+<div class="section">
+  <h3>Classi che verranno create</h3>
+  <div class="class-list">
+    <code>rd-section</code>
+    <code>rd-container</code>
+    <code>rd-section__header</code>
+    <code>rd-tag</code>
+    <code>rd-heading-h2</code>
+    <code>rd-heading-h3</code>
+    <code>rd-subtitle</code>
+    <code>rd-body</code>
+    <code>rd-label</code>
+    <code>rd-btn</code>
+    <code>rd-btn--primary</code>
+    <code>rd-btn--secondary</code>
+  </div>
+</div>
+
+<div style="text-align: center; margin: 40px 0;">
+  <button class="copy-btn" onclick="copyJSON(this)">Copia Foundation</button>
+</div>
+
+<div class="instructions">
+  <ol>
+    <li><strong>Copia</strong> — clicca il bottone qui sopra</li>
+    <li><strong>Incolla in Webflow</strong> — nel canvas premi <kbd>Cmd+V</kbd></li>
+    <li><strong>Cancella il wrapper</strong> — seleziona il div e cancellalo. Le classi restano.</li>
+  </ol>
+</div>
+
+<script>
+var foundationJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "fd000001-0001-0001-0001-000000000001",
+        "tag": "div",
+        "classes": [],
+        "children": [
+          "fd000001-0001-0001-0001-000000000010",
+          "fd000001-0001-0001-0001-000000000020",
+          "fd000001-0001-0001-0001-000000000030",
+          "fd000001-0001-0001-0001-000000000040",
+          "fd000001-0001-0001-0001-000000000050",
+          "fd000001-0001-0001-0001-000000000060",
+          "fd000001-0001-0001-0001-000000000070",
+          "fd000001-0001-0001-0001-000000000080",
+          "fd000001-0001-0001-0001-000000000090",
+          "fd000001-0001-0001-0001-0000000000a0",
+          "fd000001-0001-0001-0001-0000000000b0"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000010",
+        "tag": "div",
+        "classes": ["s-rd-section"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000011"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000011",
+        "tag": "div",
+        "classes": ["s-rd-container"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000012"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000012",
+        "tag": "div",
+        "classes": ["s-rd-section-header"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000013"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000013",
+        "text": true,
+        "v": "Section Header"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000020",
+        "tag": "div",
+        "classes": ["s-rd-tag"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000021"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000021",
+        "text": true,
+        "v": "TAG GIALLO"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000030",
+        "tag": "h2",
+        "classes": ["s-rd-heading-h2"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000031"
+        ],
+        "type": "Heading",
+        "data": { "tag": "h2", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000031",
+        "text": true,
+        "v": "HEADING H2"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000040",
+        "tag": "h3",
+        "classes": ["s-rd-heading-h3"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000041"
+        ],
+        "type": "Heading",
+        "data": { "tag": "h3", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000041",
+        "text": true,
+        "v": "HEADING H3"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000050",
+        "tag": "div",
+        "classes": ["s-rd-subtitle"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000051"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000051",
+        "text": true,
+        "v": "Subtitle text"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000060",
+        "tag": "div",
+        "classes": ["s-rd-body"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000061"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000061",
+        "text": true,
+        "v": "Body text"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000070",
+        "tag": "div",
+        "classes": ["s-rd-label"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000071"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000071",
+        "text": true,
+        "v": "LABEL"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000080",
+        "tag": "div",
+        "classes": ["s-rd-btn"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000081"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000081",
+        "text": true,
+        "v": "BOTTONE BASE"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000090",
+        "tag": "div",
+        "classes": ["s-rd-btn", "s-rd-btn-primary"],
+        "children": [
+          "fd000001-0001-0001-0001-000000000091"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-000000000091",
+        "text": true,
+        "v": "BOTTONE PRIMARY"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-0000000000a0",
+        "tag": "div",
+        "classes": ["s-rd-btn", "s-rd-btn-secondary"],
+        "children": [
+          "fd000001-0001-0001-0001-0000000000a1"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-0000000000a1",
+        "text": true,
+        "v": "BOTTONE SECONDARY"
+      },
+      {
+        "_id": "fd000001-0001-0001-0001-0000000000b0",
+        "tag": "div",
+        "classes": [],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      }
+    ],
+    "styles": [
+      {
+        "_id": "s-rd-section",
+        "fake": false,
+        "type": "class",
+        "name": "rd-section",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "padding-top: 100px; padding-bottom: 100px; position: relative; overflow: hidden;",
+        "variants": {
+          "medium": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" },
+          "small": { "styleLess": "padding-top: 72px; padding-bottom: 72px;" }
+        },
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-container",
+        "fake": false,
+        "type": "class",
+        "name": "rd-container",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;",
+        "variants": {
+          "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" },
+          "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" }
+        },
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-section-header",
+        "fake": false,
+        "type": "class",
+        "name": "rd-section__header",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "text-align: center; margin-bottom: 48px;",
+        "variants": {},
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-tag",
+        "fake": false,
+        "type": "class",
+        "name": "rd-tag",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 20px; margin-top: 0px; display: block;",
+        "variants": {},
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-heading-h2",
+        "fake": false,
+        "type": "class",
+        "name": "rd-heading-h2",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;",
+        "variants": {
+          "small": { "styleLess": "font-size: 48px;" },
+          "tiny": { "styleLess": "font-size: 36px;" }
+        },
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-heading-h3",
+        "fake": false,
+        "type": "class",
+        "name": "rd-heading-h3",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-size: 24px; font-weight: 900; text-transform: uppercase; color: hsla(240, 14.29%, 96.47%, 1.00); line-height: 1; letter-spacing: 0.01em; margin-bottom: 16px; margin-top: 0px;",
+        "variants": {},
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-subtitle",
+        "fake": false,
+        "type": "class",
+        "name": "rd-subtitle",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: hsla(0, 0.00%, 100.00%, 0.40); max-width: 600px; margin-left: auto; margin-right: auto; margin-top: 20px; margin-bottom: 0px;",
+        "variants": {
+          "small": { "styleLess": "font-size: 15px;" }
+        },
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-body",
+        "fake": false,
+        "type": "class",
+        "name": "rd-body",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 300; line-height: 1.6; color: hsla(0, 0.00%, 100.00%, 0.40); margin-top: 0px; margin-bottom: 0px;",
+        "variants": {},
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-label",
+        "fake": false,
+        "type": "class",
+        "name": "rd-label",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: hsla(240, 1.95%, 56.08%, 1.00);",
+        "variants": {},
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-btn",
+        "fake": false,
+        "type": "class",
+        "name": "rd-btn",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; justify-content: center; padding-top: 14px; padding-bottom: 14px; padding-left: 28px; padding-right: 28px; font-family: 'Big Shoulders Display', sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none; cursor: pointer; white-space: nowrap;",
+        "variants": {
+          "small": { "styleLess": "padding-top: 16px; padding-bottom: 16px; font-size: 14px;" }
+        },
+        "children": ["s-rd-btn-primary", "s-rd-btn-secondary"],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-btn-primary",
+        "fake": false,
+        "type": "class",
+        "name": "rd-btn--primary",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "background-color: hsla(48, 100.00%, 52.16%, 1.00); color: hsla(240, 5.88%, 3.33%, 1.00); border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px;",
+        "variants": {
+          "main_hover": { "styleLess": "transform: translateY(-2px);" }
+        },
+        "children": [],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-btn-secondary",
+        "fake": false,
+        "type": "class",
+        "name": "rd-btn--secondary",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "background-color: transparent; color: hsla(240, 14.29%, 96.47%, 1.00); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(240, 2.56%, 23.53%, 1.00); border-right-color: hsla(240, 2.56%, 23.53%, 1.00); border-bottom-color: hsla(240, 2.56%, 23.53%, 1.00); border-left-color: hsla(240, 2.56%, 23.53%, 1.00);",
+        "variants": {
+          "main_hover": { "styleLess": "border-top-color: hsla(48, 100.00%, 52.16%, 1.00); border-right-color: hsla(48, 100.00%, 52.16%, 1.00); border-bottom-color: hsla(48, 100.00%, 52.16%, 1.00); border-left-color: hsla(48, 100.00%, 52.16%, 1.00); color: hsla(48, 100.00%, 52.16%, 1.00);" }
+        },
+        "children": [],
+        "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn) {
+  var data = JSON.stringify(foundationJSON);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

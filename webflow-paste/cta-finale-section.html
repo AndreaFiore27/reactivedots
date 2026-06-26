@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — CTA Finale</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; }
+  .section p { color: #666; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 160px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; resize: vertical; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<h1>CTA Finale</h1>
+<p class="desc">"HAI UN PROGETTO IN MENTE?" — Sezione chiusura con glow giallo, subtitle e bottone primario. Va prima del footer.</p>
+
+<div class="section">
+  <h3>Sezione completa</h3>
+  <p>Incolla nel canvas prima del footer.</p>
+  <button class="copy-btn" onclick="copyJSON(this)">Copia CTA Finale</button>
+</div>
+
+<div class="section">
+  <h3>Embed — Scroll reveal + Hover + Magnetic + Responsive</h3>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly style="height:380px"><style>
+/* Scroll reveal — children hidden by default */
+.rd-cta-finale__inner > * {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rd-cta-finale__inner > *:nth-child(1) { transition-delay: 0ms; }
+.rd-cta-finale__inner > *:nth-child(2) { transition-delay: 100ms; }
+.rd-cta-finale__inner > *:nth-child(3) { transition-delay: 200ms; }
+.rd-cta-finale__inner > *:nth-child(4) { transition-delay: 300ms; }
+
+.rd-cta-finale.is-revealed .rd-cta-finale__inner > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Button hover */
+.rd-cta-finale__btn {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.rd-cta-finale__btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(255,214,10,0.3);
+}
+
+@media (max-width: 767px) {
+  .rd-cta-finale__btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    var section = document.querySelector('.rd-cta-finale');
+    if (!section) return;
+
+    /* Scroll reveal */
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          section.classList.add('is-revealed');
+          observer.unobserve(section);
+        }
+      });
+    }, { threshold: 0.15 });
+    observer.observe(section);
+
+    /* Magnetic button (desktop only) */
+    var btn = section.querySelector('.rd-cta-finale__btn');
+    if (btn && window.innerWidth >= 768) {
+      var tX = 0, tY = 0, cX = 0, cY = 0, raf;
+      function animate() {
+        cX += (tX - cX) * 0.15;
+        cY += (tY - cY) * 0.15;
+        btn.style.transform = 'translate(' + cX + 'px,' + cY + 'px)';
+        raf = requestAnimationFrame(animate);
+      }
+      btn.addEventListener('mouseenter', function() { raf = requestAnimationFrame(animate); });
+      btn.addEventListener('mousemove', function(e) {
+        var r = btn.getBoundingClientRect();
+        tX = (e.clientX - r.left - r.width / 2) * 0.25;
+        tY = (e.clientY - r.top - r.height / 2) * 0.25;
+      });
+      btn.addEventListener('mouseleave', function() {
+        tX = 0; tY = 0;
+      });
+    }
+  }, 200);
+});
+</script></textarea>
+  </details>
+</div>
+
+<script>
+var ctaJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "ct-00000001-0001-0001-0001-000000000001",
+        "tag": "div",
+        "classes": ["s-ct-section"],
+        "children": ["ct-00000001-0001-0001-0001-000000000002", "ct-00000001-0001-0001-0001-000000000003"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ct-00000001-0001-0001-0001-000000000002",
+        "tag": "div",
+        "classes": ["s-ct-glow"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ct-00000001-0001-0001-0001-000000000003",
+        "tag": "div",
+        "classes": ["s-ct-inner"],
+        "children": [
+          "ct-00000001-0001-0001-0001-000000000010",
+          "ct-00000001-0001-0001-0001-000000000020",
+          "ct-00000001-0001-0001-0001-000000000030",
+          "ct-00000001-0001-0001-0001-000000000040"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ct-00000001-0001-0001-0001-000000000010",
+        "tag": "div",
+        "classes": ["s-rd-tag"],
+        "children": ["ct-00000001-0001-0001-0001-000000000011"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "ct-00000001-0001-0001-0001-000000000011", "text": true, "v": "FROM CONCEPT TO CONTENT" },
+      {
+        "_id": "ct-00000001-0001-0001-0001-000000000020",
+        "tag": "h2",
+        "classes": ["s-ct-heading"],
+        "children": ["ct-00000001-0001-0001-0001-000000000021"],
+        "type": "Heading",
+        "data": { "tag": "h2", "text": true }
+      },
+      { "_id": "ct-00000001-0001-0001-0001-000000000021", "text": true, "v": "HAI UN PROGETTO IN MENTE?" },
+      {
+        "_id": "ct-00000001-0001-0001-0001-000000000030",
+        "tag": "div",
+        "classes": ["s-ct-subtitle"],
+        "children": ["ct-00000001-0001-0001-0001-000000000031"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "ct-00000001-0001-0001-0001-000000000031", "text": true, "v": "Raccontaci la tua idea. Ti rispondiamo entro 48 ore con una proposta concreta \u2014 nessun impegno, solo una conversazione." },
+      {
+        "_id": "ct-00000001-0001-0001-0001-000000000040",
+        "tag": "a",
+        "classes": ["s-ct-btn"],
+        "children": ["ct-00000001-0001-0001-0001-000000000041"],
+        "type": "Link",
+        "data": { "link": { "url": "#contatti" }, "tag": "a", "text": true }
+      },
+      { "_id": "ct-00000001-0001-0001-0001-000000000041", "text": true, "v": "INIZIA UN PROGETTO \u2192" }
+    ],
+    "styles": [
+      {
+        "_id": "s-ct-section",
+        "fake": false, "type": "class", "name": "rd-cta-finale", "namespace": "", "comb": "",
+        "styleLess": "position: relative; padding-top: 120px; padding-bottom: 120px; background-color: hsla(240, 7.89%, 7.06%, 1.00); overflow: hidden; border-top-width: 1px; border-top-style: solid; border-top-color: hsla(240, 4.00%, 15.69%, 1.00); border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: hsla(240, 4.00%, 15.69%, 1.00);",
+        "variants": { "medium": { "styleLess": "padding-top: 100px; padding-bottom: 100px;" }, "small": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" }, "tiny": { "styleLess": "padding-top: 64px; padding-bottom: 64px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ct-glow",
+        "fake": false, "type": "class", "name": "rd-cta-finale__glow", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; left: 50%; top: 50%; width: 500px; height: 500px; transform: translate(-50%, -50%); background-image: radial-gradient(circle, hsla(48, 100.00%, 52.16%, 0.06) 0%, transparent 70%); pointer-events: none;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-ct-inner",
+        "fake": false, "type": "class", "name": "rd-cta-finale__inner", "namespace": "", "comb": "",
+        "styleLess": "position: relative; z-index: 1; max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px; display: flex; flex-direction: column; align-items: center; text-align: center;",
+        "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-rd-tag",
+        "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 20px; margin-top: 0px; display: block;",
+        "variants": {}, "children": [], "selector": null
+      },
+      {
+        "_id": "s-ct-heading",
+        "fake": false, "type": "class", "name": "rd-cta-finale__heading", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 24px;",
+        "variants": { "small": { "styleLess": "font-size: 48px;" }, "tiny": { "styleLess": "font-size: 36px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ct-subtitle",
+        "fake": false, "type": "class", "name": "rd-cta-finale__subtitle", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 17px; line-height: 1.7; color: hsla(0, 0.00%, 100.00%, 0.40); max-width: 480px; margin-bottom: 48px;",
+        "variants": { "small": { "styleLess": "font-size: 15px; margin-bottom: 36px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ct-btn",
+        "fake": false, "type": "class", "name": "rd-cta-finale__btn", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; padding-top: 18px; padding-bottom: 18px; padding-left: 48px; padding-right: 48px; background-color: hsla(48, 100.00%, 52.16%, 1.00); color: hsla(240, 5.88%, 3.33%, 1.00); font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; cursor: pointer;",
+        "variants": { "small": { "styleLess": "width: 100%; justify-content: center; padding-left: 32px; padding-right: 32px;" } },
+        "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn) {
+  var data = JSON.stringify(ctaJSON);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

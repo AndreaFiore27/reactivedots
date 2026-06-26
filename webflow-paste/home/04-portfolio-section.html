@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Home / 04 Portfolio Section</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  table td { padding: 8px 12px; border-bottom: 1px solid #333; }
+  table td:first-child { color: #FFD60A; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<h1>04 — Portfolio Selected Work</h1>
+<p class="desc">Grid 2 colonne dei progetti con card bindabile a CMS. Ogni card ha immagine di sfondo 16:9, tag + titolo bottom-left, Apple border glow on hover. In fondo bottone giallo "Tutti i progetti". <strong style="color:#FFD60A">Stili base (grid, aspect-ratio, overlay, typography, bottone) già impostati nel Designer</strong> — nel <code>home-global-embed</code> restano: Apple border rotante, hover lift + img zoom-out, responsive mobile, fix <code>.w-dyn-list/.w-dyn-items { display: contents }</code>.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON nel Body della Home dopo la sezione Services.</div>
+<div class="step"><strong>2.</strong> In Designer seleziona <code>rd-h-portfolio__grid</code> → tasto destro → <strong>Convert to Collection List</strong> → Source: <strong>Projects</strong> → Limit: <strong>6</strong> → Sort: <strong>Display Order (asc)</strong>.</div>
+<div class="step"><strong>3.</strong> La single card diventa il template. Binda i campi come in tabella.</div>
+<div class="step"><strong>4.</strong> Set link sulla card → Current Project.</div>
+<div class="step"><strong>5.</strong> Il bottone "Tutti i progetti →" porta alla pagina <code>/progetti</code> (già impostato).</div>
+
+<div class="section">
+  <h3>Portfolio Section — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('pfJSON', this)">Copia Portfolio</button>
+</div>
+
+<div class="note">
+  <strong>CMS Binding</strong>:
+  <table>
+    <tr><td>rd-h-portfolio__img</td><td>[Cover Image]</td><td>Get image from Cover Image</td></tr>
+    <tr><td>rd-h-portfolio__item-tag</td><td>[Category / Tag]</td><td>Get text from Category o Tag</td></tr>
+    <tr><td>rd-h-portfolio__item-title</td><td>[Name / Title]</td><td>Get text from Name</td></tr>
+    <tr><td>rd-h-portfolio__item (link)</td><td>[Current Project]</td><td>Settings → URL → Current Project</td></tr>
+  </table>
+
+  <br><strong>Collection List setup</strong>:
+  <ul>
+    <li><strong>Source</strong>: Projects (collection esistente)</li>
+    <li><strong>Limit</strong>: 6 items (i "selected work" principali della home)</li>
+    <li><strong>Sort</strong>: per Display Order ascendente, oppure per Date descending</li>
+    <li><strong>Filter</strong>: opzionale — es. "Featured = true" se hai un toggle nel CMS per marcare i progetti in homepage</li>
+  </ul>
+
+  <br><strong>Wrapper fix</strong>:
+  <ul>
+    <li>Il <code>home-global-embed</code> ha già la regola <code>display: contents</code> su <code>.rd-h-portfolio__grid > .w-dyn-list, .rd-h-portfolio__grid .w-dyn-items</code> → la Collection List si integra con la grid 2 colonne senza rompere il layout</li>
+  </ul>
+
+  <br><strong>Responsive</strong>:
+  <ul>
+    <li><strong>Desktop</strong>: 2 colonne, aspect-ratio 16:9</li>
+    <li><strong>Mobile</strong> (≤768px): 1 colonna, CTA full width</li>
+  </ul>
+
+  <br><strong>Hover effects</strong> (già nel home-global-embed):
+  <ul>
+    <li>Card lift <code>translateY(-6px)</code> + Apple border glow rotante</li>
+    <li>Immagine scale da 1.08 → 1.02 (zoom out) per dinamica</li>
+    <li>Overlay gradient bottom sempre visibile per leggibilità del titolo</li>
+  </ul>
+</div>
+
+<script>
+var pfJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "h4-sec", "tag": "section", "classes": ["s-rd-section"], "children": ["h4-inner"], "type": "Block", "data": { "attr": { "id": "works" }, "tag": "section", "text": false } },
+      { "_id": "h4-inner", "tag": "div", "classes": ["s-rd-container"], "children": ["h4-header", "h4-grid", "h4-cta-wrap"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h4-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["h4-tag", "h4-heading"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h4-tag", "tag": "p", "classes": ["s-rd-tag"], "children": ["h4-tag-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "h4-tag-t", "text": true, "v": "PORTFOLIO" },
+      { "_id": "h4-heading", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["h4-heading-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "h4-heading-t", "text": true, "v": "SELECTED WORK" },
+
+      { "_id": "h4-grid", "tag": "div", "classes": ["s-h4-grid"], "children": ["h4-item"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h4-item", "tag": "a", "classes": ["s-h4-item"], "children": ["h4-img", "h4-overlay", "h4-content"], "type": "Link", "data": { "link": { "url": "/progetti/slug-progetto" }, "tag": "a", "text": false } },
+      { "_id": "h4-img", "tag": "img", "classes": ["s-h4-img"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/800x450/1a1a1d/666.png&text=Project+Cover", "alt": "Project", "loading": "lazy" } } },
+      { "_id": "h4-overlay", "tag": "div", "classes": ["s-h4-overlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h4-content", "tag": "div", "classes": ["s-h4-content"], "children": ["h4-item-tag", "h4-item-title"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h4-item-tag", "tag": "span", "classes": ["s-h4-item-tag"], "children": ["h4-item-tag-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "h4-item-tag-t", "text": true, "v": "Campaign Film \u00b7 2024" },
+      { "_id": "h4-item-title", "tag": "h3", "classes": ["s-h4-item-title"], "children": ["h4-item-title-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "h4-item-title-t", "text": true, "v": "PROJECT NAME" },
+
+      { "_id": "h4-cta-wrap", "tag": "div", "classes": ["s-h4-cta-wrap"], "children": ["h4-cta"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h4-cta", "tag": "a", "classes": ["s-rd-btn", "s-rd-btn-primary"], "children": ["h4-cta-t"], "type": "Link", "data": { "link": { "url": "/progetti" }, "tag": "a", "text": true } },
+      { "_id": "h4-cta-t", "text": true, "v": "Tutti i progetti \u2192" }
+    ],
+    "styles": [
+      { "_id": "s-rd-section", "fake": false, "type": "class", "name": "rd-section", "namespace": "", "comb": "", "styleLess": "position: relative; padding: 120px 0; background-color: transparent;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-container", "fake": false, "type": "class", "name": "rd-container", "namespace": "", "comb": "", "styleLess": "position: relative; max-width: 1400px; margin: 0 auto; padding: 0 32px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-section-header", "fake": false, "type": "class", "name": "rd-section-header", "namespace": "", "comb": "", "styleLess": "text-align: center; margin-bottom: 64px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-tag", "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD60A; margin: 0 0 20px; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-heading-h2", "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 7vw, 96px); text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: #F5F5F7; margin: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h4-grid", "fake": false, "type": "class", "name": "rd-h-portfolio__grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h4-item", "fake": false, "type": "class", "name": "rd-h-portfolio__item", "namespace": "", "comb": "", "styleLess": "position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; isolation: isolate; text-decoration: none; background: #1a1a1d; border: 1px solid rgba(255,255,255,0.08); transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h4-img", "fake": false, "type": "class", "name": "rd-h-portfolio__img", "namespace": "", "comb": "", "styleLess": "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); z-index: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h4-overlay", "fake": false, "type": "class", "name": "rd-h-portfolio__overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, transparent 40%, rgba(8,8,9,0.4) 70%, rgba(8,8,9,0.92) 100%); z-index: 1; pointer-events: none;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h4-content", "fake": false, "type": "class", "name": "rd-h-portfolio__content", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 28px 32px; display: flex; flex-direction: column; gap: 8px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h4-item-tag", "fake": false, "type": "class", "name": "rd-h-portfolio__item-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #FFD60A; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h4-item-title", "fake": false, "type": "class", "name": "rd-h-portfolio__item-title", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(22px, 2.4vw, 34px); text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; color: #F5F5F7; margin: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h4-cta-wrap", "fake": false, "type": "class", "name": "rd-h-portfolio__cta-wrap", "namespace": "", "comb": "", "styleLess": "display: flex; justify-content: center; margin-top: 48px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-btn", "fake": false, "type": "class", "name": "rd-btn", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; font-family: 'Big Shoulders Display', sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1; border-radius: 8px; border: 1px solid transparent; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform 0.3s, background-color 0.3s, border-color 0.3s, color 0.3s;", "variants": {}, "children": ["s-rd-btn-primary"], "selector": null },
+      { "_id": "s-rd-btn-primary", "fake": false, "type": "class", "name": "rd-btn--primary", "namespace": "", "comb": "&", "styleLess": "background-color: #FFD60A; color: #080809; border-color: #FFD60A;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

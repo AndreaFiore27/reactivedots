@@ -1,0 +1,140 @@
+.section {
+  position: relative;
+  padding: var(--section-padding);
+  overflow: hidden;
+}
+
+.inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+.header {
+  margin-bottom: 64px;
+}
+
+.tag {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--giallo);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--font-size-h2);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--bianco);
+  line-height: 0.88;
+}
+
+.pulseDot {
+  color: var(--giallo);
+  font-size: 0.35em;
+  vertical-align: baseline;
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; text-shadow: 0 0 6px rgba(255, 229, 39, 0.3); }
+  50% { opacity: 0.4; text-shadow: 0 0 20px rgba(255, 229, 39, 0.8); }
+}
+
+/* Editorial list */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--graphite);
+  transition: border-color 0.3s ease;
+}
+
+.row:hover {
+  border-color: rgba(255, 214, 10, 0.2);
+}
+
+.left {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--giallo);
+  opacity: 0.1;
+  line-height: 1;
+  transition: opacity 0.3s ease;
+}
+
+.row:hover .num {
+  opacity: 0.3;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--bianco);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--bianco);
+  opacity: 0.4;
+  max-width: 400px;
+  text-align: right;
+  transition: opacity 0.3s ease;
+}
+
+.row:hover .desc {
+  opacity: 0.6;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .left {
+    gap: 12px;
+  }
+
+  .num {
+    font-size: 40px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .desc {
+    text-align: left;
+    max-width: 100%;
+  }
+}

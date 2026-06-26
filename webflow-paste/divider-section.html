@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Section Divider</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; color: #FFD60A; }
+  .section p { color: #aaa; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .preview { margin-top: 20px; padding: 40px 24px; background: #080809; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .demo-divider { width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.06) 20%, rgba(255,255,255,0.06) 80%, transparent); position: relative; }
+  .demo-divider::after { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 8px; height: 8px; background: #FFD60A; border-radius: 50%; box-shadow: 0 0 12px rgba(255,229,39,0.4); }
+  .step { background: #1a1a1a; padding: 16px 20px; border-left: 3px solid #FFD60A; margin-bottom: 12px; border-radius: 4px; }
+  .step strong { color: #FFD60A; }
+  kbd { background: #2a2a2a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Section Divider</h1>
+<p class="desc">Divisore orizzontale da usare tra le sezioni: linea sottile gradient con dot giallo centrale glow. Uguale a quello del sito React. Incolla tra qualsiasi due sezioni senza dover rifare struttura.</p>
+
+<div class="section">
+  <h3>Preview</h3>
+  <div class="preview">
+    <div class="demo-divider"></div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Come usarlo</h3>
+  <div class="step"><strong>1.</strong> Copia la struttura qui sotto</div>
+  <div class="step"><strong>2.</strong> Vai nel Designer Webflow → posizionati <strong>tra due sezioni</strong> dove vuoi il divisore</div>
+  <div class="step"><strong>3.</strong> Click sul canvas vuoto tra le due sezioni → <kbd>Cmd+V</kbd></div>
+  <div class="step"><strong>4.</strong> La classe <code>rd-divider</code> è self-contained: ha già tutto lo stile, nessun CSS aggiuntivo da incollare</div>
+  <div class="step"><strong>5.</strong> Puoi riutilizzarlo infinite volte, semplicemente ripetendo il paste</div>
+</div>
+
+<div class="section">
+  <h3>📋 Copia Divider</h3>
+  <button class="copy-btn" onclick="copyJSON(this)">Copia Section Divider</button>
+</div>
+
+<script>
+var dividerJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "div-0001",
+        "tag": "div",
+        "classes": ["s-rd-divider"],
+        "children": ["div-0002"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "div-0002",
+        "tag": "div",
+        "classes": ["s-rd-divider-dot"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      }
+    ],
+    "styles": [
+      {
+        "_id": "s-rd-divider",
+        "fake": false,
+        "type": "class",
+        "name": "rd-divider",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 100%; height: 1px; background-image: linear-gradient(to right, transparent, rgba(255,255,255,0.06) 20%, rgba(255,255,255,0.06) 80%, transparent); position: relative;",
+        "variants": {},
+        "children": ["s-rd-divider-dot"],
+        "selector": null
+      },
+      {
+        "_id": "s-rd-divider-dot",
+        "fake": false,
+        "type": "class",
+        "name": "rd-divider__dot",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 8px; height: 8px; background-color: hsla(48, 100.00%, 52.16%, 1.00); border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; box-shadow: 0 0 12px rgba(255, 229, 39, 0.4);",
+        "variants": {},
+        "children": [],
+        "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn) {
+  var data = JSON.stringify(dividerJSON);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

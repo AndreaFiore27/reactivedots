@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Projects Listing Page Embed</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .size { color: #FFD60A; font-size: 12px; font-family: monospace; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 500px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 11px; resize: vertical; margin-top: 12px; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; }
+</style>
+</head>
+<body>
+
+<h1>Projects Listing Page Embed</h1>
+<p class="desc">Specifico per la pagina <code>/progetti</code> (listing con filtri e ricerca). Incolla in <strong>Projects Page → Page Settings → Custom Code → Before &lt;/body&gt; tag</strong>.</p>
+
+<div class="section">
+  <h3>Projects Listing Embed <span class="size" id="size-label"></span></h3>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia</button>
+  <textarea class="code-area" id="embed-code" readonly><style>
+.rd-pp__back-link{transition:color .3s ease}
+.rd-pp__back-link:hover{color:#FFD60A}
+.rd-pp__toolbar{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.rd-pp__search-wrap{position:relative;flex:1;display:flex;align-items:center}
+.rd-pp__search-icon{position:absolute;left:18px;width:16px;height:16px;color:rgba(255,255,255,.4);pointer-events:none}
+.rd-pp__search-input{width:100%;font-family:'Barlow',sans-serif;font-weight:400;font-size:15px;color:#F5F5F7;background-color:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);padding:16px 200px 16px 48px;height:54px;outline:none;transition:border-color .3s ease,background-color .3s ease}
+.rd-pp__search-input::placeholder{color:rgba(255,255,255,.3)}
+.rd-pp__search-input:focus{border-color:rgba(255,214,10,.4);background-color:rgba(255,255,255,.05)}
+.rd-pp__toolbar-reset{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,214,10,.85);background-color:rgba(255,214,10,.06);border:1px solid rgba(255,214,10,.2);cursor:pointer;transition:all .25s ease;white-space:nowrap}
+.rd-pp__toolbar-reset:hover{background-color:#FFD60A;color:#080809;border-color:#FFD60A}
+.rd-pp__toolbar-reset-icon{font-size:11px;line-height:1}
+.rd-pp__filters-wrap{display:flex;justify-content:center;padding:28px 0;margin-bottom:16px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.rd-pp__filters{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;width:100%;max-width:100%}
+.rd-pp__filter-btn{position:relative;display:inline-flex;align-items:center;gap:8px;flex-shrink:1;min-width:0;font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);background-color:transparent;border:1px solid rgba(255,255,255,.1);padding:11px 14px;cursor:pointer;transition:all .3s ease;user-select:none;white-space:nowrap;margin:0}
+.rd-pp__filter-btn:hover{color:#F5F5F7;border-color:rgba(255,255,255,.3);background-color:rgba(255,255,255,.03)}
+.rd-pp__filter-btn:hover .rd-pp__filter-dot{background:#FFD60A;transform:scale(1.3)}
+.rd-pp__filter-cb{position:absolute;opacity:0;pointer-events:none;width:0;height:0;margin:0}
+.rd-pp__filter-dot{display:inline-block;width:6px;height:6px;background-color:rgba(255,255,255,.25);transition:all .3s ease;flex-shrink:0}
+.rd-pp__filter-btn--all.is-default{color:#FFD60A;border-color:#FFD60A;background-color:rgba(255,214,10,.08);box-shadow:0 0 0 1px rgba(255,214,10,.15),0 0 20px rgba(255,214,10,.08)}
+.rd-pp__filter-btn--all.is-default .rd-pp__filter-dot{background:#FFD60A;box-shadow:0 0 10px #FFD60A;transform:scale(1.2)}
+.rd-pp__filter-btn:has(input[type="checkbox"]:checked):not(.rd-pp__filter-btn--all),.rd-pp__filter-btn.is-active:not(.rd-pp__filter-btn--all){color:#FFD60A;border-color:#FFD60A;background-color:rgba(255,214,10,.08);box-shadow:0 0 0 1px rgba(255,214,10,.15),0 0 20px rgba(255,214,10,.08)}
+.rd-pp__filter-btn:has(input[type="checkbox"]:checked) .rd-pp__filter-dot,.rd-pp__filter-btn.is-active .rd-pp__filter-dot{background:#FFD60A;box-shadow:0 0 10px #FFD60A;transform:scale(1.2)}
+.rd-pp__filters-wrap.has-active .rd-pp__filter-btn--all.is-default{color:rgba(255,255,255,.55);background-color:transparent;border-color:rgba(255,255,255,.1);box-shadow:none}
+.rd-pp__filters-wrap.has-active .rd-pp__filter-btn--all.is-default .rd-pp__filter-dot{background:rgba(255,255,255,.25);box-shadow:none;transform:none}
+.rd-pp__grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rd-pp__grid > .w-dyn-list,.rd-pp__grid .w-dyn-items{display:contents}
+.rd-pp__card{transition:border-color .4s ease,box-shadow .4s ease,transform .4s ease}
+.rd-pp__card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#FFD60A;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1);z-index:3}
+.rd-pp__card:hover::before{transform:scaleX(1)}
+.rd-pp__card:hover{border-color:#FFD60A;transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.4),0 0 24px rgba(255,214,10,.05)}
+.rd-pp__card-img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.rd-pp__card:hover .rd-pp__card-img{transform:scale(1.06)}
+.rd-pp__empty{display:none}
+.rd-pp__empty.fs-cmsfilter_active,[fs-cmsfilter-element="empty"].fs-cmsfilter_active{display:block!important}
+@media(max-width:1024px){.rd-pp__search-input{padding-right:180px}.rd-pp__filters-wrap{padding:22px 0}.rd-pp__filters{flex-wrap:wrap;gap:6px}.rd-pp__filter-btn{padding:10px 14px;font-size:10px;letter-spacing:.15em}}
+@media(max-width:768px){.rd-pp__toolbar{flex-direction:column;gap:12px}.rd-pp__search-input{padding:16px 18px 16px 48px}.rd-pp__toolbar-reset{display:none}.rd-pp__filters-wrap{padding:20px 0}.rd-pp__filters{flex-wrap:wrap;gap:6px}.rd-pp__filter-btn{padding:9px 14px}.rd-pp__grid{grid-template-columns:1fr;gap:12px}}
+@media(max-width:480px){.rd-pp__filter-btn{padding:8px 12px;font-size:10px;letter-spacing:.12em}}
+</style></textarea>
+</div>
+
+<div class="note">
+  Solo CSS — i filtri sono gestiti da <code>fs-cmsfilter</code> (Finsweet Attributes) o Webflow CMS Filter nativo. Se usi Finsweet, non serve JS custom qui.
+</div>
+
+<script>
+function copyEmbed(btn){var ta=document.getElementById('embed-code'),o=btn.textContent;navigator.clipboard.writeText(ta.value).then(function(){btn.textContent='Copiato!';btn.classList.add('copied');setTimeout(function(){btn.textContent=o;btn.classList.remove('copied');},2000);});}
+document.addEventListener('DOMContentLoaded',function(){var ta=document.getElementById('embed-code'),l=document.getElementById('size-label');if(ta&&l)l.textContent='('+ta.value.length+' char)';});
+</script>
+</body>
+</html>

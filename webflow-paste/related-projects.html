@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Related projects slider (16:9 / 9:16)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 820px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; }
+  .section p { color: #666; margin: 0 0 16px; font-size: 14px; }
+  code { background: #26262A; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 480px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; resize: vertical; margin-top: 12px; }
+  .note { font-size: 13px; color: #888; border-left: 2px solid #FFD60A; padding-left: 14px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Related Projects — slider editorial</h1>
+<p class="desc">Card attiva 16:9 allineata al margine sinistro, card laterali 9:16 stackate a destra. Header con titolo + counter <code>01 / 03</code> + frecce ← →. Loop infinito senza scatti (tripla copia + reset silenzioso). Namespace <code>rd-related*</code>.</p>
+
+<div class="section">
+  <h3>1 · Struttura sezione</h3>
+  <p>3 card placeholder con immagini Picsum. Incollala nel canvas della pagina progetto, poi sostituisci immagini e testi.</p>
+  <button class="copy-btn" onclick="copyJSON(this)">Copia Related</button>
+
+  <p class="note"><strong>Setup CMS (Collection List) — passo passo:</strong></p>
+  <ol style="color:#888;font-size:13px;margin:0 0 14px 20px">
+    <li>Nel canvas, apri <code>.rd-related__track</code> ed <strong>elimina le 3 card statiche</strong> al suo interno.</li>
+    <li>Trascina dentro <code>.rd-related__track</code> una <strong>Collection List</strong> (la Collection List Wrapper, classe <code>.w-dyn-list</code>, viene inserita automaticamente con la sua Collection List e Collection Item annidati).</li>
+    <li>Collega la Collection List alla collezione "Progetti".</li>
+    <li>Dentro il <strong>Collection Item</strong>, trascina un <strong>Link Block</strong> e dagli classe <code>rd-related__card</code>. Bind il suo <em>href</em> al campo URL/slug del progetto (es. <code>/progetti/[slug]</code>).</li>
+    <li>Dentro il Link Block (<code>.rd-related__card</code>) aggiungi gli elementi figli, ognuno con la sua classe esatta:
+      <ul style="margin:6px 0 0 18px">
+        <li>Image → classe <code>rd-related__card-img</code> (bind al cover)</li>
+        <li>Div → classe <code>rd-related__card-overlay</code></li>
+        <li>Div → classe <code>rd-related__card-content</code>, e dentro:
+          <ul style="margin:4px 0 0 18px">
+            <li>Text Block → <code>rd-related__card-tag</code> (bind al campo categoria/tag)</li>
+            <li>Heading H4 → <code>rd-related__card-title-active</code> (bind al titolo)</li>
+            <li>Heading H4 → <code>rd-related__card-title-side</code> (bind allo stesso titolo)</li>
+            <li>Text Block → <code>rd-related__card-cta</code> con testo "Vedi progetto →"</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li><strong>Pubblica il sito.</strong> In Designer l'Embed non gira (vedi solo il layout statico): il slider parte solo sul sito pubblicato/preview.</li>
+  </ol>
+  <p class="note">Il JS rileva i wrapper di Webflow (<code>.w-dyn-list</code> / <code>.w-dyn-items</code> / <code>.w-dyn-item</code>), estrae tutte le <code>.rd-related__card</code> e le rende figlie dirette di <code>.rd-related__track</code>; il navigation legge l'href dal Link Block, da un attributo <code>data-href</code>, o da un <code>&lt;a&gt;</code> annidato — qualunque dei tre funziona.</p>
+</div>
+
+<div class="section">
+  <h3>2 · Embed — CSS + JS slider</h3>
+  <p>Stile della sezione + tutta la logica del slider (loop, dimensioni 16:9 ⇄ 9:16, transizioni, navigation). Webflow non gestisce nativamente la trasformazione dinamica delle larghezze e il loop con reset, quindi serve l'Embed. Incollalo in un blocco Embed dentro la sezione (o nel custom code di pagina).</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly><style>
+/* Animated angle for the rotating border glow on the active card */
+@property --rd-related-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* Stage height — fluid */
+.rd-related__stage { height: clamp(280px, 30vw, 500px); }
+
+/* Hide scrollbar artifacts (no scroll here, but safety) */
+.rd-related__track { will-change: transform; }
+
+/* Card image hover */
+.rd-related__card-img { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.rd-related__card.is-active .rd-related__card-img { transform: scale(1.02); }
+.rd-related__card.is-side:hover .rd-related__card-img { transform: scale(1.04); }
+
+/* Title / CTA visibility based on card state */
+.rd-related__card-title-active { display: none; }
+.rd-related__card-cta { display: none; }
+.rd-related__card.is-active .rd-related__card-title-active { display: block; }
+.rd-related__card.is-active .rd-related__card-cta { display: inline-flex; }
+.rd-related__card.is-active .rd-related__card-title-side { display: none; }
+
+/* Rotating border glow on the active card */
+.rd-related__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--rd-related-angle),
+    transparent 0deg, transparent 230deg,
+    rgba(255,214,10,0.18) 270deg,
+    rgba(255,214,10,0.9) 315deg,
+    rgba(255,214,10,0.4) 340deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.rd-related__card.is-active::after { opacity: 1; animation: rd-related-spin 2.5s linear infinite; }
+.rd-related__card:hover::after { opacity: 1; }
+@keyframes rd-related-spin { to { --rd-related-angle: 360deg; } }
+
+/* Arrow hover */
+.rd-related__btn { transition: border-color .3s ease, color .3s ease, background .3s ease; }
+.rd-related__btn:hover { border-color: #FFD60A; color: #FFD60A; background: rgba(255,214,10,0.08); }
+
+/* CTA hover on active card */
+.rd-related__card.is-active:hover .rd-related__card-cta {
+  transform: translateX(4px);
+  color: #F5F5F7;
+}
+.rd-related__card-cta { transition: transform .3s ease, color .3s ease; }
+</style>
+
+<script>
+(function(){
+  var GAP = 16;
+  var DUR = 900;
+  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+  function init(root){
+    var stage = root.querySelector('.rd-related__stage');
+    var track = root.querySelector('.rd-related__track');
+    if (!stage || !track) return;
+    var counterCur = root.querySelector('.rd-related__counter-cur');
+    var counterTot = root.querySelector('.rd-related__counter-tot');
+    var btns = root.querySelectorAll('.rd-related__btn');
+    var btnPrev = btns[0], btnNext = btns[1];
+
+    // Flatten any Webflow CMS wrappers (Collection List): lift all .rd-related__card
+    // out of .w-dyn-list / .w-dyn-items / .w-dyn-item and make them direct children of the track
+    var allCards = root.querySelectorAll('.rd-related__card');
+    for (var ci = 0; ci < allCards.length; ci++){
+      if (allCards[ci].parentElement !== track) track.appendChild(allCards[ci]);
+    }
+    // Remove now-empty CMS scaffolding inside the track so it doesn't take layout space
+    var leftovers = track.querySelectorAll('.w-dyn-list, .w-dyn-items, .w-dyn-item, .w-dyn-empty, .w-dyn-bind-empty');
+    for (var li = 0; li < leftovers.length; li++){
+      if (leftovers[li].parentElement === track) leftovers[li].remove();
+    }
+
+    var realCards = Array.prototype.slice.call(track.children);
+    var N = realCards.length;
+    if (!N) return;
+    if (counterTot) counterTot.textContent = ('0' + N).slice(-2);
+
+    // Triple-copy for seamless loop
+    for (var r = 0; r < 2; r++){
+      for (var i = 0; i < N; i++){
+        track.appendChild(realCards[i].cloneNode(true));
+      }
+    }
+    var cards = Array.prototype.slice.call(track.children);
+    var virtualIdx = N; // start of middle copy
+    var animEnabled = true;
+    var H = 0, activeW = 0, sideW = 0;
+
+    function recomputeDims(){
+      H = stage.clientHeight;
+      activeW = Math.round(H * 16 / 9);
+      sideW = Math.round(H * 9 / 16);
+    }
+
+    function realIndex(){
+      return ((virtualIdx % N) + N) % N;
+    }
+
+    function apply(){
+      var leftOfActive = virtualIdx * (sideW + GAP);
+      track.style.transition = animEnabled
+        ? 'transform ' + DUR + 'ms ' + EASE
+        : 'none';
+      track.style.transform = 'translateX(-' + leftOfActive + 'px)';
+
+      for (var i = 0; i < cards.length; i++){
+        var c = cards[i];
+        var isActive = i === virtualIdx;
+        var dist = Math.abs(i - virtualIdx);
+        var opacity = 1;
+        if (dist === 1) opacity = 0.75;
+        else if (dist === 2) opacity = 0.35;
+        else if (dist >= 3) opacity = 0;
+
+        c.style.transition = animEnabled
+          ? 'width ' + DUR + 'ms ' + EASE + ', opacity ' + DUR + 'ms ' + EASE
+          : 'none';
+        c.style.width = (isActive ? activeW : sideW) + 'px';
+        c.style.opacity = String(opacity);
+        c.style.pointerEvents = opacity > 0.3 ? 'auto' : 'none';
+
+        if (isActive){
+          c.classList.add('is-active');
+          c.classList.remove('is-side');
+        } else {
+          c.classList.add('is-side');
+          c.classList.remove('is-active');
+        }
+      }
+
+      if (counterCur) counterCur.textContent = ('0' + (realIndex() + 1)).slice(-2);
+    }
+
+    function checkBoundary(){
+      if (virtualIdx >= 2 * N){
+        setTimeout(function(){
+          animEnabled = false;
+          virtualIdx -= N;
+          apply();
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){ animEnabled = true; }); });
+        }, DUR + 30);
+      } else if (virtualIdx < N){
+        setTimeout(function(){
+          animEnabled = false;
+          virtualIdx += N;
+          apply();
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){ animEnabled = true; }); });
+        }, DUR + 30);
+      }
+    }
+
+    function next(){ virtualIdx++; apply(); checkBoundary(); }
+    function prev(){ virtualIdx--; apply(); checkBoundary(); }
+
+    if (btnPrev) btnPrev.addEventListener('click', prev);
+    if (btnNext) btnNext.addEventListener('click', next);
+
+    // Card click: active → navigate, side → make active
+    function resolveHref(card){
+      // 1) Link Block: the card itself is an <a> with href
+      if (card.tagName === 'A' && card.getAttribute('href')) return card.getAttribute('href');
+      // 2) Custom attribute on the card div
+      var dh = card.getAttribute('data-href');
+      if (dh) return dh;
+      // 3) Inner <a> tag (e.g. card wraps a Link element)
+      var inner = card.querySelector('a[href]');
+      if (inner) return inner.getAttribute('href');
+      return null;
+    }
+    for (var k = 0; k < cards.length; k++){
+      (function(idx){
+        cards[idx].addEventListener('click', function(ev){
+          if (idx === virtualIdx){
+            var href = resolveHref(cards[idx]);
+            if (href && href !== '#') {
+              ev.preventDefault();
+              window.location.href = href;
+            }
+          } else {
+            ev.preventDefault();
+            virtualIdx = idx;
+            apply();
+            checkBoundary();
+          }
+        });
+      })(k);
+    }
+
+    // Resize: recompute and reapply without animation
+    var resizeT;
+    window.addEventListener('resize', function(){
+      clearTimeout(resizeT);
+      resizeT = setTimeout(function(){
+        recomputeDims();
+        animEnabled = false;
+        apply();
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ animEnabled = true; }); });
+      }, 80);
+    });
+
+    recomputeDims();
+    // Initial layout without animation
+    animEnabled = false;
+    apply();
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ animEnabled = true; }); });
+  }
+
+  function boot(){
+    document.querySelectorAll('.rd-related').forEach(init);
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script></textarea>
+  </details>
+</div>
+
+<script>
+var relatedJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "r0-0001-0001-0001-0001-000000000001", "tag": "div", "classes": ["s-r-section"], "children": ["r0-0001-0001-0001-0001-000000000002","r0-0001-0001-0001-0001-000000000020"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "r0-0001-0001-0001-0001-000000000002", "tag": "div", "classes": ["s-r-header"], "children": ["r0-0001-0001-0001-0001-000000000003","r0-0001-0001-0001-0001-000000000005"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000003", "tag": "h3", "classes": ["s-r-title"], "children": ["r0-0001-0001-0001-0001-000000000004"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000004", "text": true, "v": "Progetti Correlati" },
+      { "_id": "r0-0001-0001-0001-0001-000000000005", "tag": "div", "classes": ["s-r-controls"], "children": ["r0-0001-0001-0001-0001-000000000006","r0-0001-0001-0001-0001-000000000014","r0-0001-0001-0001-0001-000000000016"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000006", "tag": "div", "classes": ["s-r-counter"], "children": ["r0-0001-0001-0001-0001-000000000007","r0-0001-0001-0001-0001-000000000009","r0-0001-0001-0001-0001-000000000011"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000007", "tag": "span", "classes": ["s-r-counter-cur"], "children": ["r0-0001-0001-0001-0001-000000000008"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000008", "text": true, "v": "01" },
+      { "_id": "r0-0001-0001-0001-0001-000000000009", "tag": "span", "classes": ["s-r-counter-sep"], "children": ["r0-0001-0001-0001-0001-000000000010"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000010", "text": true, "v": "/" },
+      { "_id": "r0-0001-0001-0001-0001-000000000011", "tag": "span", "classes": ["s-r-counter-tot"], "children": ["r0-0001-0001-0001-0001-000000000012"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000012", "text": true, "v": "03" },
+      { "_id": "r0-0001-0001-0001-0001-000000000014", "tag": "button", "classes": ["s-r-btn"], "children": ["r0-0001-0001-0001-0001-000000000015"], "type": "Block", "data": { "tag": "button", "text": true, "attr": { "type": "button", "aria-label": "Progetto precedente" } } },
+      { "_id": "r0-0001-0001-0001-0001-000000000015", "text": true, "v": "←" },
+      { "_id": "r0-0001-0001-0001-0001-000000000016", "tag": "button", "classes": ["s-r-btn"], "children": ["r0-0001-0001-0001-0001-000000000017"], "type": "Block", "data": { "tag": "button", "text": true, "attr": { "type": "button", "aria-label": "Progetto successivo" } } },
+      { "_id": "r0-0001-0001-0001-0001-000000000017", "text": true, "v": "→" },
+
+      { "_id": "r0-0001-0001-0001-0001-000000000020", "tag": "div", "classes": ["s-r-bleed"], "children": ["r0-0001-0001-0001-0001-000000000021"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000021", "tag": "div", "classes": ["s-r-stage"], "children": ["r0-0001-0001-0001-0001-000000000022","r0-0001-0001-0001-0001-000000000030"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000022", "tag": "div", "classes": ["s-r-fade-right"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "r0-0001-0001-0001-0001-000000000030", "tag": "div", "classes": ["s-r-track"], "children": ["r0-0001-0001-0001-0001-000000000040","r0-0001-0001-0001-0001-000000000050","r0-0001-0001-0001-0001-000000000060"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "r0-0001-0001-0001-0001-000000000040", "tag": "div", "classes": ["s-r-card"], "children": ["r0-0001-0001-0001-0001-000000000041","r0-0001-0001-0001-0001-000000000042","r0-0001-0001-0001-0001-000000000043"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-href": "#" } } },
+      { "_id": "r0-0001-0001-0001-0001-000000000041", "tag": "img", "classes": ["s-r-card-img"], "children": [], "type": "Image", "data": { "tag": "img", "attr": { "src": "https://picsum.photos/seed/related1/1600/900", "alt": "Progetto 1", "loading": "lazy" }, "img": {} } },
+      { "_id": "r0-0001-0001-0001-0001-000000000042", "tag": "div", "classes": ["s-r-card-overlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000043", "tag": "div", "classes": ["s-r-card-content"], "children": ["r0-0001-0001-0001-0001-000000000044","r0-0001-0001-0001-0001-000000000045","r0-0001-0001-0001-0001-000000000047","r0-0001-0001-0001-0001-000000000049"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000044", "tag": "span", "classes": ["s-r-card-tag"], "children": ["r0-0001-0001-0001-0001-0000000000441"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-0000000000441", "text": true, "v": "PARTNERSHIP" },
+      { "_id": "r0-0001-0001-0001-0001-000000000045", "tag": "h4", "classes": ["s-r-card-title-active"], "children": ["r0-0001-0001-0001-0001-000000000046"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000046", "text": true, "v": "TORINO FC" },
+      { "_id": "r0-0001-0001-0001-0001-000000000047", "tag": "h4", "classes": ["s-r-card-title-side"], "children": ["r0-0001-0001-0001-0001-000000000048"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000048", "text": true, "v": "TORINO FC" },
+      { "_id": "r0-0001-0001-0001-0001-000000000049", "tag": "span", "classes": ["s-r-card-cta"], "children": ["r0-0001-0001-0001-0001-0000000000491"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-0000000000491", "text": true, "v": "Vedi progetto →" },
+
+      { "_id": "r0-0001-0001-0001-0001-000000000050", "tag": "div", "classes": ["s-r-card"], "children": ["r0-0001-0001-0001-0001-000000000051","r0-0001-0001-0001-0001-000000000052","r0-0001-0001-0001-0001-000000000053"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-href": "#" } } },
+      { "_id": "r0-0001-0001-0001-0001-000000000051", "tag": "img", "classes": ["s-r-card-img"], "children": [], "type": "Image", "data": { "tag": "img", "attr": { "src": "https://picsum.photos/seed/related2/1600/900", "alt": "Progetto 2", "loading": "lazy" }, "img": {} } },
+      { "_id": "r0-0001-0001-0001-0001-000000000052", "tag": "div", "classes": ["s-r-card-overlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000053", "tag": "div", "classes": ["s-r-card-content"], "children": ["r0-0001-0001-0001-0001-000000000054","r0-0001-0001-0001-0001-000000000055","r0-0001-0001-0001-0001-000000000057","r0-0001-0001-0001-0001-000000000059"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000054", "tag": "span", "classes": ["s-r-card-tag"], "children": ["r0-0001-0001-0001-0001-0000000000541"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-0000000000541", "text": true, "v": "CAMPAIGN" },
+      { "_id": "r0-0001-0001-0001-0001-000000000055", "tag": "h4", "classes": ["s-r-card-title-active"], "children": ["r0-0001-0001-0001-0001-000000000056"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000056", "text": true, "v": "KAPPA FUTURFEST" },
+      { "_id": "r0-0001-0001-0001-0001-000000000057", "tag": "h4", "classes": ["s-r-card-title-side"], "children": ["r0-0001-0001-0001-0001-000000000058"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000058", "text": true, "v": "KAPPA FUTURFEST" },
+      { "_id": "r0-0001-0001-0001-0001-000000000059", "tag": "span", "classes": ["s-r-card-cta"], "children": ["r0-0001-0001-0001-0001-0000000000591"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-0000000000591", "text": true, "v": "Vedi progetto →" },
+
+      { "_id": "r0-0001-0001-0001-0001-000000000060", "tag": "div", "classes": ["s-r-card"], "children": ["r0-0001-0001-0001-0001-000000000061","r0-0001-0001-0001-0001-000000000062","r0-0001-0001-0001-0001-000000000063"], "type": "Block", "data": { "tag": "div", "text": false, "attr": { "data-href": "#" } } },
+      { "_id": "r0-0001-0001-0001-0001-000000000061", "tag": "img", "classes": ["s-r-card-img"], "children": [], "type": "Image", "data": { "tag": "img", "attr": { "src": "https://picsum.photos/seed/related3/1600/900", "alt": "Progetto 3", "loading": "lazy" }, "img": {} } },
+      { "_id": "r0-0001-0001-0001-0001-000000000062", "tag": "div", "classes": ["s-r-card-overlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000063", "tag": "div", "classes": ["s-r-card-content"], "children": ["r0-0001-0001-0001-0001-000000000064","r0-0001-0001-0001-0001-000000000065","r0-0001-0001-0001-0001-000000000067","r0-0001-0001-0001-0001-000000000069"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "r0-0001-0001-0001-0001-000000000064", "tag": "span", "classes": ["s-r-card-tag"], "children": ["r0-0001-0001-0001-0001-0000000000641"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-0000000000641", "text": true, "v": "BRANDED CONTENT" },
+      { "_id": "r0-0001-0001-0001-0001-000000000065", "tag": "h4", "classes": ["s-r-card-title-active"], "children": ["r0-0001-0001-0001-0001-000000000066"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000066", "text": true, "v": "CAFFÈ VERGNANO" },
+      { "_id": "r0-0001-0001-0001-0001-000000000067", "tag": "h4", "classes": ["s-r-card-title-side"], "children": ["r0-0001-0001-0001-0001-000000000068"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-000000000068", "text": true, "v": "CAFFÈ VERGNANO" },
+      { "_id": "r0-0001-0001-0001-0001-000000000069", "tag": "span", "classes": ["s-r-card-cta"], "children": ["r0-0001-0001-0001-0001-0000000000691"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "r0-0001-0001-0001-0001-0000000000691", "text": true, "v": "Vedi progetto →" }
+    ],
+    "styles": [
+      { "_id": "s-r-section", "fake": false, "type": "class", "name": "rd-related", "namespace": "", "comb": "",
+        "styleLess": "position: relative; display: flex; flex-direction: column; grid-row-gap: 28px; grid-column-gap: 28px; width: 100%;",
+        "variants": { "small": { "styleLess": "grid-row-gap: 20px; grid-column-gap: 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-r-header", "fake": false, "type": "class", "name": "rd-related__header", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; grid-column-gap: 24px; grid-row-gap: 16px;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-title", "fake": false, "type": "class", "name": "rd-related__title", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: 0.04em; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;",
+        "variants": { "small": { "styleLess": "font-size: 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-r-controls", "fake": false, "type": "class", "name": "rd-related__controls", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; grid-column-gap: 18px; grid-row-gap: 18px;",
+        "variants": { "small": { "styleLess": "grid-column-gap: 12px;" } }, "children": [], "selector": null },
+      { "_id": "s-r-counter", "fake": false, "type": "class", "name": "rd-related__counter", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: baseline; grid-column-gap: 6px; grid-row-gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(240, 1.95%, 56.08%, 1.00);",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-counter-cur", "fake": false, "type": "class", "name": "rd-related__counter-cur", "namespace": "", "comb": "",
+        "styleLess": "color: hsla(48, 100.00%, 52.16%, 1.00); font-weight: 700; font-size: 16px;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-counter-sep", "fake": false, "type": "class", "name": "rd-related__counter-sep", "namespace": "", "comb": "",
+        "styleLess": "opacity: 0.4;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-counter-tot", "fake": false, "type": "class", "name": "rd-related__counter-tot", "namespace": "", "comb": "",
+        "styleLess": "opacity: 0.6;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-btn", "fake": false, "type": "class", "name": "rd-related__btn", "namespace": "", "comb": "",
+        "styleLess": "width: 44px; height: 44px; border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background-color: hsla(0, 0.00%, 100.00%, 0.04); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(0, 0.00%, 100.00%, 0.12); border-right-color: hsla(0, 0.00%, 100.00%, 0.12); border-bottom-color: hsla(0, 0.00%, 100.00%, 0.12); border-left-color: hsla(0, 0.00%, 100.00%, 0.12); color: hsla(240, 14.29%, 96.47%, 1.00); font-size: 16px; cursor: pointer; padding-top: 0px; padding-bottom: 0px; padding-left: 0px; padding-right: 0px;",
+        "variants": { "small": { "styleLess": "width: 40px; height: 40px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-r-bleed", "fake": false, "type": "class", "name": "rd-related__bleed", "namespace": "", "comb": "",
+        "styleLess": "position: relative; margin-right: calc(50% - 50vw);",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-stage", "fake": false, "type": "class", "name": "rd-related__stage", "namespace": "", "comb": "",
+        "styleLess": "position: relative; width: 100%; overflow: hidden;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-fade-right", "fake": false, "type": "class", "name": "rd-related__fade-right", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; top: 0px; bottom: 0px; right: 0px; width: 18%; z-index: 4; pointer-events: none; background-image: linear-gradient(-90deg, hsla(240, 5.88%, 3.33%, 1.00) 0%, hsla(240, 5.88%, 3.33%, 0.85) 30%, hsla(240, 5.88%, 3.33%, 0.35) 70%, transparent 100%);",
+        "variants": { "small": { "styleLess": "width: 12%;" } }, "children": [], "selector": null },
+      { "_id": "s-r-track", "fake": false, "type": "class", "name": "rd-related__track", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; top: 0px; left: 0px; height: 100%; display: flex; align-items: center; grid-column-gap: 16px; grid-row-gap: 16px;",
+        "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-r-card", "fake": false, "type": "class", "name": "rd-related__card", "namespace": "", "comb": "",
+        "styleLess": "position: relative; flex-shrink: 0; height: 100%; overflow: hidden; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; background-color: hsla(240, 5.41%, 10.59%, 1.00); cursor: pointer; isolation: isolate; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-card-img", "fake": false, "type": "class", "name": "rd-related__card-img", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-card-overlay", "fake": false, "type": "class", "name": "rd-related__card-overlay", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; background-image: linear-gradient(to top, hsla(240, 5.88%, 3.33%, 0.92) 0%, hsla(240, 5.88%, 3.33%, 0.5) 40%, hsla(240, 5.88%, 3.33%, 0.1) 70%, transparent 100%); z-index: 1;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-card-content", "fake": false, "type": "class", "name": "rd-related__card-content", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; left: 28px; right: 28px; bottom: 28px; z-index: 2; color: hsla(240, 14.29%, 96.47%, 1.00); text-align: left;",
+        "variants": { "small": { "styleLess": "left: 20px; right: 20px; bottom: 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-r-card-tag", "fake": false, "type": "class", "name": "rd-related__card-tag", "namespace": "", "comb": "",
+        "styleLess": "display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 10px; opacity: 0.85;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-r-card-title-active", "fake": false, "type": "class", "name": "rd-related__card-title-active", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 38px; line-height: 0.9; letter-spacing: 0.01em; text-transform: uppercase; margin-top: 0px; margin-bottom: 18px; color: hsla(240, 14.29%, 96.47%, 1.00);",
+        "variants": { "medium": { "styleLess": "font-size: 32px;" }, "small": { "styleLess": "font-size: 26px;" } }, "children": [], "selector": null },
+      { "_id": "s-r-card-title-side", "fake": false, "type": "class", "name": "rd-related__card-title-side", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 20px; line-height: 0.9; letter-spacing: 0.01em; text-transform: uppercase; margin-top: 0px; margin-bottom: 0px; color: hsla(240, 14.29%, 96.47%, 1.00);",
+        "variants": { "small": { "styleLess": "font-size: 16px;" } }, "children": [], "selector": null },
+      { "_id": "s-r-card-cta", "fake": false, "type": "class", "name": "rd-related__card-cta", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; grid-column-gap: 8px; grid-row-gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00);",
+        "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn){
+  var data = JSON.stringify(relatedJSON);
+  var orig = btn.textContent;
+  var trig = document.createElement('div');
+  trig.setAttribute('contenteditable','true');
+  trig.style.position='fixed'; trig.style.left='-9999px'; trig.style.opacity='0';
+  document.body.appendChild(trig);
+  trig.focus();
+  trig.addEventListener('copy', function h(e){
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trig.removeEventListener('copy', h);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trig);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function(){ btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn){
+  var ta = document.getElementById('embed-code');
+  var orig = btn.textContent;
+  navigator.clipboard.writeText(ta.value).then(function(){
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

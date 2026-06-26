@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Services Section (CMS-ready)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; color: #FFD60A; }
+  .section p { color: #aaa; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 280px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; resize: vertical; margin-top: 12px; }
+  .step { background: #1a1a1a; padding: 16px 20px; border-left: 3px solid #FFD60A; margin-bottom: 12px; border-radius: 4px; color: #ccc; font-size: 14px; }
+  .step strong { color: #FFD60A; }
+  .warning { background: #2a1a1a; padding: 16px 20px; border-left: 3px solid #ff6b6b; margin-bottom: 12px; border-radius: 4px; color: #ffb3b3; font-size: 14px; }
+  .warning strong { color: #ff6b6b; }
+  .bindings { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  .bindings th { background: #1a1a1a; color: #FFD60A; text-align: left; padding: 10px 12px; border: 1px solid #333; }
+  .bindings td { padding: 10px 12px; border: 1px solid #2a2a2a; color: #ccc; }
+  .bindings code { background: #1a1a1a; color: #FFD60A; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+  kbd { background: #2a2a2a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Services Section — Home (CMS Collection List)</h1>
+<p class="desc">Sezione servizi della home page. Header centrato + grid di card collegate alla Collection <strong>Services</strong> del CMS (8 item). Ogni card è un Link al template page <code>/servizi/[slug]</code>. Dopo il paste, la grid va trasformata in Collection List Webflow legata alla collection Services.</p>
+
+<div class="section">
+  <h3>Workflow di setup</h3>
+  <div class="step"><strong>1.</strong> Webflow Designer → Home Page → trova la sezione Services attuale (quella vecchia con 6 card hardcoded) → cancellala</div>
+  <div class="step"><strong>2.</strong> Click <strong>"Copia Struttura"</strong> qui sotto → vai sul canvas Home dove era la vecchia sezione → <kbd>Cmd+V</kbd></div>
+  <div class="step"><strong>3.</strong> Webflow incolla la nuova struttura: header + grid con <strong>1 card placeholder</strong> dentro</div>
+  <div class="step"><strong>4.</strong> Nel Navigator trova <code>rd-services__grid</code> → tasto destro → <strong>"Add to Collection List"</strong> oppure trasformala manualmente:
+    <ul style="margin:8px 0 0 20px">
+      <li>Add element → <strong>Collection List</strong></li>
+      <li>Source: <strong>Services</strong></li>
+      <li>Sort: <strong>Display Order</strong> ascending</li>
+      <li>Limit: <strong>8</strong></li>
+      <li>Filter: <strong>Is Active = true</strong> (opzionale)</li>
+      <li>Sposta la card placeholder DENTRO il Collection Item</li>
+    </ul>
+  </div>
+  <div class="step"><strong>5.</strong> Bindings (vedi tabella sotto): collega <code>rd-heading-h3</code> a <strong>Name</strong>, <code>rd-body</code> a <strong>Short Description</strong>, e l'intera card (<code>rd-services__card</code>) trasformala in <strong>Link Block</strong> con URL = <strong>Current Service</strong></div>
+  <div class="step"><strong>6.</strong> Aggiungi un blocco <strong>Embed</strong> dentro la section (Step 2 sotto) per gli hover effects + responsive</div>
+  <div class="warning"><strong>⚠️ Nota:</strong> Webflow accetta che un Link Block contenga elementi con click target. Per fare un'intera card cliccabile, trasforma <code>rd-services__card</code> in un <strong>Link Block</strong>. Le classi CSS restano le stesse.</div>
+</div>
+
+<div class="section">
+  <h3>📋 Step 1 — Copia Struttura Section</h3>
+  <p>Contiene: section &gt; container &gt; header (tag + h2) + grid con 1 card placeholder.</p>
+  <button class="copy-btn" onclick="copyJSON(this)">Copia Services Section</button>
+</div>
+
+<div class="section">
+  <h3>⚡ Step 2 — Copia Embed (Hover effects + Responsive)</h3>
+  <p>Aggiungi un blocco Embed come ultimo figlio dentro la section <code>rd-section</code>.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly><style>
+.rd-services__card {
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+.rd-services__card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: #FFD60A;
+  transition: height 0.4s ease;
+  z-index: 1;
+}
+.rd-services__card:hover {
+  border-color: #FFD60A !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(255,214,10,0.03);
+  transform: translateY(-6px);
+}
+.rd-services__card:hover::before {
+  height: 3px;
+}
+.rd-services__card:hover .rd-heading-h3 {
+  color: #FFD60A;
+}
+.rd-services__card:hover .rd-services__link {
+  opacity: 1;
+}
+.rd-services__card:hover .rd-services__link-arrow {
+  transform: translateX(4px);
+}
+.rd-heading-h3 {
+  transition: color 0.3s ease;
+}
+.rd-services__link {
+  transition: opacity 0.3s ease;
+}
+.rd-services__link-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+/* Card height uniforme (fallback se il JSON non applica) */
+.rd-services__card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+.rd-services__card-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  height: 100% !important;
+}
+.rd-services__link {
+  margin-top: auto !important;
+}
+
+@media (max-width: 767px) {
+  .rd-services__grid {
+    grid-template-columns: 1fr !important;
+  }
+  .rd-services__card-inner {
+    padding: 32px 28px !important;
+  }
+}
+</style></textarea>
+  </details>
+</div>
+
+<div class="section">
+  <h3>🔗 Step 3 — Tabella Bindings CMS</h3>
+  <p>Solo 2 binding di testo + 1 link. Tutto il resto è statico.</p>
+  <table class="bindings">
+    <thead>
+      <tr><th>Elemento</th><th>Field CMS</th><th>Tipo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>rd-heading-h3</code> (titolo card)</td><td>Name</td><td>Get text from</td></tr>
+      <tr><td><code>rd-body</code> (descrizione card)</td><td>Short Description</td><td>Get text from</td></tr>
+      <tr><td><code>rd-services__card</code> (Link Block intero)</td><td>Current Service</td><td>Settings → URL → Current Service</td></tr>
+      <tr><td><code>rd-services__link</code> ("SCOPRI DI PIÙ →")</td><td>—</td><td>Statico, uguale per tutti</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h3>📐 Layout grid — 2 colonne × 4 righe</h3>
+  <p>Con 8 servizi, questa versione usa <strong>grid 2 colonne</strong> che crea un layout pulito <strong>2+2+2+2</strong> (card più larghe, verticalità equilibrata).</p>
+  <p><strong>Altezza uniforme garantita</strong>: tutte le card hanno <code>display: flex; flex-direction: column; height: 100%</code> e il link "SCOPRI DI PIÙ →" usa <code>margin-top: auto</code> per restare sempre ancorato in fondo, indipendentemente dalla lunghezza del testo della descrizione.</p>
+  <p style="margin-top:12px"><strong>Mobile (≤767px)</strong>: collassa a 1 colonna full-width.</p>
+</div>
+
+<script>
+var servicesJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "sv-pg", "tag": "div", "classes": ["s-rd-section"], "children": ["sv-cont"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "sv-cont", "tag": "div", "classes": ["s-rd-container"], "children": ["sv-header", "sv-grid"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "sv-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["sv-tag", "sv-h2"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "sv-tag", "tag": "div", "classes": ["s-rd-tag"], "children": ["sv-tag-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "sv-tag-t", "text": true, "v": "SERVIZI" },
+      { "_id": "sv-h2", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["sv-h2-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "sv-h2-t", "text": true, "v": "WHAT WE DO" },
+
+      { "_id": "sv-grid", "tag": "div", "classes": ["s-sv-grid"], "children": ["sv-card"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "sv-card", "tag": "a", "classes": ["s-sv-card"], "children": ["sv-card-inner"], "type": "Link", "data": { "link": { "url": "#" }, "tag": "a", "text": false } },
+      { "_id": "sv-card-inner", "tag": "div", "classes": ["s-sv-inner"], "children": ["sv-card-h3", "sv-card-body", "sv-card-link"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "sv-card-h3", "tag": "h3", "classes": ["s-rd-heading-h3"], "children": ["sv-card-h3-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "sv-card-h3-t", "text": true, "v": "[Bind: Name]" },
+      { "_id": "sv-card-body", "tag": "div", "classes": ["s-rd-body"], "children": ["sv-card-body-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "sv-card-body-t", "text": true, "v": "[Bind: Short Description]" },
+      { "_id": "sv-card-link", "tag": "div", "classes": ["s-sv-link"], "children": ["sv-card-link-t", "sv-card-link-arrow"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "sv-card-link-t", "text": true, "v": "SCOPRI DI PI\u00d9 " },
+      { "_id": "sv-card-link-arrow", "tag": "span", "classes": ["s-sv-link-arrow"], "children": ["sv-card-link-arrow-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "sv-card-link-arrow-t", "text": true, "v": "\u2192" }
+    ],
+    "styles": [
+      { "_id": "s-rd-section", "fake": false, "type": "class", "name": "rd-section", "namespace": "", "comb": "", "styleLess": "padding-top: 100px; padding-bottom: 100px; position: relative; overflow: hidden;", "variants": { "medium": { "styleLess": "padding-top: 80px; padding-bottom: 80px;" }, "small": { "styleLess": "padding-top: 72px; padding-bottom: 72px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-container", "fake": false, "type": "class", "name": "rd-container", "namespace": "", "comb": "", "styleLess": "max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-section-header", "fake": false, "type": "class", "name": "rd-section__header", "namespace": "", "comb": "", "styleLess": "text-align: center; margin-bottom: 48px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-tag", "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-bottom: 20px; margin-top: 0px; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-heading-h2", "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 72px; line-height: 0.88; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 48px;" }, "tiny": { "styleLess": "font-size: 36px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-heading-h3", "fake": false, "type": "class", "name": "rd-heading-h3", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-size: 24px; font-weight: 900; text-transform: uppercase; color: hsla(240, 14.29%, 96.47%, 1.00); line-height: 1; letter-spacing: 0.01em; margin-bottom: 16px; margin-top: 0px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-body", "fake": false, "type": "class", "name": "rd-body", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 300; line-height: 1.6; color: hsla(0, 0.00%, 100.00%, 0.40); margin-top: 0px; margin-bottom: 0px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-sv-grid", "fake": false, "type": "class", "name": "rd-services__grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 16px; grid-row-gap: 16px; align-items: stretch;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-sv-card", "fake": false, "type": "class", "name": "rd-services__card", "namespace": "", "comb": "", "styleLess": "background-color: hsla(0, 0.00%, 100.00%, 0.03); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(0, 0.00%, 100.00%, 0.08); border-right-color: hsla(0, 0.00%, 100.00%, 0.08); border-bottom-color: hsla(0, 0.00%, 100.00%, 0.08); border-left-color: hsla(0, 0.00%, 100.00%, 0.08); position: relative; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; height: 100%;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-sv-inner", "fake": false, "type": "class", "name": "rd-services__card-inner", "namespace": "", "comb": "", "styleLess": "padding-top: 40px; padding-bottom: 40px; padding-left: 40px; padding-right: 40px; display: flex; flex-direction: column; flex: 1 1 auto; height: 100%;", "variants": { "small": { "styleLess": "padding-top: 32px; padding-bottom: 32px; padding-left: 28px; padding-right: 28px;" } }, "children": [], "selector": null },
+      { "_id": "s-sv-link", "fake": false, "type": "class", "name": "rd-services__link", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: hsla(48, 100.00%, 52.16%, 1.00); margin-top: auto; padding-top: 32px; opacity: 0.5;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-sv-link-arrow", "fake": false, "type": "class", "name": "rd-services__link-arrow", "namespace": "", "comb": "", "styleLess": "display: inline-block;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn) {
+  var data = JSON.stringify(servicesJSON);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

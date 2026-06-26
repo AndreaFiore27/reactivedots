@@ -1,0 +1,246 @@
+/* ════════════════════════════════════════
+   HERO V1 — Editorial Split (60/40)
+   Left content + Right showreel video
+   ════════════════════════════════════════ */
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--nav-height) + 80px) 0 80px;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+  width: 100%;
+}
+
+/* ─── LEFT — content ─── */
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+.overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--giallo);
+  margin-bottom: 32px;
+  text-transform: uppercase;
+}
+
+.recDot {
+  width: 6px;
+  height: 6px;
+  background: var(--giallo);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: recPulse 2s ease-in-out infinite;
+}
+
+@keyframes recPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 214, 10, 0.25); }
+  50% { opacity: 0.85; box-shadow: 0 0 18px 6px rgba(255, 214, 10, 0.08); }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(56px, 6vw, 88px);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.86;
+  color: var(--white);
+  margin: 0 0 28px;
+}
+
+.titleAccent {
+  color: var(--giallo);
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 40px;
+  max-width: 520px;
+}
+
+.ctas {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 480px;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metaValue {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--white);
+}
+
+.metaLabel {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ─── RIGHT — video showreel ─── */
+.right {
+  position: relative;
+}
+
+.videoWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid var(--graphite);
+  background: var(--space);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 32px rgba(255, 214, 10, 0.05);
+}
+
+.videoFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border: none;
+  pointer-events: none;
+}
+
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, transparent 60%, rgba(8, 8, 9, 0.6) 100%);
+  pointer-events: none;
+}
+
+.videoLabel {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(8, 8, 9, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  z-index: 2;
+}
+
+.videoLabelDot {
+  width: 6px;
+  height: 6px;
+  background: #ff3344;
+  border-radius: 50%;
+  animation: recPulse 1.6s ease-in-out infinite;
+}
+
+/* ─── LOGO STRIP ─── */
+.logoStrip {
+  position: relative;
+  margin-top: 80px;
+  padding: 32px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 56px;
+  padding-right: 56px;
+}
+
+.logoLabel {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.logoTrack {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.logoImg {
+  height: 28px;
+  width: auto;
+  filter: grayscale(1) brightness(1.8) contrast(0.8);
+  opacity: 0.5;
+  transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+.logoImg:hover {
+  filter: grayscale(0) brightness(1) contrast(1);
+  opacity: 1;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr; gap: 56px; }
+  .right { max-width: 480px; margin: 0 auto; }
+}
+
+@media (max-width: 768px) {
+  .hero { padding: calc(var(--nav-height-compact) + 56px) 0 56px; }
+  .grid { gap: 40px; }
+  .meta { gap: 32px; padding-top: 28px; }
+  .metaValue { font-size: 28px; }
+  .logoStrip { flex-direction: column; gap: 24px; padding: 24px; margin-top: 56px; }
+}

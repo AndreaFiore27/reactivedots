@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Home / 03 Services Section</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  table td { padding: 8px 12px; border-bottom: 1px solid #333; }
+  table td:first-child { color: #FFD60A; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<h1>03 — Services Section</h1>
+<p class="desc">Grid servizi con header + card template bindabile a CMS. Responsive 3col → 2col → 1col con bottone "Vedi tutti i N servizi" su mobile che mostra solo le prime 4 card. <strong style="color:#FFD60A">Tutti gli stili base (glass card, typography, grid) arrivano già impostati nel Designer</strong> — nel <code>home-global-embed</code> restano solo: Apple border glow hover, responsive (tablet/mobile breakpoints), toggle JS show-more, fix <code>display: contents</code> per <code>.w-dyn-list/.w-dyn-items</code>.</p>
+
+<div class="step"><strong>1.</strong> Incolla il JSON nel Body della Home, dopo il Marquee.</div>
+<div class="step"><strong>2.</strong> In Designer, seleziona <code>rd-h-services__grid</code> → tasto destro → <strong>Convert to Collection List</strong> → Source: <strong>Services</strong>.</div>
+<div class="step"><strong>3.</strong> La single card all'interno della grid diventa il template. Binda i campi ai CMS fields (vedi tabella sotto).</div>
+<div class="step"><strong>4.</strong> Seleziona la card template → <strong>Set link</strong> → Current Service → slug.</div>
+<div class="step"><strong>5.</strong> Il bottone "Vedi tutti i N servizi" viene mostrato solo su mobile, gestito dal JS nel <code>home-global-embed</code>.</div>
+
+<div class="section">
+  <h3>Services Section — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('svcJSON', this)">Copia Services</button>
+</div>
+
+<div class="note">
+  <strong>CMS Binding</strong>:
+  <table>
+    <tr><td>rd-h-services__title</td><td>[Name]</td><td>Get text from Name</td></tr>
+    <tr><td>rd-h-services__desc</td><td>[Short Description]</td><td>Get text from Short Description</td></tr>
+    <tr><td>rd-h-services__card (link)</td><td>[Current Service]</td><td>Settings → URL → Current Service</td></tr>
+  </table>
+
+  <br><strong>Show more button (mobile)</strong>:
+  <ul>
+    <li>Il JS nel <code>home-global-embed</code> conta tutte le <code>.rd-h-services__card</code> (funziona con CMS: Webflow le rende tutte statiche al publish)</li>
+    <li>Su viewport ≤768px nasconde le card oltre la 4ª con classe <code>is-hidden</code></li>
+    <li>Click sul bottone toggle espande/richiude le restanti</li>
+    <li>Il testo del bottone si aggiorna auto: "Vedi tutti i N servizi ↓" / "Mostra meno ↑"</li>
+  </ul>
+
+  <br><strong>Collection List wrapper fix</strong>:
+  <ul>
+    <li>Webflow Collection List injetta wrapper <code>.w-dyn-list</code> e <code>.w-dyn-items</code> che spezzano il grid layout</li>
+    <li>Nel <code>home-global-embed</code> ho già incluso <code>display: contents</code> su questi wrapper così le card figlie restano direct children della grid</li>
+  </ul>
+
+  <br><strong>Responsive</strong>:
+  <ul>
+    <li><strong>Desktop</strong> (≥1024px): 3 colonne</li>
+    <li><strong>Tablet</strong> (≤1024px): 2 colonne</li>
+    <li><strong>Mobile</strong> (≤768px): 1 colonna + toggle "Vedi tutti"</li>
+  </ul>
+</div>
+
+<script>
+var svcJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "h3-sec", "tag": "section", "classes": ["s-rd-section"], "children": ["h3-inner"], "type": "Block", "data": { "attr": { "id": "servizi" }, "tag": "section", "text": false } },
+      { "_id": "h3-inner", "tag": "div", "classes": ["s-rd-container"], "children": ["h3-header", "h3-grid", "h3-toggle"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h3-header", "tag": "div", "classes": ["s-rd-section-header"], "children": ["h3-tag", "h3-heading"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h3-tag", "tag": "p", "classes": ["s-rd-tag"], "children": ["h3-tag-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "h3-tag-t", "text": true, "v": "SERVIZI" },
+      { "_id": "h3-heading", "tag": "h2", "classes": ["s-rd-heading-h2"], "children": ["h3-heading-t"], "type": "Heading", "data": { "tag": "h2", "text": true } },
+      { "_id": "h3-heading-t", "text": true, "v": "WHAT WE DO" },
+
+      { "_id": "h3-grid", "tag": "div", "classes": ["s-h3-grid"], "children": ["h3-card"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "h3-card", "tag": "a", "classes": ["s-rd-card"], "children": ["h3-card-inner"], "type": "Link", "data": { "link": { "url": "/servizi/nome-servizio" }, "tag": "a", "text": false } },
+      { "_id": "h3-card-inner", "tag": "div", "classes": ["s-rd-card-inner"], "children": ["h3-title", "h3-desc", "h3-link"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "h3-title", "tag": "h3", "classes": ["s-rd-card-title"], "children": ["h3-title-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "h3-title-t", "text": true, "v": "CAMPAIGN FILMS" },
+      { "_id": "h3-desc", "tag": "p", "classes": ["s-rd-card-desc"], "children": ["h3-desc-t"], "type": "Paragraph", "data": { "tag": "p", "text": true } },
+      { "_id": "h3-desc-t", "text": true, "v": "Spot e film di campagna per brand e agenzie. Dall'idea al delivery, qualit\u00e0 cinematografica con un solo interlocutore." },
+      { "_id": "h3-link", "tag": "span", "classes": ["s-rd-card-link"], "children": ["h3-link-t", "h3-link-arrow"], "type": "Block", "data": { "tag": "span", "text": false } },
+      { "_id": "h3-link-t", "text": true, "v": "SCOPRI DI PI\u00d9 " },
+      { "_id": "h3-link-arrow", "tag": "span", "classes": ["s-rd-card-link-arrow"], "children": ["h3-link-arrow-t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "h3-link-arrow-t", "text": true, "v": "\u2192" },
+
+      { "_id": "h3-toggle", "tag": "button", "classes": ["s-h3-toggle"], "children": ["h3-toggle-t"], "type": "Block", "data": { "attr": { "type": "button" }, "tag": "button", "text": true } },
+      { "_id": "h3-toggle-t", "text": true, "v": "Vedi tutti i servizi \u2193" }
+    ],
+    "styles": [
+      { "_id": "s-rd-section", "fake": false, "type": "class", "name": "rd-section", "namespace": "", "comb": "", "styleLess": "position: relative; padding: 120px 0; background-color: transparent;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-container", "fake": false, "type": "class", "name": "rd-container", "namespace": "", "comb": "", "styleLess": "position: relative; max-width: 1400px; margin: 0 auto; padding: 0 32px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-section-header", "fake": false, "type": "class", "name": "rd-section-header", "namespace": "", "comb": "", "styleLess": "text-align: center; margin-bottom: 64px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-tag", "fake": false, "type": "class", "name": "rd-tag", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD60A; margin: 0 0 20px; display: block;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-heading-h2", "fake": false, "type": "class", "name": "rd-heading-h2", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 7vw, 96px); text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; color: #F5F5F7; margin: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h3-grid", "fake": false, "type": "class", "name": "rd-h-services__grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-card", "fake": false, "type": "class", "name": "rd-card", "namespace": "", "comb": "", "styleLess": "position: relative; display: flex; flex-direction: column; background: rgba(255,255,255,0.06); backdrop-filter: blur(40px) saturate(1.3); -webkit-backdrop-filter: blur(40px) saturate(1.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 5px; overflow: hidden; isolation: isolate; text-decoration: none; cursor: pointer; transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-card-inner", "fake": false, "type": "class", "name": "rd-card__inner", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; flex: 1; padding: 36px 32px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-card-title", "fake": false, "type": "class", "name": "rd-card__title", "namespace": "", "comb": "", "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(22px, 2.2vw, 30px); text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; color: #F5F5F7; margin: 0 0 16px; transition: color 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-card-desc", "fake": false, "type": "class", "name": "rd-card__desc", "namespace": "", "comb": "", "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 14px; line-height: 1.6; color: rgba(245,245,247,0.4); margin: 0; flex: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-card-link", "fake": false, "type": "class", "name": "rd-card__link", "namespace": "", "comb": "", "styleLess": "display: inline-flex; align-items: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #FFD60A; margin-top: 24px; opacity: 0.5; transition: opacity 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-card-link-arrow", "fake": false, "type": "class", "name": "rd-card__link-arrow", "namespace": "", "comb": "", "styleLess": "display: inline-block; transition: transform 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-h3-toggle", "fake": false, "type": "class", "name": "rd-h-services__toggle", "namespace": "", "comb": "", "styleLess": "display: none; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 16px; padding: 16px 24px; background: rgba(255,214,10,0.06); border: 1px solid rgba(255,214,10,0.25); border-radius: 5px; color: #FFD60A; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

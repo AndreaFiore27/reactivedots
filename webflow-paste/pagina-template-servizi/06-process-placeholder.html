@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — Service Template / 06 Process Placeholder</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Service Template — 06 Process Placeholder</h1>
+<p class="desc">Slot vuoto per la Process section (stessa della home). Incolla qui il paste <code>06-process-section.html</code> dalla home.</p>
+
+<div class="step"><strong>1.</strong> Incolla questo JSON dopo Ideal.</div>
+<div class="step"><strong>2.</strong> Sostituisci <code>rd-s-process-slot</code> con il paste Process della home.</div>
+
+<div class="section">
+  <h3>Process Slot — incolla nel Body</h3>
+  <button class="copy-btn" onclick="copyJSON('procJSON', this)">Copia Slot</button>
+</div>
+
+<script>
+var procJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      { "_id": "s-s6-slot", "tag": "div", "classes": ["s-s6-slot"], "children": ["s-s6-t"], "type": "Block", "data": { "tag": "div", "text": true, "attr": { "id": "process" } } },
+      { "_id": "s-s6-t", "text": true, "v": "PROCESS \u2014 incolla qui dalla home" }
+    ],
+    "styles": [
+      { "_id": "s-s6-slot", "fake": false, "type": "class", "name": "rd-s-process-slot", "namespace": "", "comb": "", "styleLess": "min-height: 120px; border: 1px dashed rgba(255,214,10,0.3); display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,214,10,0.5); background-color: rgba(255,214,10,0.03); margin: 60px 32px;", "variants": { "small": { "styleLess": "margin: 40px 20px;" } }, "children": [], "selector": null }
+    ],
+    "assets": [], "ix1": [], "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": { "unlinkedSymbolCount": 0, "droppedLinks": 0, "dynBindRemovedCount": 0, "dynListBindRemovedCount": 0, "paginationRemovedCount": 0, "universalBindingsRemovedCount": 0 }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

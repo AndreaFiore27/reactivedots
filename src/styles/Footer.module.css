@@ -1,181 +1,423 @@
+/* ════════════════════════════════════
+   FOOTER — REACTIVEDOTS editorial
+   ════════════════════════════════════ */
+
 .footer {
   position: relative;
-  background-color: transparent;
-  padding: 80px 24px 0;
+  background-color: var(--void);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0 0 32px;
   overflow: hidden;
+  isolation: isolate;
 }
 
-.inner {
-  max-width: var(--container-width);
-  margin: 0 auto;
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255, 214, 10, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 20% 0%, rgba(255, 255, 255, 0.02) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
 }
 
-/* Top area: logo + columns */
-.top {
+/* ─── MARKER STRIP ─── */
+.markerLine {
   display: flex;
-  gap: 64px;
-  margin-bottom: 48px;
-}
-
-.brand {
-  flex: 0 0 280px;
-}
-
-.logo {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
-  color: var(--bianco);
-  margin-bottom: 12px;
-}
-
-.logoDot {
-  color: var(--giallo);
-  display: inline-block;
-  animation: dotPulse 2s ease-in-out infinite;
-}
-
-@keyframes dotPulse {
-  0%, 100% { opacity: 1; text-shadow: 0 0 6px rgba(255, 229, 39, 0.3); }
-  50% { opacity: 0.4; text-shadow: 0 0 20px rgba(255, 229, 39, 0.8); }
-}
-
-.brandSub {
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: 14px;
   color: rgba(255, 255, 255, 0.4);
 }
 
-/* Columns */
-.columns {
+.markerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--giallo);
+  box-shadow: 0 0 10px var(--giallo);
+}
+
+.markerText {
+  white-space: nowrap;
+}
+
+.inner {
+  position: relative;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+/* ─── SOCIAL ICONS (inside Contatti column) ─── */
+.socials {
   display: flex;
-  flex: 1;
-  gap: 48px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+}
+
+.socialBtn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.socialBtn:hover {
+  border-color: var(--giallo);
+  background: var(--giallo);
+  color: var(--nero);
+  transform: translateY(-2px);
+}
+
+/* ─── COLUMNS ─── */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 56px;
+  padding: 72px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .column {
-  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Divider verticale centrato nella gutter (gap 56px → -28px) */
+.colStudio::before,
+.colContacts::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.colServices {
+  grid-column: span 2;
+  align-self: stretch;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  width: 100%;
 }
 
 .columnTitle {
   font-family: var(--font-label);
   font-weight: 600;
   font-size: 11px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--bianco);
-  margin-bottom: 20px;
+  color: var(--white);
+  margin: 0 0 22px;
 }
 
 .columnLink {
   display: block;
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  padding: 4px 0;
-  transition: color var(--transition-fast);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 6px 0;
+  text-decoration: none;
+  transition: color 0.25s ease, padding-left 0.25s ease;
+  position: relative;
 }
 
 .columnLink:hover {
   color: var(--giallo);
 }
 
-.contactItem {
-  display: block;
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  padding: 4px 0;
-}
-
-/* Social */
-.social {
+/* ─── CONTACT LIST (labeled, editorial) ─── */
+.contactList {
   display: flex;
-  gap: 24px;
-  margin-bottom: 48px;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.socialLink {
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-decoration: none;
+}
+
+.contactLabel {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  transition: color 0.25s ease;
+}
+
+.contactValue {
   font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  letter-spacing: 0.05em;
-  transition: color var(--transition-fast);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.25s ease;
 }
 
-.socialLink:hover {
+.contactItem:hover .contactValue {
+  color: var(--white);
+}
+
+.contactItem:hover .contactLabel {
   color: var(--giallo);
 }
 
-/* Divider */
-.divider {
-  height: 1px;
-  background: rgba(255, 229, 39, 0.2);
-  margin-bottom: 24px;
-}
-
-/* Bottom */
-.bottom {
-  display: flex;
-  justify-content: space-between;
+/* ─── START A PROJECT — text link ─── */
+.contactLink {
+  display: inline-flex;
   align-items: center;
-  padding-bottom: 32px;
+  gap: 8px;
+  margin-top: 28px;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  text-decoration: none;
+  transition: gap 0.25s ease, color 0.25s ease;
 }
 
-.copyright {
+.contactLink span {
+  position: relative;
+}
+
+.contactLink span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: var(--giallo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contactLink:hover {
+  color: var(--giallo);
+  gap: 12px;
+}
+
+.contactLink:hover span::after {
+  transform: scaleX(1);
+}
+
+/* ─── BOTTOM — Simpol legal ─── */
+.bottom {
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bottomLegal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.4);
 }
 
-.legal {
-  display: flex;
-  gap: 24px;
+.legalCo {
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+}
+
+.legalSep {
+  color: rgba(255, 214, 10, 0.4);
+  font-weight: 300;
+}
+
+.legalLine {
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .legalLink {
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.3);
-  transition: color var(--transition-fast);
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: color 0.25s ease;
 }
 
 .legalLink:hover {
   color: var(--giallo);
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  .top {
-    flex-direction: column;
-    gap: 40px;
-  }
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.04);
+}
 
-  .brand {
-    flex: none;
-  }
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
 
+.bottomLink {
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.bottomLink:hover {
+  color: var(--giallo);
+}
+
+.bottomDot {
+  color: rgba(255, 255, 255, 0.2);
+  margin: 0 4px;
+}
+
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toTop:hover {
+  border-color: var(--giallo);
+  color: var(--giallo);
+  background: rgba(255, 214, 10, 0.04);
+}
+
+.toTopArrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.toTop:hover .toTopArrow {
+  transform: translateY(-3px);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
   .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+  }
+  .colServices {
+    grid-column: span 2;
+  }
+  .colStudio::before,
+  .colContacts::before {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .markerLine {
+    padding: 14px 18px;
+    gap: 10px;
+    font-size: 9px;
+  }
+  .columns {
+    padding: 56px 0 40px;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .colServices {
+    grid-column: span 1;
+  }
+  .wordmarkWrap {
+    padding: 40px 0 24px;
+  }
+  .bottomBar {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .columns {
+    grid-template-columns: 1fr;
     gap: 32px;
   }
-
-  .social {
-    flex-wrap: wrap;
-    gap: 16px;
+  .colServices .servicesGrid {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
+  .socials {
+    flex-wrap: wrap;
+  }
+  .socialBtn {
+    width: 40px;
+    height: 40px;
+  }
+  .bottomLegal {
+    font-size: 11px;
+    gap: 6px 10px;
+  }
+}
 
-  .bottom {
+@media (max-width: 400px) {
+  .legalSep {
+    display: none;
+  }
+  .bottomLegal {
     flex-direction: column;
-    gap: 12px;
-    text-align: center;
+    align-items: flex-start;
+    gap: 4px;
   }
 }

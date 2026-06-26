@@ -1,41 +1,64 @@
 import { useEffect, useRef } from 'react';
 import styles from '../styles/CustomCursor.module.css';
 
+const CURSOR_GIF = 'https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69ddfc7ff96d656c04b11f15_rd-dot-animation.gif';
+
 export default function CustomCursor() {
-  const cursorRef = useRef(null);
-  const pos = useRef({ x: 0, y: 0 });
-  const target = useRef({ x: 0, y: 0 });
+  const dotRef = useRef(null);
+  const ringRef = useRef(null);
 
   useEffect(() => {
-    // Don't run on mobile
-    if (window.innerWidth < 768) return;
+    if (window.innerWidth < 768 || 'ontouchstart' in window) return;
 
-    const handleMouseMove = (e) => {
-      target.current.x = e.clientX;
-      target.current.y = e.clientY;
-    };
-
-    const lerp = (start, end, factor) => start + (end - start) * factor;
-
+    let mx = window.innerWidth / 2;
+    let my = window.innerHeight / 2;
+    let dx = mx, dy = my, rx = mx, ry = my;
     let raf;
-    const animate = () => {
-      pos.current.x = lerp(pos.current.x, target.current.x, 0.15);
-      pos.current.y = lerp(pos.current.y, target.current.y, 0.15);
 
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate(${pos.current.x - 10}px, ${pos.current.y - 10}px)`;
-      }
-      raf = requestAnimationFrame(animate);
+    const onMove = (e) => {
+      mx = e.clientX;
+      my = e.clientY;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    raf = requestAnimationFrame(animate);
+    const loop = () => {
+      dx += (mx - dx) * 0.35;
+      dy += (my - dy) * 0.35;
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate(${dx}px,${dy}px) translate(-50%,-50%)`;
+      }
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    const hoverSel = 'a, button, input, select, textarea, label, [data-cursor-hover]';
+    const onOver = (e) => {
+      if (e.target.closest(hoverSel)) document.body.classList.add('rd-cursor-hover');
+    };
+    const onOut = (e) => {
+      if (e.target.closest(hoverSel)) document.body.classList.remove('rd-cursor-hover');
+    };
+
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseover', onOver);
+    document.addEventListener('mouseout', onOut);
+    raf = requestAnimationFrame(loop);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseover', onOver);
+      document.removeEventListener('mouseout', onOut);
       cancelAnimationFrame(raf);
     };
   }, []);
 
-  return <div ref={cursorRef} className={styles.cursor} />;
+  return (
+    <>
+      <div ref={ringRef} className={styles.ring} />
+      <img ref={dotRef} className={styles.dot} src={CURSOR_GIF} alt="" aria-hidden="true" />
+    </>
+  );
 }

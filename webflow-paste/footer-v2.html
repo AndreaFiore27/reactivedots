@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Footer v2 (Simpol legal)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 860px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; }
+  p.desc { color: #aaa; margin: 0 0 24px; line-height: 1.5; }
+  .section { margin-bottom: 24px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; font-size: 16px; }
+  .section p { color: #888; margin: 0 0 14px; font-size: 13px; line-height: 1.5; }
+  code { background: #26262A; padding: 2px 6px; border-radius: 4px; font-size: 12px; color: #FFD60A; }
+  .copy-btn { padding: 14px 28px; font-size: 14px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { font-size: 13px; color: #aaa; border-left: 2px solid #FFD60A; padding: 4px 0 4px 14px; margin-top: 14px; line-height: 1.5; }
+  ul { margin: 8px 0 0 18px; padding: 0; color: #888; font-size: 13px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<h1>Footer v2 — Editorial REACTIVEDOTS</h1>
+<p class="desc">
+  Footer ristrutturato: marker strip in alto con dot gialli, 3 colonne verticali (Servizi 9 voci, Studio 5 voci, Contatti con indirizzo Orbassano + telefono + email + CTA + 4 icone social), wordmark gigante REACTIVEDOTS in trasparenza, e bottom strip legale Simpol con P. IVA, CS e link Privacy/Cookie/Termini. Namespace <code>rd-foot*</code> (nuovo, non riusa il vecchio <code>rd-ftr*</code>). Nessun Embed richiesto: tutto inline, hover via variante Webflow <code>main_hover</code>.
+</p>
+
+<div class="section">
+  <h3>1. Footer completo</h3>
+  <p>Incolla nel canvas a fine pagina, in fondo al body. Se hai già il footer vecchio (classi <code>rd-ftr*</code>) eliminalo prima — Webflow non sovrascrive classi esistenti al paste.</p>
+  <button class="copy-btn" onclick="copyJSON(footerJSON, this)">Copia Footer v2</button>
+  <p class="note">
+    Cose da sistemare in Designer dopo il paste:
+    <ul>
+      <li>Indirizzo: <code>Via Tetti Valfrè 1, 10043 Orbassano, Torino</code> già scritto, modifica se ti serve</li>
+      <li>Telefono / email: link <code>tel:</code> e <code>mailto:</code> già impostati</li>
+      <li>Social (IG, LinkedIn, Vimeo, YouTube): cambia le URL ai veri account dal pannello Settings di ciascun link</li>
+      <li>Wordmark gigante: classe <code>rd-foot__wordmark</code> usa <code>-webkit-text-stroke</code> per il contorno sottile</li>
+    </ul>
+  </p>
+</div>
+
+<script>
+var footerJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      /* ROOT */
+      { "_id": "f4-001", "tag": "div", "classes": ["s-rd-foot"], "children": ["f4-002","f4-007"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      /* MARKER STRIP */
+      { "_id": "f4-002", "tag": "div", "classes": ["s-rd-foot-marker"], "children": ["f4-003","f4-004","f4-006"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-003", "tag": "div", "classes": ["s-rd-foot-marker-dot"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-004", "tag": "span", "classes": ["s-rd-foot-marker-text"], "children": ["f4-005"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-005", "text": true, "v": "EST. 2025 — TORINO, ITALIA" },
+      { "_id": "f4-006", "tag": "div", "classes": ["s-rd-foot-marker-dot"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      /* INNER CONTAINER */
+      { "_id": "f4-007", "tag": "div", "classes": ["s-rd-foot-inner"], "children": ["f4-008","f4-200","f4-300"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      /* COLUMNS WRAPPER */
+      { "_id": "f4-008", "tag": "div", "classes": ["s-rd-foot-columns"], "children": ["f4-010","f4-050","f4-100"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      /* COL — SERVIZI */
+      { "_id": "f4-010", "tag": "div", "classes": ["s-rd-foot-col"], "children": ["f4-011","f4-013","f4-015","f4-017","f4-019","f4-021","f4-023","f4-025","f4-027","f4-029"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-011", "tag": "h4", "classes": ["s-rd-foot-coltitle"], "children": ["f4-012"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "f4-012", "text": true, "v": "Servizi" },
+
+      { "_id": "f4-013", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-014"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-014", "text": true, "v": "Commercials & Campaign Films" },
+
+      { "_id": "f4-015", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-016"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-016", "text": true, "v": "Branded Content & Corporate" },
+
+      { "_id": "f4-017", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-018"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-018", "text": true, "v": "Photography & Photo Editing" },
+
+      { "_id": "f4-019", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-020"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-020", "text": true, "v": "AI-Augmented Production" },
+
+      { "_id": "f4-021", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-022"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-022", "text": true, "v": "Social Prod. & Content Systems" },
+
+      { "_id": "f4-023", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-024"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-024", "text": true, "v": "Graphic & Motion Graphic" },
+
+      { "_id": "f4-025", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-026"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-026", "text": true, "v": "Events & Live Production" },
+
+      { "_id": "f4-027", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-028"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-028", "text": true, "v": "Documentary & Long Form" },
+
+      { "_id": "f4-029", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-030"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-030", "text": true, "v": "Podcast & Audio Production" },
+
+      /* COL — STUDIO */
+      { "_id": "f4-050", "tag": "div", "classes": ["s-rd-foot-col"], "children": ["f4-051","f4-053","f4-055","f4-057","f4-059","f4-061"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-051", "tag": "h4", "classes": ["s-rd-foot-coltitle"], "children": ["f4-052"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "f4-052", "text": true, "v": "Studio" },
+
+      { "_id": "f4-053", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-054"], "type": "Link", "data": { "link": { "url": "#chi-siamo" }, "tag": "a", "text": true } },
+      { "_id": "f4-054", "text": true, "v": "Studio" },
+
+      { "_id": "f4-055", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-056"], "type": "Link", "data": { "link": { "url": "#servizi" }, "tag": "a", "text": true } },
+      { "_id": "f4-056", "text": true, "v": "Servizi" },
+
+      { "_id": "f4-057", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-058"], "type": "Link", "data": { "link": { "url": "#works" }, "tag": "a", "text": true } },
+      { "_id": "f4-058", "text": true, "v": "Lavori" },
+
+      { "_id": "f4-059", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-060"], "type": "Link", "data": { "link": { "url": "#processo" }, "tag": "a", "text": true } },
+      { "_id": "f4-060", "text": true, "v": "Processo" },
+
+      { "_id": "f4-061", "tag": "a", "classes": ["s-rd-foot-link"], "children": ["f4-062"], "type": "Link", "data": { "link": { "url": "#contatti" }, "tag": "a", "text": true } },
+      { "_id": "f4-062", "text": true, "v": "Contatti" },
+
+      /* COL — CONTATTI */
+      { "_id": "f4-100", "tag": "div", "classes": ["s-rd-foot-col","s-rd-foot-col-contact"], "children": ["f4-101","f4-103","f4-110","f4-120","f4-130","f4-140"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-101", "tag": "h4", "classes": ["s-rd-foot-coltitle"], "children": ["f4-102"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "f4-102", "text": true, "v": "Contatti" },
+
+      /* Address block */
+      { "_id": "f4-103", "tag": "a", "classes": ["s-rd-foot-contact"], "children": ["f4-104","f4-105"], "type": "Link", "data": { "link": { "url": "https://www.google.com/maps?q=Via+Tetti+Valfre+1+Orbassano+Torino", "target": "_blank" }, "tag": "a", "text": false } },
+      { "_id": "f4-104", "tag": "div", "classes": ["s-rd-foot-contact-icon"], "children": [], "type": "HtmlEmbed", "data": { "code": "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M20 10c0 7-8 13-8 13s-8-6-8-13a8 8 0 0 1 16 0Z'/><circle cx='12' cy='10' r='3'/></svg>" } },
+      { "_id": "f4-105", "tag": "div", "classes": ["s-rd-foot-contact-text"], "children": ["f4-106","f4-107","f4-108"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-106", "tag": "span", "classes": ["s-rd-foot-contact-line"], "children": ["f4-106t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-106t", "text": true, "v": "Via Tetti Valfrè 1" },
+      { "_id": "f4-107", "tag": "span", "classes": ["s-rd-foot-contact-line"], "children": ["f4-107t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-107t", "text": true, "v": "10043 Orbassano, Torino" },
+      { "_id": "f4-108", "tag": "span", "classes": ["s-rd-foot-contact-line"], "children": ["f4-108t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-108t", "text": true, "v": "Italia" },
+
+      /* Phone block */
+      { "_id": "f4-110", "tag": "a", "classes": ["s-rd-foot-contact"], "children": ["f4-111","f4-112"], "type": "Link", "data": { "link": { "url": "tel:+390110240725" }, "tag": "a", "text": false } },
+      { "_id": "f4-111", "tag": "div", "classes": ["s-rd-foot-contact-icon"], "children": [], "type": "HtmlEmbed", "data": { "code": "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/></svg>" } },
+      { "_id": "f4-112", "tag": "span", "classes": ["s-rd-foot-contact-text"], "children": ["f4-112t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-112t", "text": true, "v": "+39 011 0240725" },
+
+      /* Email block */
+      { "_id": "f4-120", "tag": "a", "classes": ["s-rd-foot-contact"], "children": ["f4-121","f4-122"], "type": "Link", "data": { "link": { "url": "mailto:hello@reactivedots.com" }, "tag": "a", "text": false } },
+      { "_id": "f4-121", "tag": "div", "classes": ["s-rd-foot-contact-icon"], "children": [], "type": "HtmlEmbed", "data": { "code": "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect width='20' height='16' x='2' y='4' rx='2'/><path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/></svg>" } },
+      { "_id": "f4-122", "tag": "span", "classes": ["s-rd-foot-contact-text"], "children": ["f4-122t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-122t", "text": true, "v": "hello@reactivedots.com" },
+
+      /* CTA Start a project */
+      { "_id": "f4-130", "tag": "a", "classes": ["s-rd-foot-cta"], "children": ["f4-131","f4-132"], "type": "Link", "data": { "link": { "url": "#contatti" }, "tag": "a", "text": false } },
+      { "_id": "f4-131", "tag": "span", "classes": [], "children": ["f4-131t"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-131t", "text": true, "v": "Start a project" },
+      { "_id": "f4-132", "tag": "div", "classes": ["s-rd-foot-cta-icon"], "children": [], "type": "HtmlEmbed", "data": { "code": "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 7h10v10'/><path d='M7 17 17 7'/></svg>" } },
+
+      /* Social row */
+      { "_id": "f4-140", "tag": "div", "classes": ["s-rd-foot-socials"], "children": ["f4-141","f4-143","f4-145","f4-147"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-141", "tag": "a", "classes": ["s-rd-foot-social"], "children": ["f4-142"], "type": "Link", "data": { "link": { "url": "https://instagram.com/reactivedots", "target": "_blank" }, "tag": "a", "text": false } },
+      { "_id": "f4-142", "tag": "div", "classes": [], "children": [], "type": "HtmlEmbed", "data": { "code": "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='5' ry='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.5' r='0.6' fill='currentColor' stroke='none'/></svg>" } },
+      { "_id": "f4-143", "tag": "a", "classes": ["s-rd-foot-social"], "children": ["f4-144"], "type": "Link", "data": { "link": { "url": "https://linkedin.com/company/reactivedots", "target": "_blank" }, "tag": "a", "text": false } },
+      { "_id": "f4-144", "tag": "div", "classes": [], "children": [], "type": "HtmlEmbed", "data": { "code": "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z'/><rect x='2' y='9' width='4' height='12'/><circle cx='4' cy='4' r='2'/></svg>" } },
+      { "_id": "f4-145", "tag": "a", "classes": ["s-rd-foot-social"], "children": ["f4-146"], "type": "Link", "data": { "link": { "url": "https://vimeo.com/reactivedots", "target": "_blank" }, "tag": "a", "text": false } },
+      { "_id": "f4-146", "tag": "div", "classes": [], "children": [], "type": "HtmlEmbed", "data": { "code": "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M22 7.5c-.1 2-1.5 4.7-4.2 8.1-2.8 3.6-5.2 5.4-7.2 5.4-1.2 0-2.2-1.1-3-3.4-.6-2-1.1-4-1.7-6-.6-2.3-1.3-3.4-2-3.4-.2 0-.7.3-1.6.8L2 7.2c1-.9 2-1.8 3-2.7 1.4-1.2 2.4-1.8 3.1-1.9 1.6-.2 2.6.9 3 3.4.4 2.7.7 4.3.9 5 .6 2 1.2 3 1.8 3 .5 0 1.3-.8 2.4-2.4 1.1-1.5 1.6-2.7 1.7-3.5.1-1.1-.4-1.7-1.4-1.7-.5 0-1 .1-1.5.3 1-3.4 3-5 5.9-5 2.1.1 3.1 1.6 3.1 4.3z'/></svg>" } },
+      { "_id": "f4-147", "tag": "a", "classes": ["s-rd-foot-social"], "children": ["f4-148"], "type": "Link", "data": { "link": { "url": "https://youtube.com/@reactivedots", "target": "_blank" }, "tag": "a", "text": false } },
+      { "_id": "f4-148", "tag": "div", "classes": [], "children": [], "type": "HtmlEmbed", "data": { "code": "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z'/><polygon points='9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02' fill='currentColor'/></svg>" } },
+
+      /* WORDMARK */
+      { "_id": "f4-200", "tag": "div", "classes": ["s-rd-foot-wordmark-wrap"], "children": ["f4-201"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-201", "tag": "div", "classes": ["s-rd-foot-wordmark"], "children": ["f4-202"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "f4-202", "text": true, "v": "REACTIVEDOTS" },
+
+      /* BOTTOM SECTION */
+      { "_id": "f4-300", "tag": "div", "classes": ["s-rd-foot-bottom"], "children": ["f4-301","f4-330"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      /* Legal strip Simpol */
+      { "_id": "f4-301", "tag": "div", "classes": ["s-rd-foot-legal"], "children": ["f4-302","f4-304","f4-306","f4-308","f4-310","f4-312","f4-314","f4-316","f4-318","f4-320","f4-322"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-302", "tag": "span", "classes": ["s-rd-foot-legal-co"], "children": ["f4-303"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-303", "text": true, "v": "© 2024 Simpol S.r.l." },
+      { "_id": "f4-304", "tag": "span", "classes": ["s-rd-foot-legal-sep"], "children": ["f4-305"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-305", "text": true, "v": "|" },
+      { "_id": "f4-306", "tag": "span", "classes": ["s-rd-foot-legal-line"], "children": ["f4-307"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-307", "text": true, "v": "Agenzia di Comunicazione · Torino, Italia" },
+      { "_id": "f4-308", "tag": "span", "classes": ["s-rd-foot-legal-sep"], "children": ["f4-309"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-309", "text": true, "v": "|" },
+      { "_id": "f4-310", "tag": "a", "classes": ["s-rd-foot-legal-link"], "children": ["f4-311"], "type": "Link", "data": { "link": { "url": "mailto:info@simpolagency.com" }, "tag": "a", "text": true } },
+      { "_id": "f4-311", "text": true, "v": "info@simpolagency.com" },
+      { "_id": "f4-312", "tag": "span", "classes": ["s-rd-foot-legal-sep"], "children": ["f4-313"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-313", "text": true, "v": "|" },
+      { "_id": "f4-314", "tag": "a", "classes": ["s-rd-foot-legal-link"], "children": ["f4-315"], "type": "Link", "data": { "link": { "url": "tel:+390110240725" }, "tag": "a", "text": true } },
+      { "_id": "f4-315", "text": true, "v": "+39 011 0240725" },
+      { "_id": "f4-316", "tag": "span", "classes": ["s-rd-foot-legal-sep"], "children": ["f4-317"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-317", "text": true, "v": "|" },
+      { "_id": "f4-318", "tag": "span", "classes": ["s-rd-foot-legal-line"], "children": ["f4-319"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-319", "text": true, "v": "P. IVA 12217550016" },
+      { "_id": "f4-320", "tag": "span", "classes": ["s-rd-foot-legal-sep"], "children": ["f4-321"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-321", "text": true, "v": "|" },
+      { "_id": "f4-322", "tag": "span", "classes": ["s-rd-foot-legal-line"], "children": ["f4-323"], "type": "Block", "data": { "tag": "span", "text": true } },
+      { "_id": "f4-323", "text": true, "v": "CS € 10.000" },
+
+      /* Bottom bar (privacy / cookie / termini + torna su) */
+      { "_id": "f4-330", "tag": "div", "classes": ["s-rd-foot-bottombar"], "children": ["f4-331","f4-340"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-331", "tag": "div", "classes": ["s-rd-foot-bottomlinks"], "children": ["f4-332","f4-334","f4-336"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "f4-332", "tag": "a", "classes": ["s-rd-foot-bottomlink"], "children": ["f4-333"], "type": "Link", "data": { "link": { "url": "#" }, "tag": "a", "text": true } },
+      { "_id": "f4-333", "text": true, "v": "Privacy Policy" },
+      { "_id": "f4-334", "tag": "a", "classes": ["s-rd-foot-bottomlink"], "children": ["f4-335"], "type": "Link", "data": { "link": { "url": "#" }, "tag": "a", "text": true } },
+      { "_id": "f4-335", "text": true, "v": "Cookie Policy" },
+      { "_id": "f4-336", "tag": "a", "classes": ["s-rd-foot-bottomlink"], "children": ["f4-337"], "type": "Link", "data": { "link": { "url": "#" }, "tag": "a", "text": true } },
+      { "_id": "f4-337", "text": true, "v": "Termini & Condizioni" },
+
+      { "_id": "f4-340", "tag": "a", "classes": ["s-rd-foot-totop"], "children": ["f4-341"], "type": "Link", "data": { "link": { "url": "#top" }, "tag": "a", "text": true } },
+      { "_id": "f4-341", "text": true, "v": "Torna su ↑" }
+    ],
+    "styles": [
+      { "_id": "s-rd-foot", "fake": false, "type": "class", "name": "rd-foot", "namespace": "", "comb": "",
+        "styleLess": "position: relative; background-color: hsla(240, 7.89%, 7.06%, 1.00); border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.06); padding-bottom: 32px;",
+        "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-rd-foot-marker", "fake": false, "type": "class", "name": "rd-foot__marker", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; justify-content: center; padding-top: 16px; padding-bottom: 16px; padding-left: 24px; padding-right: 24px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.06); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.4); grid-column-gap: 16px;",
+        "variants": { "small": { "styleLess": "padding-left: 18px; padding-right: 18px; grid-column-gap: 10px; font-size: 9px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-foot-marker-dot", "fake": false, "type": "class", "name": "rd-foot__marker-dot", "namespace": "", "comb": "",
+        "styleLess": "width: 6px; height: 6px; border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; background-color: hsla(48, 100%, 52%, 1); box-shadow: 0 0 10px hsla(48, 100%, 52%, 1); flex-shrink: 0;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-marker-text", "fake": false, "type": "class", "name": "rd-foot__marker-text", "namespace": "", "comb": "",
+        "styleLess": "white-space: nowrap;",
+        "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-rd-foot-inner", "fake": false, "type": "class", "name": "rd-foot__inner", "namespace": "", "comb": "",
+        "styleLess": "position: relative; max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;",
+        "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" }, "tiny": { "styleLess": "padding-left: 20px; padding-right: 20px;" } }, "children": [], "selector": null },
+
+      /* Columns */
+      { "_id": "s-rd-foot-columns", "fake": false, "type": "class", "name": "rd-foot__columns", "namespace": "", "comb": "",
+        "styleLess": "display: grid; grid-template-columns: 1.1fr 1fr 1.3fr; grid-column-gap: 56px; grid-row-gap: 40px; padding-top: 72px; padding-bottom: 56px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.06);",
+        "variants": { "medium": { "styleLess": "grid-template-columns: 1fr 1fr; grid-column-gap: 32px; grid-row-gap: 40px;" }, "tiny": { "styleLess": "grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 40px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-foot-col", "fake": false, "type": "class", "name": "rd-foot__col", "namespace": "", "comb": "",
+        "styleLess": "display: flex; flex-direction: column; align-items: flex-start;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-col-contact", "fake": false, "type": "class", "name": "rd-foot__col--contact", "namespace": "", "comb": "",
+        "styleLess": "",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-coltitle", "fake": false, "type": "class", "name": "rd-foot__col-title", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: hsla(0, 0%, 96%, 1); margin-top: 0px; margin-bottom: 22px;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-link", "fake": false, "type": "class", "name": "rd-foot__link", "namespace": "", "comb": "",
+        "styleLess": "display: block; font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.55); padding-top: 6px; padding-bottom: 6px; text-decoration: none; transition: color 250ms ease;",
+        "variants": { "main_hover": { "styleLess": "color: hsla(48, 100%, 52%, 1);" } }, "children": [], "selector": null },
+
+      /* Contact blocks */
+      { "_id": "s-rd-foot-contact", "fake": false, "type": "class", "name": "rd-foot__contact", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: flex-start; grid-column-gap: 10px; padding-top: 6px; padding-bottom: 6px; font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 250ms ease;",
+        "variants": { "main_hover": { "styleLess": "color: hsla(0, 0%, 96%, 1);" } }, "children": [], "selector": null },
+      { "_id": "s-rd-foot-contact-icon", "fake": false, "type": "class", "name": "rd-foot__contact-icon", "namespace": "", "comb": "",
+        "styleLess": "flex-shrink: 0; margin-top: 4px; color: rgba(255,255,255,0.35); transition: color 250ms ease; display: flex;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-contact-text", "fake": false, "type": "class", "name": "rd-foot__contact-text", "namespace": "", "comb": "",
+        "styleLess": "display: flex; flex-direction: column;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-contact-line", "fake": false, "type": "class", "name": "rd-foot__contact-line", "namespace": "", "comb": "",
+        "styleLess": "display: block;",
+        "variants": {}, "children": [], "selector": null },
+
+      /* CTA Start a project */
+      { "_id": "s-rd-foot-cta", "fake": false, "type": "class", "name": "rd-foot__cta", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; grid-column-gap: 8px; margin-top: 16px; padding-top: 11px; padding-bottom: 11px; padding-left: 18px; padding-right: 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: hsla(240, 7.89%, 7.06%, 1.00); background-color: hsla(48, 100%, 52%, 1); text-decoration: none; transition: transform 250ms ease, box-shadow 250ms ease;",
+        "variants": { "main_hover": { "styleLess": "transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,214,10,0.25);" } }, "children": [], "selector": null },
+      { "_id": "s-rd-foot-cta-icon", "fake": false, "type": "class", "name": "rd-foot__cta-icon", "namespace": "", "comb": "",
+        "styleLess": "display: flex;",
+        "variants": {}, "children": [], "selector": null },
+
+      /* Socials */
+      { "_id": "s-rd-foot-socials", "fake": false, "type": "class", "name": "rd-foot__socials", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; flex-wrap: wrap; grid-column-gap: 8px; grid-row-gap: 8px; margin-top: 24px; padding-top: 18px; border-top-width: 1px; border-top-style: dashed; border-top-color: rgba(255,255,255,0.06); width: 100%;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-social", "fake": false, "type": "class", "name": "rd-foot__social", "namespace": "", "comb": "",
+        "styleLess": "width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-width: 1px; border-style: solid; border-color: rgba(255,255,255,0.1); background-color: transparent; color: rgba(255,255,255,0.75); border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; text-decoration: none; transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);",
+        "variants": { "main_hover": { "styleLess": "border-color: hsla(48, 100%, 52%, 1); background-color: hsla(48, 100%, 52%, 1); color: hsla(240, 7.89%, 7.06%, 1.00); transform: translateY(-2px);" } }, "children": [], "selector": null },
+
+      /* Wordmark */
+      { "_id": "s-rd-foot-wordmark-wrap", "fake": false, "type": "class", "name": "rd-foot__wordmark-wrap", "namespace": "", "comb": "",
+        "styleLess": "position: relative; padding-top: 64px; padding-bottom: 32px; overflow: hidden; pointer-events: none;",
+        "variants": { "small": { "styleLess": "padding-top: 40px; padding-bottom: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-foot-wordmark", "fake": false, "type": "class", "name": "rd-foot__wordmark", "namespace": "", "comb": "",
+        "styleLess": "display: block; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 18vw; line-height: 0.8; letter-spacing: -0.02em; color: rgba(255,255,255,0.03); text-align: center; white-space: nowrap; user-select: none; -webkit-text-stroke-width: 1px; -webkit-text-stroke-color: rgba(255,255,255,0.06);",
+        "variants": { "medium": { "styleLess": "font-size: 22vw;" }, "small": { "styleLess": "font-size: 22vw;" }, "tiny": { "styleLess": "font-size: 24vw;" } }, "children": [], "selector": null },
+
+      /* Bottom — Simpol legal */
+      { "_id": "s-rd-foot-bottom", "fake": false, "type": "class", "name": "rd-foot__bottom", "namespace": "", "comb": "",
+        "styleLess": "padding-top: 32px; border-top-width: 1px; border-top-style: solid; border-top-color: rgba(255,255,255,0.06); display: flex; flex-direction: column; grid-row-gap: 18px;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-legal", "fake": false, "type": "class", "name": "rd-foot__legal", "namespace": "", "comb": "",
+        "styleLess": "display: flex; flex-wrap: wrap; align-items: center; grid-column-gap: 12px; grid-row-gap: 8px; font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.4);",
+        "variants": { "small": { "styleLess": "font-size: 11px; grid-column-gap: 10px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-foot-legal-co", "fake": false, "type": "class", "name": "rd-foot__legal-co", "namespace": "", "comb": "",
+        "styleLess": "color: rgba(255,255,255,0.65); font-weight: 500;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-legal-sep", "fake": false, "type": "class", "name": "rd-foot__legal-sep", "namespace": "", "comb": "",
+        "styleLess": "color: rgba(255,214,10,0.4); font-weight: 300;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-legal-line", "fake": false, "type": "class", "name": "rd-foot__legal-line", "namespace": "", "comb": "",
+        "styleLess": "color: rgba(255,255,255,0.4);",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-legal-link", "fake": false, "type": "class", "name": "rd-foot__legal-link", "namespace": "", "comb": "",
+        "styleLess": "color: rgba(255,255,255,0.55); text-decoration: none; transition: color 250ms ease;",
+        "variants": { "main_hover": { "styleLess": "color: hsla(48, 100%, 52%, 1);" } }, "children": [], "selector": null },
+
+      /* Bottom bar (privacy / torna su) */
+      { "_id": "s-rd-foot-bottombar", "fake": false, "type": "class", "name": "rd-foot__bottombar", "namespace": "", "comb": "",
+        "styleLess": "display: flex; justify-content: space-between; align-items: center; grid-column-gap: 24px; padding-top: 14px; border-top-width: 1px; border-top-style: dashed; border-top-color: rgba(255,255,255,0.04);",
+        "variants": { "small": { "styleLess": "flex-direction: column; align-items: flex-start; grid-row-gap: 14px;" } }, "children": [], "selector": null },
+      { "_id": "s-rd-foot-bottomlinks", "fake": false, "type": "class", "name": "rd-foot__bottomlinks", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; flex-wrap: wrap; grid-column-gap: 18px; grid-row-gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;",
+        "variants": {}, "children": [], "selector": null },
+      { "_id": "s-rd-foot-bottomlink", "fake": false, "type": "class", "name": "rd-foot__bottomlink", "namespace": "", "comb": "",
+        "styleLess": "color: rgba(255,255,255,0.45); text-decoration: none; transition: color 250ms ease;",
+        "variants": { "main_hover": { "styleLess": "color: hsla(48, 100%, 52%, 1);" } }, "children": [], "selector": null },
+      { "_id": "s-rd-foot-totop", "fake": false, "type": "class", "name": "rd-foot__totop", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; grid-column-gap: 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: hsla(0, 0%, 96%, 1); text-decoration: none; padding-top: 10px; padding-bottom: 10px; padding-left: 18px; padding-right: 18px; border-width: 1px; border-style: solid; border-color: rgba(255,255,255,0.12); transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);",
+        "variants": { "main_hover": { "styleLess": "border-color: hsla(48, 100%, 52%, 1); color: hsla(48, 100%, 52%, 1); background-color: rgba(255,214,10,0.04);" } }, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(data, btn) {
+  var payload = JSON.stringify(data);
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', payload);
+    e.clipboardData.setData('text/plain', payload);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  var originalText = btn.textContent;
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function () { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

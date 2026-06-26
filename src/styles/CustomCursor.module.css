@@ -1,19 +1,32 @@
-.cursor {
+.dot {
   position: fixed;
   top: 0;
   left: 0;
-  width: 20px;
-  height: 20px;
-  background-color: var(--giallo);
-  border-radius: 50%;
+  width: 14px;
+  height: 14px;
   pointer-events: none;
-  z-index: 9999;
-  mix-blend-mode: difference;
-  transition: width 0.2s ease, height 0.2s ease;
+  z-index: 99999;
+  filter: drop-shadow(0 0 6px rgba(255, 214, 10, 0.5));
+}
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 214, 10, 0.4);
+  pointer-events: none;
+  z-index: 99998;
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+:global(body.rd-cursor-hover) .ring {
+  width: 56px;
+  height: 56px;
 }
 
 @media (max-width: 768px) {
-  .cursor {
-    display: none;
-  }
+  .dot, .ring { display: none; }
 }

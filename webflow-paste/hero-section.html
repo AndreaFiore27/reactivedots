@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Hero Section (V3 Cinematic)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; }
+  .section p { color: #666; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; }
+  pre { background: #0a0a0a; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; color: #ccc; }
+</style>
+</head>
+<body>
+
+<h1>Hero Section — Cinematic V3</h1>
+<p class="desc">Hero fullscreen 100vh con video YouTube full-bleed in background, overlay gradients per leggibilità, contenuto centrato (overline + titolo grande + divider con dot giallo + tagline + CTA), bottom bar con label "HANNO SCELTO DI LAVORARE CON NOI" + marquee loghi clienti in loop infinito.</p>
+
+<div class="section">
+  <h3>Hero completa — incolla nel Body della Home</h3>
+  <p>Sostituisce la Hero precedente. Va incollata come prima section dopo la navbar.</p>
+  <button class="copy-btn" onclick="copyJSON('heroJSON', this)">Copia Hero V3</button>
+</div>
+
+<div class="note">
+  <strong>1. Video YouTube background</strong><br>
+  Dopo aver incollato, seleziona il div <code>rd-hero__video-bg</code> e aggiungi un <strong>Embed</strong> con questo HTML:
+  <pre>&lt;iframe
+  src="https://www.youtube.com/embed/phufmGhYjWY?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=phufmGhYjWY&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;disablekb=1"
+  title="REACTIVEDOTS Showreel"
+  allow="autoplay; encrypted-media"
+  allowfullscreen
+  style="position:absolute;top:50%;left:50%;width:100vw;height:100vh;min-width:177.77vh;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:none;"&gt;
+&lt;/iframe&gt;</pre>
+</div>
+
+<div class="note">
+  <strong>2. Loghi clienti</strong><br>
+  Il marquee contiene 24 placeholder (12 loghi × 2 per il loop seamless). Sostituiscili con le immagini reali dal CMS Clients o caricale manualmente. Mantieni l'ordine duplicato per il loop infinito.
+</div>
+
+<div class="note">
+  <strong>3. Animazioni</strong><br>
+  L'animazione del marquee (<code>@keyframes rd-marquee-scroll</code>), il pulse del divider dot, il reveal on-load del contenuto e il magnetic button sono già nel <strong>global-embed</strong>. Non serve un embed separato.
+</div>
+
+<script>
+var heroJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "hr-section-0001",
+        "tag": "section",
+        "classes": ["s-hr-hero"],
+        "children": [
+          "hr-videobg-0001",
+          "hr-gradtop-0001",
+          "hr-gradbot-0001",
+          "hr-vign-0001",
+          "hr-center-0001",
+          "hr-bottom-0001"
+        ],
+        "type": "Block",
+        "data": { "tag": "section", "text": false }
+      },
+
+      { "_id": "hr-videobg-0001", "tag": "div", "classes": ["s-hr-videobg"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "hr-gradtop-0001", "tag": "div", "classes": ["s-hr-gradtop"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "hr-gradbot-0001", "tag": "div", "classes": ["s-hr-gradbot"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "hr-vign-0001", "tag": "div", "classes": ["s-hr-vignette"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      {
+        "_id": "hr-center-0001",
+        "tag": "div",
+        "classes": ["s-hr-center"],
+        "children": [
+          "hr-overline-0001",
+          "hr-title-0001",
+          "hr-divider-0001",
+          "hr-tagline-0001",
+          "hr-ctas-0001"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "hr-overline-0001",
+        "tag": "p",
+        "classes": ["s-hr-overline"],
+        "children": ["hr-overline-text"],
+        "type": "Paragraph",
+        "data": { "tag": "p", "text": true }
+      },
+      { "_id": "hr-overline-text", "text": true, "v": "REACTIVEDOTS \u2014 THE MAKING STUDIO" },
+
+      {
+        "_id": "hr-title-0001",
+        "tag": "h1",
+        "classes": ["s-hr-title"],
+        "children": [
+          "hr-title-t1",
+          "hr-title-br1",
+          "hr-title-t2",
+          "hr-title-accent",
+          "hr-title-end"
+        ],
+        "type": "Heading",
+        "data": { "tag": "h1", "text": false }
+      },
+      { "_id": "hr-title-t1", "text": true, "v": "Where ideas" },
+      { "_id": "hr-title-br1", "type": "LineBreak", "tag": "br", "children": [], "data": {} },
+      { "_id": "hr-title-t2", "text": true, "v": "get " },
+      {
+        "_id": "hr-title-accent",
+        "tag": "span",
+        "classes": ["s-hr-accent"],
+        "children": ["hr-title-accent-text"],
+        "type": "Block",
+        "data": { "tag": "span", "text": true }
+      },
+      { "_id": "hr-title-accent-text", "text": true, "v": "produced." },
+      { "_id": "hr-title-end", "text": true, "v": "" },
+
+      {
+        "_id": "hr-divider-0001",
+        "tag": "div",
+        "classes": ["s-hr-divider"],
+        "children": ["hr-div-l1", "hr-div-dot", "hr-div-l2"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "hr-div-l1", "tag": "span", "classes": ["s-hr-divline"], "children": [], "type": "Block", "data": { "tag": "span", "text": false } },
+      { "_id": "hr-div-dot", "tag": "span", "classes": ["s-hr-divdot"], "children": [], "type": "Block", "data": { "tag": "span", "text": false } },
+      { "_id": "hr-div-l2", "tag": "span", "classes": ["s-hr-divline"], "children": [], "type": "Block", "data": { "tag": "span", "text": false } },
+
+      {
+        "_id": "hr-tagline-0001",
+        "tag": "p",
+        "classes": ["s-hr-tagline"],
+        "children": ["hr-tagline-t1", "hr-tagline-br", "hr-tagline-t2"],
+        "type": "Paragraph",
+        "data": { "tag": "p", "text": false }
+      },
+      { "_id": "hr-tagline-t1", "text": true, "v": "Casa di produzione full-service. Spot, brand film, content, eventi." },
+      { "_id": "hr-tagline-br", "type": "LineBreak", "tag": "br", "children": [], "data": {} },
+      { "_id": "hr-tagline-t2", "text": true, "v": "Da concept a delivery, con un solo interlocutore." },
+
+      {
+        "_id": "hr-ctas-0001",
+        "tag": "div",
+        "classes": ["s-hr-ctas"],
+        "children": ["hr-cta-btn"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "hr-cta-btn",
+        "tag": "a",
+        "classes": ["s-rd-btn", "s-rd-btn-primary"],
+        "children": ["hr-cta-text"],
+        "type": "Link",
+        "data": { "link": { "url": "/#contatti" }, "tag": "a", "text": true }
+      },
+      { "_id": "hr-cta-text", "text": true, "v": "Start a project \u2192" },
+
+      {
+        "_id": "hr-bottom-0001",
+        "tag": "div",
+        "classes": ["s-hr-bottombar"],
+        "children": ["hr-trustlabel-0001", "hr-marquee-0001"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "hr-trustlabel-0001",
+        "tag": "div",
+        "classes": ["s-hr-trustlabel"],
+        "children": ["hr-trustlabel-text"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "hr-trustlabel-text", "text": true, "v": "HANNO SCELTO DI LAVORARE CON NOI" },
+
+      {
+        "_id": "hr-marquee-0001",
+        "tag": "div",
+        "classes": ["s-hr-marquee"],
+        "children": ["hr-track-0001"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "hr-track-0001",
+        "tag": "div",
+        "classes": ["s-hr-track"],
+        "children": [
+          "hr-lg-01","hr-lg-02","hr-lg-03","hr-lg-04","hr-lg-05","hr-lg-06",
+          "hr-lg-07","hr-lg-08","hr-lg-09","hr-lg-10","hr-lg-11","hr-lg-12",
+          "hr-lg-13","hr-lg-14","hr-lg-15","hr-lg-16","hr-lg-17","hr-lg-18",
+          "hr-lg-19","hr-lg-20","hr-lg-21","hr-lg-22","hr-lg-23","hr-lg-24"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {"_id":"hr-lg-01","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+1","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-02","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+2","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-03","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+3","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-04","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+4","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-05","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+5","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-06","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+6","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-07","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+7","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-08","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+8","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-09","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+9","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-10","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+10","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-11","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+11","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-12","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+12","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-13","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+1","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-14","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+2","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-15","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+3","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-16","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+4","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-17","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+5","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-18","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+6","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-19","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+7","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-20","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+8","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-21","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+9","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-22","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+10","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-23","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+11","alt":"Client","loading":"lazy"}}},
+      {"_id":"hr-lg-24","tag":"img","classes":["s-hr-logo"],"children":[],"type":"Image","data":{"attr":{"src":"https://dummyimage.com/120x30/1a1a1d/666.png&text=Logo+12","alt":"Client","loading":"lazy"}}}
+    ],
+    "styles": [
+      {
+        "_id": "s-hr-hero",
+        "fake": false, "type": "class", "name": "rd-hero", "namespace": "", "comb": "",
+        "styleLess": "position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; background-color: hsla(240, 5.88%, 3.33%, 1.00);",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-videobg",
+        "fake": false, "type": "class", "name": "rd-hero__video-bg", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; z-index: 0; overflow: hidden; pointer-events: none;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-gradtop",
+        "fake": false, "type": "class", "name": "rd-hero__grad-top", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; height: 28%; background-image: linear-gradient(180deg, rgba(8,8,9,0.95) 0%, rgba(8,8,9,0) 100%); z-index: 1; pointer-events: none;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-gradbot",
+        "fake": false, "type": "class", "name": "rd-hero__grad-bot", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; left: 0px; right: 0px; bottom: 0px; height: 45%; background-image: linear-gradient(0deg, rgba(8,8,9,0.97) 0%, rgba(8,8,9,0.6) 50%, rgba(8,8,9,0) 100%); z-index: 1; pointer-events: none;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-vignette",
+        "fake": false, "type": "class", "name": "rd-hero__vignette", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: radial-gradient(ellipse at center, rgba(8,8,9,0) 0%, rgba(8,8,9,0.55) 100%); z-index: 1; pointer-events: none;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+
+      {
+        "_id": "s-hr-center",
+        "fake": false, "type": "class", "name": "rd-hero__center", "namespace": "", "comb": "",
+        "styleLess": "position: relative; z-index: 2; max-width: 1200px; padding-left: 56px; padding-right: 56px; text-align: center; display: flex; flex-direction: column; align-items: center;",
+        "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 20px; padding-right: 20px;" } },
+        "children": [], "selector": null
+      },
+
+      {
+        "_id": "s-hr-overline",
+        "fake": false, "type": "class", "name": "rd-hero__overline", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: hsla(0, 0%, 100%, 0.55); margin-top: 0px; margin-bottom: 32px;",
+        "variants": { "small": { "styleLess": "font-size: 10px; letter-spacing: 0.25em; margin-bottom: 20px;" } },
+        "children": [], "selector": null
+      },
+
+      {
+        "_id": "s-hr-title",
+        "fake": false, "type": "class", "name": "rd-hero__title", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 9vw; text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.85; color: hsla(240, 14.29%, 96.47%, 1.00); margin-top: 0px; margin-bottom: 36px; text-shadow: 0 8px 60px rgba(0,0,0,0.8);",
+        "variants": { "medium": { "styleLess": "font-size: 10vw;" }, "small": { "styleLess": "font-size: 13vw; line-height: 0.88; margin-bottom: 24px;" }, "tiny": { "styleLess": "font-size: 14vw;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-accent",
+        "fake": false, "type": "class", "name": "rd-hero__accent", "namespace": "", "comb": "",
+        "styleLess": "color: hsla(48, 100.00%, 52.16%, 1.00);",
+        "variants": {},
+        "children": [], "selector": null
+      },
+
+      {
+        "_id": "s-hr-divider",
+        "fake": false, "type": "class", "name": "rd-hero__divider", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; width: 280px; max-width: 70%; margin-bottom: 32px;",
+        "variants": { "small": { "styleLess": "width: 200px; margin-bottom: 24px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-divline",
+        "fake": false, "type": "class", "name": "rd-hero__div-line", "namespace": "", "comb": "",
+        "styleLess": "flex: 1 1 0%; height: 1px; background-image: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.3), rgba(255,255,255,0));",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-divdot",
+        "fake": false, "type": "class", "name": "rd-hero__div-dot", "namespace": "", "comb": "",
+        "styleLess": "width: 6px; height: 6px; background-color: hsla(48, 100.00%, 52.16%, 1.00); border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 50%; flex-shrink: 0; margin-left: 16px; margin-right: 16px; box-shadow: 0 0 12px rgba(255,214,10,0.6);",
+        "variants": {},
+        "children": [], "selector": null
+      },
+
+      {
+        "_id": "s-hr-tagline",
+        "fake": false, "type": "class", "name": "rd-hero__tagline", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 18px; line-height: 1.6; color: hsla(0, 0%, 100%, 0.75); margin-top: 0px; margin-bottom: 40px; max-width: 580px;",
+        "variants": { "small": { "styleLess": "font-size: 14px; line-height: 1.55; margin-bottom: 28px; padding-left: 8px; padding-right: 8px;" } },
+        "children": [], "selector": null
+      },
+
+      {
+        "_id": "s-hr-ctas",
+        "fake": false, "type": "class", "name": "rd-hero__ctas", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap;",
+        "variants": { "small": { "styleLess": "width: 100%; flex-direction: column;" } },
+        "children": [], "selector": null
+      },
+
+      {
+        "_id": "s-rd-btn",
+        "fake": false, "type": "class", "name": "rd-btn", "namespace": "", "comb": "",
+        "styleLess": "display: inline-flex; align-items: center; justify-content: center; padding-top: 14px; padding-bottom: 14px; padding-left: 28px; padding-right: 28px; font-family: 'Big Shoulders Display', sans-serif; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none; cursor: pointer; white-space: nowrap;",
+        "variants": { "small": { "styleLess": "width: 100%; max-width: 320px; padding-top: 16px; padding-bottom: 16px;" } },
+        "children": ["s-rd-btn-primary"], "selector": null
+      },
+      {
+        "_id": "s-rd-btn-primary",
+        "fake": false, "type": "class", "name": "rd-btn--primary", "namespace": "", "comb": "&",
+        "styleLess": "background-color: hsla(48, 100.00%, 52.16%, 1.00); color: hsla(240, 5.88%, 3.33%, 1.00); border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+
+      {
+        "_id": "s-hr-bottombar",
+        "fake": false, "type": "class", "name": "rd-hero__bottom-bar", "namespace": "", "comb": "",
+        "styleLess": "position: absolute; left: 0px; right: 0px; bottom: 0px; z-index: 3; padding-top: 24px; padding-bottom: 28px;",
+        "variants": { "small": { "styleLess": "padding-top: 16px; padding-bottom: 20px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-trustlabel",
+        "fake": false, "type": "class", "name": "rd-hero__trust-label", "namespace": "", "comb": "",
+        "styleLess": "text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: hsla(0, 0%, 100%, 0.4); margin-bottom: 20px;",
+        "variants": { "small": { "styleLess": "font-size: 9px; letter-spacing: 0.24em; margin-bottom: 14px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-marquee",
+        "fake": false, "type": "class", "name": "rd-hero__marquee", "namespace": "", "comb": "",
+        "styleLess": "position: relative; overflow: hidden;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-track",
+        "fake": false, "type": "class", "name": "rd-hero__track", "namespace": "", "comb": "",
+        "styleLess": "display: flex; align-items: center; width: max-content;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-hr-logo",
+        "fake": false, "type": "class", "name": "rd-hero__logo", "namespace": "", "comb": "",
+        "styleLess": "height: 28px; width: auto; object-fit: contain; flex-shrink: 0; margin-right: 64px; filter: grayscale(1) brightness(1.8) contrast(0.8); opacity: 0.45;",
+        "variants": { "small": { "styleLess": "height: 22px; margin-right: 40px;" }, "tiny": { "styleLess": "height: 20px; margin-right: 32px;" } },
+        "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+</script>
+
+</body>
+</html>

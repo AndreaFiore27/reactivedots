@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow — About Video Player (standalone embed)</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; line-height: 1.5; }
+  .step { background: #1a1a1a; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px; border-left: 3px solid #FFD60A; font-size: 14px; line-height: 1.5; color: #ccc; }
+  .step strong { color: #FFD60A; }
+  .section { margin: 24px 0; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .size { color: #FFD60A; font-size: 12px; font-family: monospace; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  pre.code-view { width: 100%; max-height: 400px; overflow: auto; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; margin-top: 12px; }
+  .note { background: #1a1a1a; padding: 16px; border-radius: 8px; margin-top: 16px; color: #888; font-size: 13px; line-height: 1.6; }
+  code { background: #222; padding: 2px 6px; border-radius: 4px; color: #FFD60A; font-size: 12px; }
+  ul { margin: 8px 0 0 18px; padding: 0; }
+  li { margin-bottom: 6px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<h1>About Video Player — standalone embed <span class="size" id="size-label"></span></h1>
+<p class="desc">Blocco HTML self-contained per il player video della sezione About. Video autoplay muted loop inline, play button pulsante, click su container apre modal fullscreen con audio e controls. <strong style="color:#FFD60A">Completamente isolato</strong> — non dipende dal global embed, non interferisce con altri elementi (namespace <code>rd-av-*</code>).</p>
+
+<div class="step"><strong>1.</strong> Click "Copia Codice".</div>
+<div class="step"><strong>2.</strong> In Webflow Designer apri la sezione <strong>About</strong> della Home.</div>
+<div class="step"><strong>3.</strong> Cancella il vecchio poster/video esistente dentro <code>.rd-h-about__video</code>.</div>
+<div class="step"><strong>4.</strong> Trascina dentro un <strong>Embed element</strong> (icona <em>&lt;/&gt;</em>) e incolla il codice.</div>
+<div class="step"><strong>5.</strong> Save → Publish → hard refresh in incognito.</div>
+
+<div class="section">
+  <h3>Codice</h3>
+  <button class="copy-btn" onclick="copyCode(this)">Copia Codice</button>
+  <pre class="code-view" id="code-view">Loading…</pre>
+</div>
+
+<div class="note">
+  <strong>Come personalizzare</strong>:
+  <ul>
+    <li><strong>Cambiare video URL</strong>: nel codice copiato sostituisci le due occorrenze dell'URL Cloudinary — una nel tag <code>&lt;source&gt;</code> e una in <code>CONFIG.videoUrl</code>.</li>
+    <li><strong>Max-width</strong>: modifica <code>.rd-av-wrap { max-width: 900px }</code> (default 900px).</li>
+    <li><strong>Aspect-ratio</strong>: default <code>16/9</code> — cambiabile in <code>.rd-av-wrap</code>.</li>
+    <li><strong>Border-radius</strong>: default 5px.</li>
+    <li><strong>Apple border glow on hover</strong>: non incluso in questo embed standalone (se serve, va aggiunto nel global embed sulla classe <code>.rd-h-about__video</code>).</li>
+  </ul>
+  <br><strong>Struttura</strong>:
+  <ul>
+    <li><code>.rd-av-wrap</code> — container con aspect-ratio 16:9, hover → yellow glow + image scale 1.03</li>
+    <li><code>.rd-av-video</code> — video autoplay muted loop playsinline inline</li>
+    <li><code>.rd-av-play</code> — play button giallo con pulse keyframe</li>
+    <li><code>.rd-av-modal</code> — fullscreen overlay + video con controls (appare su click)</li>
+  </ul>
+</div>
+
+<script>
+var B64 = "PCEtLSDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZAKICAgICBSRUFDVElWRURPVFMg4oCUIEFib3V0IFZpZGVvIFBsYXllciAoc3RhbmRhbG9uZSkKICAgICBJbmNvbGxhIGluIHVuIFdlYmZsb3cgRW1iZWQgZWxlbWVudCBkZW50cm8gbGEgc2V6aW9uZSBBYm91dC4KICAgICBWaWRlbyBhdXRvcGxheSBpbmxpbmUgKyBwbGF5IGJ1dHRvbiBwdWxzZSArIGNsaWNrIGFwcmUgbW9kYWwgZnVsbHNjcmVlbi4KICAgICDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZDilZAgLS0+Cgo8c3R5bGU+CiAgLnJkLWF2LXdyYXAgewogICAgcG9zaXRpb246IHJlbGF0aXZlOwogICAgd2lkdGg6IDEwMCU7CiAgICBtYXgtd2lkdGg6IDkwMHB4OwogICAgYXNwZWN0LXJhdGlvOiAxNiAvIDk7CiAgICBvdmVyZmxvdzogaGlkZGVuOwogICAgYm9yZGVyLXJhZGl1czogNXB4OwogICAgY3Vyc29yOiBwb2ludGVyOwogICAgaXNvbGF0aW9uOiBpc29sYXRlOwogICAgYm9yZGVyOiAxcHggc29saWQgcmdiYSgyNTUsMjU1LDI1NSwwLjA4KTsKICAgIGJhY2tncm91bmQ6ICMwYTBhMGI7CiAgICBtYXJnaW46IDAgYXV0bzsKICAgIHRyYW5zaXRpb246IGJveC1zaGFkb3cgMS4ycyBlYXNlLW91dCwgYm9yZGVyLWNvbG9yIDEuMnMgZWFzZS1vdXQ7CiAgfQogIC5yZC1hdi13cmFwOmhvdmVyIHsKICAgIGJveC1zaGFkb3c6IDAgMCA2MHB4IHJnYmEoMjU1LDIxNCwxMCwwLjE1KSwgMCAwIDEyMHB4IHJnYmEoMjU1LDIxNCwxMCwwLjA2KTsKICAgIGJvcmRlci1jb2xvcjogcmdiYSgyNTUsMjE0LDEwLDAuMik7CiAgfQogIC5yZC1hdi12aWRlbyB7CiAgICBwb3NpdGlvbjogYWJzb2x1dGU7CiAgICB0b3A6IDA7IGxlZnQ6IDA7CiAgICB3aWR0aDogMTAwJTsKICAgIGhlaWdodDogMTAwJTsKICAgIG9iamVjdC1maXQ6IGNvdmVyOwogICAgZGlzcGxheTogYmxvY2s7CiAgICBwb2ludGVyLWV2ZW50czogbm9uZTsKICAgIHotaW5kZXg6IDE7CiAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC41cyBlYXNlOwogIH0KICAucmQtYXYtd3JhcDpob3ZlciAucmQtYXYtdmlkZW8geyB0cmFuc2Zvcm06IHNjYWxlKDEuMDMpOyB9CgogIC5yZC1hdi1wbGF5IHsKICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTsKICAgIHRvcDogNTAlOwogICAgbGVmdDogNTAlOwogICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7CiAgICB3aWR0aDogNjRweDsKICAgIGhlaWdodDogNjRweDsKICAgIGJvcmRlci1yYWRpdXM6IDUwJTsKICAgIGJhY2tncm91bmQ6ICNGRkQ2MEE7CiAgICBjb2xvcjogIzA4MDgwOTsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7CiAgICBmb250LXNpemU6IDIycHg7CiAgICB6LWluZGV4OiAzOwogICAgYW5pbWF0aW9uOiByZEF2UGxheVB1bHNlIDJzIGluZmluaXRlOwogICAgcG9pbnRlci1ldmVudHM6IG5vbmU7CiAgfQogIC5yZC1hdi13cmFwOmhvdmVyIC5yZC1hdi1wbGF5IHsKICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpIHNjYWxlKDEuMSk7CiAgICBib3gtc2hhZG93OiAwIDAgMzJweCByZ2JhKDI1NSwyMTQsMTAsMC4zKTsKICAgIGFuaW1hdGlvbjogbm9uZTsKICB9CiAgQGtleWZyYW1lcyByZEF2UGxheVB1bHNlIHsKICAgIDAlIHsgYm94LXNoYWRvdzogMCAwIDAgMCByZ2JhKDI1NSwyMTQsMTAsMC40KTsgfQogICAgNzAlIHsgYm94LXNoYWRvdzogMCAwIDAgMTZweCByZ2JhKDI1NSwyMTQsMTAsMCk7IH0KICAgIDEwMCUgeyBib3gtc2hhZG93OiAwIDAgMCAwIHJnYmEoMjU1LDIxNCwxMCwwKTsgfQogIH0KCiAgLyogTW9kYWwgZnVsbHNjcmVlbiAqLwogIC5yZC1hdi1tb2RhbCB7CiAgICBwb3NpdGlvbjogZml4ZWQ7CiAgICB0b3A6IDA7IGxlZnQ6IDA7IHJpZ2h0OiAwOyBib3R0b206IDA7CiAgICBiYWNrZ3JvdW5kOiByZ2JhKDgsOCw5LDAuOTIpOwogICAgYmFja2Ryb3AtZmlsdGVyOiBibHVyKDIwcHgpOwogICAgLXdlYmtpdC1iYWNrZHJvcC1maWx0ZXI6IGJsdXIoMjBweCk7CiAgICB6LWluZGV4OiA5OTk5MDsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7CiAgICBvcGFjaXR5OiAwOwogICAgcG9pbnRlci1ldmVudHM6IG5vbmU7CiAgICB0cmFuc2l0aW9uOiBvcGFjaXR5IDAuNHMgZWFzZTsKICB9CiAgLnJkLWF2LW1vZGFsLmlzLW9wZW4geyBvcGFjaXR5OiAxOyBwb2ludGVyLWV2ZW50czogYWxsOyB9CiAgLnJkLWF2LW1vZGFsX19pbm5lciB7CiAgICBwb3NpdGlvbjogcmVsYXRpdmU7CiAgICB3aWR0aDogOTB2dzsKICAgIG1heC13aWR0aDogMTIwMHB4OwogICAgYXNwZWN0LXJhdGlvOiAxNiAvIDk7CiAgICBiYWNrZ3JvdW5kOiAjMDAwOwogICAgYm9yZGVyLXJhZGl1czogOHB4OwogICAgb3ZlcmZsb3c6IGhpZGRlbjsKICAgIGJveC1zaGFkb3c6IDAgNDBweCAxMjBweCByZ2JhKDAsMCwwLDAuNiksIDAgMCA4MHB4IHJnYmEoMjU1LDIxNCwxMCwwLjEpOwogICAgdHJhbnNmb3JtOiBzY2FsZSgwLjk1KTsKICAgIHRyYW5zaXRpb246IHRyYW5zZm9ybSAwLjRzIGN1YmljLWJlemllcigwLjE2LDEsMC4zLDEpOwogIH0KICAucmQtYXYtbW9kYWwuaXMtb3BlbiAucmQtYXYtbW9kYWxfX2lubmVyIHsgdHJhbnNmb3JtOiBzY2FsZSgxKTsgfQogIC5yZC1hdi1tb2RhbF9fdmlkZW8gewogICAgd2lkdGg6IDEwMCU7CiAgICBoZWlnaHQ6IDEwMCU7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIG9iamVjdC1maXQ6IGNvdmVyOwogIH0KICAucmQtYXYtbW9kYWxfX2Nsb3NlIHsKICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTsKICAgIHRvcDogLTQ4cHg7CiAgICByaWdodDogMDsKICAgIHdpZHRoOiA0MHB4OwogICAgaGVpZ2h0OiA0MHB4OwogICAgYm9yZGVyLXJhZGl1czogNTAlOwogICAgYmFja2dyb3VuZDogcmdiYSgyNTUsMjU1LDI1NSwwLjA4KTsKICAgIGJvcmRlcjogMXB4IHNvbGlkIHJnYmEoMjU1LDI1NSwyNTUsMC4xNSk7CiAgICBjb2xvcjogI0Y1RjVGNzsKICAgIGZvbnQtc2l6ZTogMjBweDsKICAgIGxpbmUtaGVpZ2h0OiAxOwogICAgZGlzcGxheTogZmxleDsKICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7CiAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsKICAgIGN1cnNvcjogcG9pbnRlcjsKICAgIHRyYW5zaXRpb246IGJhY2tncm91bmQgMC4zcywgYm9yZGVyLWNvbG9yIDAuM3MsIHRyYW5zZm9ybSAwLjNzOwogIH0KICAucmQtYXYtbW9kYWxfX2Nsb3NlOmhvdmVyIHsKICAgIGJhY2tncm91bmQ6IHJnYmEoMjU1LDIxNCwxMCwwLjE1KTsKICAgIGJvcmRlci1jb2xvcjogI0ZGRDYwQTsKICAgIHRyYW5zZm9ybTogcm90YXRlKDkwZGVnKTsKICB9Cjwvc3R5bGU+Cgo8IS0tIOKVkOKVkOKVkCBDT05GSUdVUkFaSU9ORSDilZDilZDilZAKICAgICBQZXIgY2FtYmlhcmUgaWwgdmlkZW8sIG1vZGlmaWNhIGwnVVJMIHF1aSBzb3R0byBpbiBEVUUgcG9zdGk6CiAgICAgMS4gZGVudHJvIGlsIHRhZyA8c291cmNlPiBxdWkgc290dG8KICAgICAyLiBkZW50cm8gQ09ORklHLnZpZGVvVXJsIG5lbGxvIDxzY3JpcHQ+CiAgICAg4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWQIC0tPgoKPGRpdiBjbGFzcz0icmQtYXYtd3JhcCIgaWQ9InJkQWJvdXRWaWRlb1dyYXAiPgogIDx2aWRlbyBjbGFzcz0icmQtYXYtdmlkZW8iIGF1dG9wbGF5IG11dGVkIGxvb3AgcGxheXNpbmxpbmUgcHJlbG9hZD0iYXV0byI+CiAgICA8c291cmNlIHNyYz0iaHR0cHM6Ly9yZXMuY2xvdWRpbmFyeS5jb20vZGJ6enNidGhjL3ZpZGVvL3VwbG9hZC92MTc3NjI0ODYyOS9hYm91dC1zaG93cmVlbF96MDBtem0ubXA0IiB0eXBlPSJ2aWRlby9tcDQiPgogIDwvdmlkZW8+CiAgPGRpdiBjbGFzcz0icmQtYXYtcGxheSI+JiM5NjU0OzwvZGl2Pgo8L2Rpdj4KCjxzY3JpcHQ+CihmdW5jdGlvbigpewogIHZhciBDT05GSUcgPSB7CiAgICB2aWRlb1VybDogJ2h0dHBzOi8vcmVzLmNsb3VkaW5hcnkuY29tL2RienpzYnRoYy92aWRlby91cGxvYWQvdjE3NzYyNDg2MjkvYWJvdXQtc2hvd3JlZWxfejAwbXptLm1wNCcKICB9OwoKICB2YXIgd3JhcCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdyZEFib3V0VmlkZW9XcmFwJyk7CiAgaWYgKCF3cmFwIHx8IHdyYXAuZGF0YXNldC5yZEJvdW5kKSByZXR1cm47CiAgd3JhcC5kYXRhc2V0LnJkQm91bmQgPSAnMSc7CgogIHZhciBtb2RhbCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpOwogIG1vZGFsLmNsYXNzTmFtZSA9ICdyZC1hdi1tb2RhbCc7CiAgbW9kYWwuaW5uZXJIVE1MID0KICAgICc8ZGl2IGNsYXNzPSJyZC1hdi1tb2RhbF9faW5uZXIiPicgKwogICAgICAnPGJ1dHRvbiBjbGFzcz0icmQtYXYtbW9kYWxfX2Nsb3NlIiBhcmlhLWxhYmVsPSJDaGl1ZGkiPlx1MjcxNTwvYnV0dG9uPicgKwogICAgICAnPHZpZGVvIGNsYXNzPSJyZC1hdi1tb2RhbF9fdmlkZW8iIGNvbnRyb2xzIHBsYXlzaW5saW5lIHByZWxvYWQ9Im1ldGFkYXRhIj4nICsKICAgICAgICAnPHNvdXJjZSBzcmM9IicgKyBDT05GSUcudmlkZW9VcmwgKyAnIiB0eXBlPSJ2aWRlby9tcDQiPicgKwogICAgICAnPC92aWRlbz4nICsKICAgICc8L2Rpdj4nOwogIGRvY3VtZW50LmJvZHkuYXBwZW5kQ2hpbGQobW9kYWwpOwoKICB2YXIgbW9kYWxWaWRlbyA9IG1vZGFsLnF1ZXJ5U2VsZWN0b3IoJy5yZC1hdi1tb2RhbF9fdmlkZW8nKTsKICB2YXIgY2xvc2VCdG4gPSBtb2RhbC5xdWVyeVNlbGVjdG9yKCcucmQtYXYtbW9kYWxfX2Nsb3NlJyk7CgogIGZ1bmN0aW9uIHJkQXZPcGVuKCl7CiAgICBtb2RhbC5jbGFzc0xpc3QuYWRkKCdpcy1vcGVuJyk7CiAgICBkb2N1bWVudC5ib2R5LnN0eWxlLm92ZXJmbG93ID0gJ2hpZGRlbic7CiAgICB0cnkgeyBtb2RhbFZpZGVvLmN1cnJlbnRUaW1lID0gMDsgbW9kYWxWaWRlby5wbGF5KCk7IH0gY2F0Y2goZSl7fQogIH0KICBmdW5jdGlvbiByZEF2Q2xvc2UoKXsKICAgIG1vZGFsLmNsYXNzTGlzdC5yZW1vdmUoJ2lzLW9wZW4nKTsKICAgIGRvY3VtZW50LmJvZHkuc3R5bGUub3ZlcmZsb3cgPSAnJzsKICAgIHRyeSB7IG1vZGFsVmlkZW8ucGF1c2UoKTsgfSBjYXRjaChlKXt9CiAgfQoKICB3cmFwLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgcmRBdk9wZW4pOwogIGNsb3NlQnRuLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgcmRBdkNsb3NlKTsKICBtb2RhbC5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGZ1bmN0aW9uKGUpeyBpZiAoZS50YXJnZXQgPT09IG1vZGFsKSByZEF2Q2xvc2UoKTsgfSk7CiAgZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigna2V5ZG93bicsIGZ1bmN0aW9uKGUpewogICAgaWYgKGUua2V5ID09PSAnRXNjYXBlJyAmJiBtb2RhbC5jbGFzc0xpc3QuY29udGFpbnMoJ2lzLW9wZW4nKSkgcmRBdkNsb3NlKCk7CiAgfSk7Cn0pKCk7Cjwvc2NyaXB0Pgo=";
+var RAW = atob(B64);
+document.getElementById('code-view').textContent = RAW;
+document.getElementById('size-label').textContent = '(' + Math.round(RAW.length/1024*10)/10 + ' KB)';
+
+function copyCode(btn) {
+  var original = btn.textContent;
+  navigator.clipboard.writeText(RAW).then(function(){
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = original; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

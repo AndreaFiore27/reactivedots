@@ -26,6 +26,7 @@ export function useScrollReveal(options = {}) {
 
     const {
       threshold = 0.15,
+      rootMargin = '0px',
       stagger = 80,
       distance = 60,
       duration = 900,
@@ -76,7 +77,7 @@ export function useScrollReveal(options = {}) {
           observer.unobserve(el);
         }
       },
-      { threshold }
+      { threshold, rootMargin }
     );
 
     observer.observe(el);

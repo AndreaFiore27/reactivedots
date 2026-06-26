@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Footer</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; }
+  .section p { color: #666; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 160px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; resize: vertical; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Footer</h1>
+<p class="desc">Footer con logo SVG watermark, 4 colonne (Navigazione, Servizi, Connect, Info) e barra copyright. Il logo SVG va aggiunto come Embed in Webflow — troppo lungo per il JSON.</p>
+
+<div class="section">
+  <h3>Struttura Footer</h3>
+  <p>Incolla nel canvas in fondo alla pagina.</p>
+  <button class="copy-btn" onclick="copyJSON(this)">Copia Footer</button>
+</div>
+
+<div class="section">
+  <h3>Embed — Logo SVG + Link hover + Responsive</h3>
+  <p>Aggiungi un Embed dentro rd-footer__logo-wrap per il logo SVG, e un altro Embed per gli stili.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly style="height:280px"><style>
+/* Logo SVG */
+.rd-footer__logo-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: #F5F5F7;
+  opacity: 0.06;
+}
+
+/* Link hover */
+.rd-footer__column-link {
+  transition: color 0.3s ease;
+}
+.rd-footer__column-link:hover {
+  color: #FFD60A !important;
+}
+
+/* Responsive safety (grid handles it natively, these are fallbacks) */
+@media (max-width: 991px) {
+  .rd-footer__columns {
+    grid-template-columns: 1fr 1fr !important;
+    grid-column-gap: 32px !important;
+    grid-row-gap: 40px !important;
+  }
+}
+@media (max-width: 479px) {
+  .rd-footer__columns {
+    grid-template-columns: 1fr !important;
+    grid-row-gap: 28px !important;
+  }
+  .rd-footer__bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+</style>
+
+<svg viewBox="0 0 665 105" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;color:#F5F5F7;opacity:0.06;">
+<path d="M-0.000116825 103.68V1.27993H24.7039C34.2612 1.27993 41.1519 3.22126 45.3759 7.10393C49.6426 10.9439 51.9252 17.3226 52.2239 26.2399C52.3092 28.6293 52.3519 30.7199 52.3519 32.5119C52.3946 34.3039 52.3946 36.0959 52.3519 37.8879C52.3519 39.6799 52.3092 41.7706 52.2239 44.1599C52.0532 49.7066 51.1146 54.2506 49.4079 57.7919C47.7439 61.3333 45.1412 64.0426 41.5999 65.9199L53.6319 103.68H33.2799L23.5519 69.1199H19.1999V103.68H-0.000116825ZM19.1999 52.2239H24.7039C27.3919 52.2239 29.4186 51.6053 30.7839 50.3679C32.1492 49.1306 32.8959 47.4026 33.0239 45.1839C33.1519 43.0933 33.2372 40.9173 33.2799 38.6559C33.3226 36.3519 33.3226 34.0693 33.2799 31.8079C33.2372 29.5039 33.1519 27.3066 33.0239 25.2159C32.8959 22.9546 32.1492 21.2266 30.7839 20.0319C29.4186 18.7946 27.3919 18.1759 24.7039 18.1759H19.1999V52.2239ZM60.9999 103.68V1.27993H105.288V18.1759H80.1999V43.1359H104.008V60.0319H80.1999V86.7839H105.288V103.68H60.9999ZM109.41 103.68L123.618 1.27993H153.826L168.034 103.68H148.322L146.146 82.3039H131.298L129.122 103.68H109.41ZM133.09 65.4079H144.354L142.05 42.7519L140.514 18.1759H136.93L135.394 42.7519L133.09 65.4079ZM199.685 104.96C190.042 104.96 183.173 102.976 179.077 99.0079C175.024 95.0399 172.89 88.4479 172.677 79.2319C172.634 75.6906 172.592 71.5946 172.549 66.9439C172.506 62.2933 172.485 57.4719 172.485 52.4799C172.485 47.4453 172.506 42.6026 172.549 37.9519C172.592 33.2586 172.634 29.0986 172.677 25.4719C172.805 17.6639 174.981 11.4773 179.205 6.91193C183.472 2.30392 190.298 -7.62939e-05 199.685 -7.62939e-05C208.901 -7.62939e-05 215.578 1.98392 219.717 5.95193C223.856 9.87726 226.053 16.4266 226.309 25.5999C226.352 27.0079 226.373 28.5439 226.373 30.2079C226.373 31.8293 226.352 33.4719 226.309 35.1359C226.266 36.7573 226.224 38.2719 226.181 39.6799H206.981C207.024 38.1013 207.066 36.2453 207.109 34.1119C207.152 31.9359 207.173 29.7813 207.173 27.6479C207.173 25.4719 207.152 23.5946 207.109 22.0159C207.066 19.9679 206.384 18.3893 205.061 17.2799C203.781 16.1706 201.989 15.6159 199.685 15.6159C197.253 15.6159 195.354 16.1706 193.989 17.2799C192.666 18.3893 191.962 19.9679 191.877 22.0159C191.706 26.4959 191.578 31.3386 191.493 36.5439C191.45 41.7493 191.429 47.0613 191.429 52.4799C191.429 57.8986 191.45 63.2106 191.493 68.4159C191.578 73.5786 191.706 78.3786 191.877 82.8159C191.962 84.9066 192.666 86.5279 193.989 87.6799C195.354 88.7893 197.253 89.3439 199.685 89.3439C202.202 89.3439 204.144 88.7893 205.509 87.6799C206.874 86.5279 207.578 84.9066 207.621 82.8159C207.664 81.2799 207.685 79.4453 207.685 77.3119C207.728 75.1359 207.728 72.9813 207.685 70.8479C207.685 68.6719 207.664 66.8159 207.621 65.2799H226.821C226.906 67.3279 226.949 69.6533 226.949 72.2559C226.949 74.8586 226.906 77.1839 226.821 79.2319C226.565 88.4479 224.325 95.0399 220.101 99.0079C215.92 102.976 209.114 104.96 199.685 104.96ZM246.971 103.68V18.1759H230.523V1.27993H282.619V18.1759H266.171V103.68H246.971ZM288.5 103.68V1.27993H307.7V103.68H288.5ZM329.008 103.68L314.16 1.27993H334L341.552 52.6079L342.704 86.7839H346.288L347.44 52.6079L354.992 1.27993H374.832L359.984 103.68H329.008ZM381.25 103.68V1.27993H425.538V18.1759H400.45V43.1359H424.258V60.0319H400.45V86.7839H425.538V103.68H381.25ZM433.5 103.68V1.27993H459.484C469.084 1.27993 476.017 3.32793 480.284 7.42393C484.593 11.4773 486.833 18.1759 487.004 27.5199C487.132 33.4506 487.217 39.0826 487.26 44.4159C487.303 49.7493 487.303 55.0826 487.26 60.4159C487.217 65.7493 487.132 71.3813 487.004 77.3119C486.833 86.6986 484.593 93.4399 480.284 97.5359C476.017 101.632 469.084 103.68 459.484 103.68H433.5ZM452.7 86.7839H459.484C462.172 86.7839 464.22 86.1653 465.628 84.9279C467.036 83.6906 467.761 81.9199 467.804 79.6159C467.932 75.0506 468.017 70.5066 468.06 65.9839C468.145 61.4613 468.188 56.9386 468.188 52.4159C468.188 47.8933 468.145 43.3706 468.06 38.8479C468.017 34.2826 467.932 29.7386 467.804 25.2159C467.761 22.9546 467.036 21.2266 465.628 20.0319C464.22 18.7946 462.172 18.1759 459.484 18.1759H452.7V86.7839ZM523.499 104.96C514.112 104.96 507.307 102.976 503.083 99.0079C498.902 95.0399 496.704 88.4479 496.491 79.2319C496.406 75.0506 496.342 70.6986 496.299 66.1759C496.256 61.6533 496.235 57.0666 496.235 52.4159C496.235 47.7653 496.256 43.1786 496.299 38.6559C496.342 34.1333 496.406 29.7813 496.491 25.5999C496.704 16.4266 498.902 9.87726 503.083 5.95193C507.307 1.98392 514.112 -7.62939e-05 523.499 -7.62939e-05C532.928 -7.62939e-05 539.691 1.98392 543.787 5.95193C547.883 9.87726 550.08 16.4266 550.379 25.5999C550.55 29.8666 550.678 34.2613 550.763 38.7839C550.848 43.3066 550.891 47.8933 550.891 52.5439C550.891 57.1519 550.848 61.7173 550.763 66.2399C550.678 70.7199 550.55 75.0506 550.379 79.2319C550.08 88.4479 547.883 95.0399 543.787 99.0079C539.691 102.976 532.928 104.96 523.499 104.96ZM523.499 89.3439C526.016 89.3439 527.915 88.7893 529.195 87.6799C530.475 86.5279 531.136 84.9066 531.179 82.8159C531.392 78.4639 531.542 73.6853 531.627 68.4799C531.712 63.2746 531.755 57.9199 531.755 52.4159C531.755 46.9119 531.712 41.5573 531.627 36.3519C531.542 31.1466 531.392 26.3679 531.179 22.0159C531.136 19.9679 530.454 18.3893 529.131 17.2799C527.808 16.1706 525.931 15.6159 523.499 15.6159C521.067 15.6159 519.168 16.1706 517.803 17.2799C516.48 18.3893 515.776 19.9679 515.691 22.0159C515.52 26.3679 515.371 31.1466 515.243 36.3519C515.158 41.5573 515.115 46.9119 515.115 52.4159C515.115 57.9199 515.158 63.2746 515.243 68.4799C515.371 73.6853 515.52 78.4639 515.691 82.8159C515.776 84.9066 516.48 86.5279 517.803 87.6799C519.168 88.7893 521.067 89.3439 523.499 89.3439ZM571.096 103.68V18.1759H554.648V1.27993H606.744V18.1759H590.296V103.68H571.096ZM637.905 104.96C628.518 104.96 621.82 102.976 617.809 99.0079C613.841 95.0399 611.665 88.4479 611.281 79.2319C611.238 77.8666 611.217 76.3733 611.217 74.7519C611.217 73.0879 611.26 71.4453 611.345 69.8239C611.43 68.1599 611.58 66.6453 611.793 65.2799H629.841C629.67 68.3946 629.564 71.4666 629.521 74.4959C629.478 77.5253 629.585 80.2986 629.841 82.8159C630.054 84.9066 630.801 86.5279 632.081 87.6799C633.404 88.7893 635.345 89.3439 637.905 89.3439C640.422 89.3439 642.257 88.7893 643.409 87.6799C644.604 86.5279 645.329 84.9066 645.585 82.8159C645.756 81.3653 645.862 79.9359 645.905 78.5279C645.99 77.0773 645.99 75.6479 645.905 74.2399C645.862 72.7893 645.756 71.3386 645.585 69.8879C645.414 68.0959 644.86 66.4746 643.921 65.0239C642.982 63.5733 641.489 62.5919 639.441 62.0799L628.945 59.3919C624.508 58.2399 620.988 56.5973 618.385 54.4639C615.782 52.2879 613.884 49.5999 612.689 46.3999C611.537 43.1999 610.897 39.4666 610.769 35.1999C610.726 33.3226 610.705 31.6586 610.705 30.2079C610.705 28.7146 610.726 27.1786 610.769 25.5999C611.025 19.4986 612.049 14.5706 613.841 10.8159C615.676 7.06126 618.534 4.33059 622.417 2.62392C626.3 0.874591 631.462 -7.62939e-05 637.905 -7.62939e-05C646.993 -7.62939e-05 653.585 1.98392 657.681 5.95193C661.777 9.87726 664.017 16.4266 664.401 25.5999C664.486 27.4346 664.486 29.6746 664.401 32.3199C664.358 34.9653 664.273 37.4186 664.145 39.6799H645.713C645.841 36.7359 645.926 33.7919 645.969 30.8479C646.012 27.9039 645.969 24.9599 645.841 22.0159C645.798 19.9679 645.052 18.3893 643.601 17.2799C642.193 16.1706 640.294 15.6159 637.905 15.6159C635.345 15.6159 633.446 16.1706 632.209 17.2799C630.972 18.3893 630.225 19.9679 629.969 22.0159C629.713 24.1919 629.585 26.3893 629.585 28.6079C629.585 30.8266 629.713 33.0239 629.969 35.1999C630.182 36.9066 630.78 38.4639 631.761 39.8719C632.742 41.2799 634.321 42.2399 636.497 42.7519L645.585 44.9279C650.364 46.0799 654.118 47.7866 656.849 50.0479C659.622 52.2666 661.606 55.0399 662.801 58.3679C664.038 61.6533 664.742 65.4933 664.913 69.8879C664.956 70.8693 664.977 71.8933 664.977 72.9599C664.977 74.0266 664.956 75.0933 664.913 76.1599C664.87 77.2266 664.828 78.2506 664.785 79.2319C664.401 88.4479 662.182 95.0399 658.129 99.0079C654.118 102.976 647.377 104.96 637.905 104.96Z" fill="currentColor"/>
+</svg></textarea>
+  </details>
+</div>
+
+<script>
+var footerJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000001",
+        "tag": "div",
+        "classes": ["s-ft-footer"],
+        "children": ["ft-00000001-0001-0001-0001-000000000002"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000002",
+        "tag": "div",
+        "classes": ["s-ft-inner"],
+        "children": [
+          "ft-00000001-0001-0001-0001-000000000010",
+          "ft-00000001-0001-0001-0001-000000000020",
+          "ft-00000001-0001-0001-0001-000000000090"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000010",
+        "tag": "div",
+        "classes": ["s-ft-logowrap"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000020",
+        "tag": "div",
+        "classes": ["s-ft-columns"],
+        "children": [
+          "ft-00000001-0001-0001-0001-000000000030",
+          "ft-00000001-0001-0001-0001-000000000040",
+          "ft-00000001-0001-0001-0001-000000000050",
+          "ft-00000001-0001-0001-0001-000000000060"
+        ],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000030",
+        "tag": "div",
+        "classes": ["s-ft-column"],
+        "children": ["ft-00000001-0001-0001-0001-000000000031","ft-00000001-0001-0001-0001-0000000000a1","ft-00000001-0001-0001-0001-0000000000a2","ft-00000001-0001-0001-0001-0000000000a3","ft-00000001-0001-0001-0001-0000000000a4","ft-00000001-0001-0001-0001-0000000000a5"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {"_id":"ft-00000001-0001-0001-0001-000000000031","tag":"div","classes":["s-ft-coltitle"],"children":["ft-00000001-0001-0001-0001-000000000032"],"type":"Block","data":{"tag":"div","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-000000000032","text":true,"v":"Navigazione"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000a1","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000b1"],"type":"Link","data":{"link":{"url":"#servizi"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000b1","text":true,"v":"Servizi"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000a2","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000b2"],"type":"Link","data":{"link":{"url":"#works"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000b2","text":true,"v":"Lavori"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000a3","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000b3"],"type":"Link","data":{"link":{"url":"#processo"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000b3","text":true,"v":"Processo"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000a4","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000b4"],"type":"Link","data":{"link":{"url":"#chi-siamo"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000b4","text":true,"v":"Studio"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000a5","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000b5"],"type":"Link","data":{"link":{"url":"#contatti"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000b5","text":true,"v":"Contatti"},
+
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000040",
+        "tag": "div",
+        "classes": ["s-ft-column"],
+        "children": ["ft-00000001-0001-0001-0001-000000000041","ft-00000001-0001-0001-0001-0000000000c1","ft-00000001-0001-0001-0001-0000000000c2","ft-00000001-0001-0001-0001-0000000000c3","ft-00000001-0001-0001-0001-0000000000c4","ft-00000001-0001-0001-0001-0000000000c5","ft-00000001-0001-0001-0001-0000000000c6"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {"_id":"ft-00000001-0001-0001-0001-000000000041","tag":"div","classes":["s-ft-coltitle"],"children":["ft-00000001-0001-0001-0001-000000000042"],"type":"Block","data":{"tag":"div","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-000000000042","text":true,"v":"Servizi"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000c1","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000d1"],"type":"Link","data":{"link":{"url":"#servizi"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000d1","text":true,"v":"Campaign Films"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000c2","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000d2"],"type":"Link","data":{"link":{"url":"#servizi"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000d2","text":true,"v":"Branded Content"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000c3","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000d3"],"type":"Link","data":{"link":{"url":"#servizi"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000d3","text":true,"v":"Photography"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000c4","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000d4"],"type":"Link","data":{"link":{"url":"#servizi"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000d4","text":true,"v":"AI Production"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000c5","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000d5"],"type":"Link","data":{"link":{"url":"#servizi"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000d5","text":true,"v":"Motion"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000c6","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000d6"],"type":"Link","data":{"link":{"url":"#servizi"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000d6","text":true,"v":"Events & Live"},
+
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000050",
+        "tag": "div",
+        "classes": ["s-ft-column"],
+        "children": ["ft-00000001-0001-0001-0001-000000000051","ft-00000001-0001-0001-0001-0000000000e1","ft-00000001-0001-0001-0001-0000000000e2","ft-00000001-0001-0001-0001-0000000000e3","ft-00000001-0001-0001-0001-0000000000e4"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {"_id":"ft-00000001-0001-0001-0001-000000000051","tag":"div","classes":["s-ft-coltitle"],"children":["ft-00000001-0001-0001-0001-000000000052"],"type":"Block","data":{"tag":"div","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-000000000052","text":true,"v":"Connect"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000e1","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000f1"],"type":"Link","data":{"link":{"url":"#"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000f1","text":true,"v":"Instagram"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000e2","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000f2"],"type":"Link","data":{"link":{"url":"#"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000f2","text":true,"v":"LinkedIn"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000e3","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000f3"],"type":"Link","data":{"link":{"url":"#"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000f3","text":true,"v":"Vimeo"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000e4","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000f4"],"type":"Link","data":{"link":{"url":"mailto:hello@reactivedots.com"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000f4","text":true,"v":"hello@reactivedots.com"},
+
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000060",
+        "tag": "div",
+        "classes": ["s-ft-column"],
+        "children": ["ft-00000001-0001-0001-0001-000000000061","ft-00000001-0001-0001-0001-0000000000g1","ft-00000001-0001-0001-0001-0000000000g2","ft-00000001-0001-0001-0001-0000000000g3"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {"_id":"ft-00000001-0001-0001-0001-000000000061","tag":"div","classes":["s-ft-coltitle"],"children":["ft-00000001-0001-0001-0001-000000000062"],"type":"Block","data":{"tag":"div","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-000000000062","text":true,"v":"Info"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000g1","tag":"div","classes":["s-ft-coltext"],"children":["ft-00000001-0001-0001-0001-0000000000h1"],"type":"Block","data":{"tag":"div","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000h1","text":true,"v":"Torino, Italia"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000g2","tag":"div","classes":["s-ft-coltext"],"children":["ft-00000001-0001-0001-0001-0000000000h2"],"type":"Block","data":{"tag":"div","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000h2","text":true,"v":"P.IVA 00000000000"},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000g3","tag":"a","classes":["s-ft-collink"],"children":["ft-00000001-0001-0001-0001-0000000000h3"],"type":"Link","data":{"link":{"url":"https://simpolagency.com","target":"_blank"},"tag":"a","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-0000000000h3","text":true,"v":"Part of Simpol."},
+
+      {
+        "_id": "ft-00000001-0001-0001-0001-000000000090",
+        "tag": "div",
+        "classes": ["s-ft-bottom"],
+        "children": ["ft-00000001-0001-0001-0001-000000000091","ft-00000001-0001-0001-0001-000000000093"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {"_id":"ft-00000001-0001-0001-0001-000000000091","tag":"div","classes":["s-ft-copyright"],"children":["ft-00000001-0001-0001-0001-000000000092"],"type":"Block","data":{"tag":"div","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-000000000092","text":true,"v":"\u00a9 2025 REACTIVEDOTS \u2014 All rights reserved"},
+      {"_id":"ft-00000001-0001-0001-0001-000000000093","tag":"div","classes":["s-ft-copyright"],"children":["ft-00000001-0001-0001-0001-000000000094"],"type":"Block","data":{"tag":"div","text":true}},
+      {"_id":"ft-00000001-0001-0001-0001-000000000094","text":true,"v":"The Making Studio"}
+    ],
+    "styles": [
+      {
+        "_id": "s-ft-footer",
+        "fake": false, "type": "class", "name": "rd-footer", "namespace": "", "comb": "",
+        "styleLess": "position: relative; z-index: 1; background-color: hsla(240, 7.89%, 7.06%, 1.00); border-top-width: 1px; border-top-style: solid; border-top-color: hsla(240, 4.00%, 15.69%, 1.00); padding-top: 72px; padding-bottom: 8px;",
+        "variants": { "medium": { "styleLess": "padding-top: 60px;" }, "small": { "styleLess": "padding-top: 52px;" }, "tiny": { "styleLess": "padding-top: 44px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-inner",
+        "fake": false, "type": "class", "name": "rd-footer__inner", "namespace": "", "comb": "",
+        "styleLess": "max-width: 1300px; margin-left: auto; margin-right: auto; padding-left: 56px; padding-right: 56px;",
+        "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "padding-left: 24px; padding-right: 24px;" }, "tiny": { "styleLess": "padding-left: 20px; padding-right: 20px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-logowrap",
+        "fake": false, "type": "class", "name": "rd-footer__logo-wrap", "namespace": "", "comb": "",
+        "styleLess": "margin-bottom: 48px;",
+        "variants": { "medium": { "styleLess": "margin-bottom: 40px;" }, "small": { "styleLess": "margin-bottom: 32px;" }, "tiny": { "styleLess": "margin-bottom: 28px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-columns",
+        "fake": false, "type": "class", "name": "rd-footer__columns", "namespace": "", "comb": "",
+        "styleLess": "display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; grid-column-gap: 48px; grid-row-gap: 48px; padding-top: 8px; padding-bottom: 48px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: hsla(240, 4.00%, 15.69%, 1.00);",
+        "variants": { "medium": { "styleLess": "grid-template-columns: 1fr 1fr; grid-column-gap: 32px; grid-row-gap: 40px; padding-bottom: 40px;" }, "small": { "styleLess": "grid-column-gap: 28px; grid-row-gap: 36px; padding-bottom: 36px;" }, "tiny": { "styleLess": "grid-template-columns: 1fr; grid-row-gap: 28px; padding-bottom: 32px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-column",
+        "fake": false, "type": "class", "name": "rd-footer__column", "namespace": "", "comb": "",
+        "styleLess": "display: flex; flex-direction: column; align-items: flex-start; min-width: 0px;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-coltitle",
+        "fake": false, "type": "class", "name": "rd-footer__column-title", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(240, 14.29%, 96.47%, 1.00); margin-bottom: 20px;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-collink",
+        "fake": false, "type": "class", "name": "rd-footer__column-link", "namespace": "", "comb": "",
+        "styleLess": "display: block; font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 14px; color: hsla(0, 0.00%, 100.00%, 0.40); padding-top: 4px; padding-bottom: 4px; text-decoration: none;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-coltext",
+        "fake": false, "type": "class", "name": "rd-footer__column-text", "namespace": "", "comb": "",
+        "styleLess": "display: block; font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 14px; color: hsla(0, 0.00%, 100.00%, 0.30); padding-top: 4px; padding-bottom: 4px;",
+        "variants": {},
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-bottom",
+        "fake": false, "type": "class", "name": "rd-footer__bottom", "namespace": "", "comb": "",
+        "styleLess": "display: flex; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 32px; grid-column-gap: 16px; grid-row-gap: 16px;",
+        "variants": { "small": { "styleLess": "flex-wrap: wrap; padding-top: 24px; padding-bottom: 28px;" }, "tiny": { "styleLess": "flex-direction: column; align-items: flex-start; padding-top: 22px; padding-bottom: 24px;" } },
+        "children": [], "selector": null
+      },
+      {
+        "_id": "s-ft-copyright",
+        "fake": false, "type": "class", "name": "rd-footer__copyright", "namespace": "", "comb": "",
+        "styleLess": "font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 12px; color: hsla(0, 0.00%, 100.00%, 0.20);",
+        "variants": {},
+        "children": [], "selector": null
+      }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+function copyJSON(btn) {
+  var data = JSON.stringify(footerJSON);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

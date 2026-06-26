@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Webflow Paste — Project Template Page</title>
+<style>
+  body { font-family: system-ui; background: #111; color: #fff; padding: 40px; max-width: 900px; margin: 0 auto; }
+  h1 { margin-bottom: 8px; }
+  p.desc { color: #888; margin-bottom: 32px; }
+  .section { margin-bottom: 32px; padding: 24px; border: 1px solid #333; border-radius: 12px; }
+  .section h3 { margin: 0 0 8px; color: #FFD60A; }
+  .section p { color: #aaa; margin: 0 0 16px; font-size: 14px; }
+  .copy-btn { padding: 16px 32px; font-size: 16px; cursor: pointer; border: none; border-radius: 8px; background: #FFD60A; color: #080809; font-weight: 700; margin: 4px; }
+  .copy-btn:hover { opacity: 0.9; }
+  .copied { background: #4CAF50 !important; color: #fff !important; }
+  textarea.code-area { width: 100%; height: 380px; background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 11px; resize: vertical; margin-top: 12px; }
+  .bindings { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  .bindings th { background: #1a1a1a; color: #FFD60A; text-align: left; padding: 10px 12px; border: 1px solid #333; }
+  .bindings td { padding: 10px 12px; border: 1px solid #2a2a2a; color: #ccc; }
+  .bindings code { background: #1a1a1a; color: #FFD60A; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+  .step { background: #1a1a1a; padding: 16px 20px; border-left: 3px solid #FFD60A; margin-bottom: 12px; border-radius: 4px; }
+  .step strong { color: #FFD60A; }
+  kbd { background: #2a2a2a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Project Template Page — Webflow Paste</h1>
+<p class="desc">Struttura completa della pagina dettaglio progetto, identica al sito React. Include hero, stats, overview, sfida, approccio, video, workflow, <strong>gallery</strong>, progetti correlati. Spacing fedele al React (gap 72px tra sezioni). Glass effect + video bg + custom cursor + Apple border glow inclusi nell'embed.</p>
+
+<div class="section">
+  <h3>Workflow di setup</h3>
+  <div class="step"><strong>1.</strong> Webflow Designer &rarr; Pages &rarr; Projects &rarr; <strong>Template</strong> (creata automaticamente con la collection)</div>
+  <div class="step"><strong>2.</strong> Cancella tutto il contenuto attuale del template page</div>
+  <div class="step"><strong>3.</strong> Click "Copia Struttura" &rarr; vai nel canvas Webflow &rarr; <kbd>Cmd+V</kbd></div>
+  <div class="step"><strong>4.</strong> Aggiungi un blocco <strong>Embed</strong> come ULTIMO figlio dentro <code>rd-pdp</code> e incolla l'embed (sezione 2)</div>
+  <div class="step"><strong>5.</strong> Per ogni elemento testuale, click + pannello Settings &rarr; "Get text from..." &rarr; seleziona il field CMS (vedi tabella bindings)</div>
+  <div class="step"><strong>6.</strong> Per Video: dentro <code>rd-pdp__video-wrap</code> trascina un Video element &rarr; "Get video from..." &rarr; Video URL</div>
+  <div class="step"><strong>7.</strong> Per Gallery: dentro <code>rd-pdp__gallery</code> sostituisci il placeholder con un <strong>Lightbox</strong> component &rarr; "Use multi-image from..." &rarr; Gallery</div>
+  <div class="step"><strong>8.</strong> Per Related: trasforma il placeholder in Collection List filtrata (vedi sotto)</div>
+</div>
+
+<div class="section">
+  <h3>Step 1 — Copia Struttura Template</h3>
+  <p>Incolla nel template page in Webflow. Tutto il contenuto dinamico e placeholder, lo collegherai al CMS dopo.</p>
+  <button class="copy-btn" onclick="copyJSON('templateJSON', this)">Copia Struttura Template</button>
+</div>
+
+<div class="section">
+  <h3>Step 2 — Copia Embed (CSS + JS)</h3>
+  <p>Aggiungi un blocco <strong>Embed</strong> come ultimo figlio dentro la section <code>rd-pdp</code>. Questo embed gestisce: glass blur, video background, custom cursor, Apple border glow, lightbox gallery, navbar compact. <strong>Va SOLO nella template page</strong>, non nel sito globale.</p>
+  <button class="copy-btn" onclick="copyEmbed(this)">Copia Embed Template</button>
+  <details>
+    <summary style="cursor:pointer;color:#888;margin-top:12px">Mostra codice</summary>
+    <textarea class="code-area" id="embed-code" readonly></textarea>
+  </details>
+</div>
+
+<div class="section">
+  <h3>Step 3 — Tabella Bindings</h3>
+  <p>Per ogni elemento qui sotto, selezionalo nel Designer e collega il field CMS corrispondente.</p>
+  <table class="bindings">
+    <thead>
+      <tr><th>Classe elemento</th><th>Field CMS</th><th>Tipo binding</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>rd-pdp__hero-img</code></td><td>Cover Image</td><td>Get image from</td></tr>
+      <tr><td><code>rd-pdp__category</code></td><td>Category</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__title</code></td><td>Name</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__meta-value</code> (Cliente)</td><td>Client</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__meta-value</code> (Anno)</td><td>Year</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__meta-value</code> (Durata)</td><td>Duration</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__meta-value</code> (Team)</td><td>Team Size + " persone"</td><td>Get text from + suffisso</td></tr>
+      <tr><td><code>rd-pdp__stat-value</code> #1, #2, #3</td><td>Stat 1/2/3 Title</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__stat-label</code> #1, #2, #3</td><td>Stat 1/2/3 Subtitle</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__overview-text</code></td><td>Description</td><td>Sostituisci con Rich Text Block bound</td></tr>
+      <tr><td><code>rd-pdp__deliverables-value</code></td><td>Deliverables</td><td>Get text from</td></tr>
+      <tr><td><code>rd-pdp__col-text</code> (Sfida)</td><td>Challenge</td><td>Sostituisci con Rich Text Block</td></tr>
+      <tr><td><code>rd-pdp__col-text</code> (Approccio)</td><td>Approach</td><td>Sostituisci con Rich Text Block</td></tr>
+      <tr><td><code>rd-pdp__video-wrap</code></td><td>Video URL</td><td>Trascina Video element + bind</td></tr>
+      <tr><td><code>rd-pdp__wf-label</code> (1-8)</td><td>Workflow Step 1-8</td><td>Get text from + Conditional Visibility "is set"</td></tr>
+      <tr><td><code>rd-pdp__gallery</code> (placeholder)</td><td>Gallery (Multi-Image)</td><td>Sostituisci con Webflow Lightbox component</td></tr>
+      <tr><td><code>rd-pdp__related-grid</code></td><td>Projects (filtered)</td><td>Sostituisci con Collection List + filtro Category + exclude current + limit 3</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   PROJECT TEMPLATE PAGE — JSON STRUCTURE
+   Spacing identico al sito React (body flex column gap 72px)
+   v2: glass effect, centered hero, white section titles,
+       removed services+equipment section
+   ════════════════════════════════════════════════════════════ */
+var templateJSON = {
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "pdp-pg-001",
+        "tag": "section",
+        "classes": ["s-pdp-page"],
+        "children": ["pdp-hr-001", "pdp-bd-001"],
+        "type": "Section",
+        "data": { "tag": "section", "text": false }
+      },
+
+      {
+        "_id": "pdp-hr-001",
+        "tag": "div",
+        "classes": ["s-pdp-hero"],
+        "children": ["pdp-hr-bg", "pdp-hr-inner"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pdp-hr-bg",
+        "tag": "div",
+        "classes": ["s-pdp-herobg"],
+        "children": ["pdp-hr-img", "pdp-hr-overlay"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pdp-hr-img",
+        "tag": "img",
+        "classes": ["s-pdp-heroimg"],
+        "children": [],
+        "type": "Image",
+        "data": { "attr": { "src": "https://dummyimage.com/1600x900/1a1a1d/333.png&text=Cover", "alt": "Project cover", "loading": "eager" } }
+      },
+      {
+        "_id": "pdp-hr-overlay",
+        "tag": "div",
+        "classes": ["s-pdp-herooverlay"],
+        "children": [],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pdp-hr-inner",
+        "tag": "div",
+        "classes": ["s-pdp-heroinner"],
+        "children": ["pdp-hr-back", "pdp-hr-cat", "pdp-hr-title", "pdp-hr-meta"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      {
+        "_id": "pdp-hr-back",
+        "tag": "a",
+        "classes": ["s-pdp-backlink"],
+        "children": ["pdp-hr-back-t"],
+        "type": "Link",
+        "data": { "link": { "url": "/progetti" }, "tag": "a", "text": true }
+      },
+      { "_id": "pdp-hr-back-t", "text": true, "v": "\u2190 Torna ai progetti" },
+
+      {
+        "_id": "pdp-hr-cat",
+        "tag": "div",
+        "classes": ["s-pdp-category"],
+        "children": ["pdp-hr-cat-t"],
+        "type": "Block",
+        "data": { "tag": "div", "text": true }
+      },
+      { "_id": "pdp-hr-cat-t", "text": true, "v": "[Bind: Category]" },
+
+      {
+        "_id": "pdp-hr-title",
+        "tag": "h1",
+        "classes": ["s-pdp-title"],
+        "children": ["pdp-hr-title-t"],
+        "type": "Heading",
+        "data": { "tag": "h1", "text": true }
+      },
+      { "_id": "pdp-hr-title-t", "text": true, "v": "[Bind: Name]" },
+
+      {
+        "_id": "pdp-hr-meta",
+        "tag": "div",
+        "classes": ["s-pdp-herometa"],
+        "children": ["pdp-hr-mi1", "pdp-hr-mi2", "pdp-hr-mi3", "pdp-hr-mi4"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      { "_id": "pdp-hr-mi1", "tag": "div", "classes": ["s-pdp-metaitem"], "children": ["pdp-hr-mi1-l", "pdp-hr-mi1-v"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-hr-mi1-l", "tag": "div", "classes": ["s-pdp-metalabel"], "children": ["pdp-hr-mi1-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi1-l-t", "text": true, "v": "Cliente" },
+      { "_id": "pdp-hr-mi1-v", "tag": "div", "classes": ["s-pdp-metavalue"], "children": ["pdp-hr-mi1-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi1-v-t", "text": true, "v": "[Bind: Client]" },
+
+      { "_id": "pdp-hr-mi2", "tag": "div", "classes": ["s-pdp-metaitem"], "children": ["pdp-hr-mi2-l", "pdp-hr-mi2-v"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-hr-mi2-l", "tag": "div", "classes": ["s-pdp-metalabel"], "children": ["pdp-hr-mi2-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi2-l-t", "text": true, "v": "Anno" },
+      { "_id": "pdp-hr-mi2-v", "tag": "div", "classes": ["s-pdp-metavalue"], "children": ["pdp-hr-mi2-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi2-v-t", "text": true, "v": "[Bind: Year]" },
+
+      { "_id": "pdp-hr-mi3", "tag": "div", "classes": ["s-pdp-metaitem"], "children": ["pdp-hr-mi3-l", "pdp-hr-mi3-v"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-hr-mi3-l", "tag": "div", "classes": ["s-pdp-metalabel"], "children": ["pdp-hr-mi3-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi3-l-t", "text": true, "v": "Durata" },
+      { "_id": "pdp-hr-mi3-v", "tag": "div", "classes": ["s-pdp-metavalue"], "children": ["pdp-hr-mi3-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi3-v-t", "text": true, "v": "[Bind: Duration]" },
+
+      { "_id": "pdp-hr-mi4", "tag": "div", "classes": ["s-pdp-metaitem"], "children": ["pdp-hr-mi4-l", "pdp-hr-mi4-v"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-hr-mi4-l", "tag": "div", "classes": ["s-pdp-metalabel"], "children": ["pdp-hr-mi4-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi4-l-t", "text": true, "v": "Team" },
+      { "_id": "pdp-hr-mi4-v", "tag": "div", "classes": ["s-pdp-metavalue"], "children": ["pdp-hr-mi4-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-hr-mi4-v-t", "text": true, "v": "[Bind: Team Size] persone" },
+
+      {
+        "_id": "pdp-bd-001",
+        "tag": "div",
+        "classes": ["s-pdp-body"],
+        "children": ["pdp-st-001", "pdp-ov-001", "pdp-dl-001", "pdp-ch-001", "pdp-vd-001", "pdp-wf-001", "pdp-gl-001", "pdp-rl-001"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+
+      {
+        "_id": "pdp-st-001",
+        "tag": "div",
+        "classes": ["s-pdp-stats"],
+        "children": ["pdp-st-i1", "pdp-st-i2", "pdp-st-i3"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-st-i1", "tag": "div", "classes": ["s-pdp-statitem"], "children": ["pdp-st-i1-v", "pdp-st-i1-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-st-i1-v", "tag": "div", "classes": ["s-pdp-statvalue"], "children": ["pdp-st-i1-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i1-v-t", "text": true, "v": "[Bind: Stat 1 Title]" },
+      { "_id": "pdp-st-i1-l", "tag": "div", "classes": ["s-pdp-statlabel"], "children": ["pdp-st-i1-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i1-l-t", "text": true, "v": "[Bind: Stat 1 Subtitle]" },
+
+      { "_id": "pdp-st-i2", "tag": "div", "classes": ["s-pdp-statitem"], "children": ["pdp-st-i2-v", "pdp-st-i2-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-st-i2-v", "tag": "div", "classes": ["s-pdp-statvalue"], "children": ["pdp-st-i2-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i2-v-t", "text": true, "v": "[Bind: Stat 2 Title]" },
+      { "_id": "pdp-st-i2-l", "tag": "div", "classes": ["s-pdp-statlabel"], "children": ["pdp-st-i2-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i2-l-t", "text": true, "v": "[Bind: Stat 2 Subtitle]" },
+
+      { "_id": "pdp-st-i3", "tag": "div", "classes": ["s-pdp-statitem"], "children": ["pdp-st-i3-v", "pdp-st-i3-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-st-i3-v", "tag": "div", "classes": ["s-pdp-statvalue"], "children": ["pdp-st-i3-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i3-v-t", "text": true, "v": "[Bind: Stat 3 Title]" },
+      { "_id": "pdp-st-i3-l", "tag": "div", "classes": ["s-pdp-statlabel"], "children": ["pdp-st-i3-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-st-i3-l-t", "text": true, "v": "[Bind: Stat 3 Subtitle]" },
+
+      {
+        "_id": "pdp-ov-001",
+        "tag": "div",
+        "classes": ["s-pdp-overview"],
+        "children": ["pdp-ov-h", "pdp-ov-text"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-ov-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-ov-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-ov-h-t", "text": true, "v": "Il Progetto" },
+      { "_id": "pdp-ov-text", "tag": "div", "classes": ["s-pdp-overviewtext"], "children": ["pdp-ov-text-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-ov-text-t", "text": true, "v": "[Bind: Description] \u2014 sostituisci questo div con un Rich Text Block bound al field Description" },
+
+      {
+        "_id": "pdp-dl-001",
+        "tag": "div",
+        "classes": ["s-pdp-deliverables"],
+        "children": ["pdp-dl-l", "pdp-dl-v"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-dl-l", "tag": "div", "classes": ["s-pdp-dlabel"], "children": ["pdp-dl-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-dl-l-t", "text": true, "v": "DELIVERABLES" },
+      { "_id": "pdp-dl-v", "tag": "div", "classes": ["s-pdp-dvalue"], "children": ["pdp-dl-v-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-dl-v-t", "text": true, "v": "[Bind: Deliverables]" },
+
+      {
+        "_id": "pdp-ch-001",
+        "tag": "div",
+        "classes": ["s-pdp-row"],
+        "children": ["pdp-ch-c1", "pdp-ch-c2"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-ch-c1", "tag": "div", "classes": ["s-pdp-col"], "children": ["pdp-ch-c1-h", "pdp-ch-c1-t"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-ch-c1-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-ch-c1-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-ch-c1-h-t", "text": true, "v": "La Sfida" },
+      { "_id": "pdp-ch-c1-t", "tag": "div", "classes": ["s-pdp-coltext"], "children": ["pdp-ch-c1-t-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-ch-c1-t-t", "text": true, "v": "[Bind: Challenge] \u2014 sostituisci con Rich Text Block" },
+
+      { "_id": "pdp-ch-c2", "tag": "div", "classes": ["s-pdp-col"], "children": ["pdp-ch-c2-h", "pdp-ch-c2-t"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-ch-c2-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-ch-c2-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-ch-c2-h-t", "text": true, "v": "Il Nostro Approccio" },
+      { "_id": "pdp-ch-c2-t", "tag": "div", "classes": ["s-pdp-coltext"], "children": ["pdp-ch-c2-t-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-ch-c2-t-t", "text": true, "v": "[Bind: Approach] \u2014 sostituisci con Rich Text Block" },
+
+      {
+        "_id": "pdp-vd-001",
+        "tag": "div",
+        "classes": ["s-pdp-videosection"],
+        "children": ["pdp-vd-h", "pdp-vd-w"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-vd-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-vd-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-vd-h-t", "text": true, "v": "Showreel" },
+      { "_id": "pdp-vd-w", "tag": "div", "classes": ["s-pdp-videowrap"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      {
+        "_id": "pdp-wf-001",
+        "tag": "div",
+        "classes": ["s-pdp-workflowsection"],
+        "children": ["pdp-wf-h", "pdp-wf-grid"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-wf-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-wf-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-wf-h-t", "text": true, "v": "Il Nostro Workflow" },
+      { "_id": "pdp-wf-grid", "tag": "div", "classes": ["s-pdp-workflow"], "children": ["pdp-wf-s1","pdp-wf-s2","pdp-wf-s3","pdp-wf-s4","pdp-wf-s5","pdp-wf-s6","pdp-wf-s7","pdp-wf-s8"], "type": "Block", "data": { "tag": "div", "text": false } },
+
+      { "_id": "pdp-wf-s1", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s1-n","pdp-wf-s1-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s1-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s1-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s1-n-t", "text": true, "v": "01" },
+      { "_id": "pdp-wf-s1-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s1-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s1-l-t", "text": true, "v": "[Bind: Workflow Step 1]" },
+
+      { "_id": "pdp-wf-s2", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s2-n","pdp-wf-s2-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s2-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s2-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s2-n-t", "text": true, "v": "02" },
+      { "_id": "pdp-wf-s2-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s2-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s2-l-t", "text": true, "v": "[Bind: Workflow Step 2]" },
+
+      { "_id": "pdp-wf-s3", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s3-n","pdp-wf-s3-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s3-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s3-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s3-n-t", "text": true, "v": "03" },
+      { "_id": "pdp-wf-s3-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s3-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s3-l-t", "text": true, "v": "[Bind: Workflow Step 3]" },
+
+      { "_id": "pdp-wf-s4", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s4-n","pdp-wf-s4-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s4-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s4-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s4-n-t", "text": true, "v": "04" },
+      { "_id": "pdp-wf-s4-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s4-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s4-l-t", "text": true, "v": "[Bind: Workflow Step 4]" },
+
+      { "_id": "pdp-wf-s5", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s5-n","pdp-wf-s5-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s5-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s5-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s5-n-t", "text": true, "v": "05" },
+      { "_id": "pdp-wf-s5-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s5-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s5-l-t", "text": true, "v": "[Bind: Workflow Step 5]" },
+
+      { "_id": "pdp-wf-s6", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s6-n","pdp-wf-s6-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s6-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s6-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s6-n-t", "text": true, "v": "06" },
+      { "_id": "pdp-wf-s6-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s6-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s6-l-t", "text": true, "v": "[Bind: Workflow Step 6]" },
+
+      { "_id": "pdp-wf-s7", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s7-n","pdp-wf-s7-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s7-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s7-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s7-n-t", "text": true, "v": "07" },
+      { "_id": "pdp-wf-s7-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s7-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s7-l-t", "text": true, "v": "[Bind: Workflow Step 7]" },
+
+      { "_id": "pdp-wf-s8", "tag": "div", "classes": ["s-pdp-wfstep"], "children": ["pdp-wf-s8-n","pdp-wf-s8-l"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-wf-s8-n", "tag": "div", "classes": ["s-pdp-wfnum"], "children": ["pdp-wf-s8-n-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s8-n-t", "text": true, "v": "08" },
+      { "_id": "pdp-wf-s8-l", "tag": "div", "classes": ["s-pdp-wflabel"], "children": ["pdp-wf-s8-l-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-wf-s8-l-t", "text": true, "v": "[Bind: Workflow Step 8]" },
+
+      {
+        "_id": "pdp-gl-001",
+        "tag": "div",
+        "classes": ["s-pdp-gallerysection"],
+        "children": ["pdp-gl-h", "pdp-gl-grid"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-gl-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-gl-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-gl-h-t", "text": true, "v": "Gallery" },
+      { "_id": "pdp-gl-grid", "tag": "div", "classes": ["s-pdp-gallery"], "children": ["pdp-gl-i1", "pdp-gl-i2"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-gl-i1", "tag": "div", "classes": ["s-pdp-galleryitem"], "children": ["pdp-gl-i1-img"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-gl-i1-img", "tag": "img", "classes": ["s-pdp-galleryimg"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/800x450/1a1a1d/333.png&text=Gallery+1", "alt": "Gallery 1", "loading": "lazy" } } },
+      { "_id": "pdp-gl-i2", "tag": "div", "classes": ["s-pdp-galleryitem"], "children": ["pdp-gl-i2-img"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-gl-i2-img", "tag": "img", "classes": ["s-pdp-galleryimg"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/800x450/1a1a1d/333.png&text=Gallery+2", "alt": "Gallery 2", "loading": "lazy" } } },
+
+      {
+        "_id": "pdp-rl-001",
+        "tag": "div",
+        "classes": ["s-pdp-relatedsection"],
+        "children": ["pdp-rl-h", "pdp-rl-grid"],
+        "type": "Block",
+        "data": { "tag": "div", "text": false }
+      },
+      { "_id": "pdp-rl-h", "tag": "h3", "classes": ["s-pdp-sectiontitle"], "children": ["pdp-rl-h-t"], "type": "Heading", "data": { "tag": "h3", "text": true } },
+      { "_id": "pdp-rl-h-t", "text": true, "v": "Progetti Correlati" },
+      { "_id": "pdp-rl-grid", "tag": "div", "classes": ["s-pdp-relatedgrid", "s-pdp-related-list"], "children": ["pdp-rl-card"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-rl-card", "tag": "div", "classes": ["s-pdp-relatedcard"], "children": ["pdp-rl-card-img", "pdp-rl-card-overlay", "pdp-rl-card-content"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-rl-card-img", "tag": "img", "classes": ["s-pdp-relatedimg"], "children": [], "type": "Image", "data": { "attr": { "src": "https://dummyimage.com/600x900/1a1a1d/333.png&text=Related", "alt": "Related project", "loading": "lazy" } } },
+      { "_id": "pdp-rl-card-overlay", "tag": "div", "classes": ["s-pdp-relatedoverlay"], "children": [], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-rl-card-content", "tag": "div", "classes": ["s-pdp-relatedcontent"], "children": ["pdp-rl-card-cat", "pdp-rl-card-title"], "type": "Block", "data": { "tag": "div", "text": false } },
+      { "_id": "pdp-rl-card-cat", "tag": "div", "classes": ["s-pdp-relatedcat"], "children": ["pdp-rl-card-cat-t"], "type": "Block", "data": { "tag": "div", "text": true } },
+      { "_id": "pdp-rl-card-cat-t", "text": true, "v": "[Bind: Category]" },
+      { "_id": "pdp-rl-card-title", "tag": "h4", "classes": ["s-pdp-relatedtitle"], "children": ["pdp-rl-card-title-t"], "type": "Heading", "data": { "tag": "h4", "text": true } },
+      { "_id": "pdp-rl-card-title-t", "text": true, "v": "[Bind: Name]" }
+    ],
+    "styles": [
+      { "_id": "s-pdp-page", "fake": false, "type": "class", "name": "rd-pdp", "namespace": "", "comb": "", "styleLess": "position: relative; z-index: 1; background-color: transparent; color: hsla(240,14.29%,96.47%,1); min-height: 100vh;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-hero", "fake": false, "type": "class", "name": "rd-pdp__hero", "namespace": "", "comb": "", "styleLess": "position: relative; height: 70vh; min-height: 400px; overflow: hidden;", "variants": { "small": { "styleLess": "height: 60vh; min-height: 360px;" }, "tiny": { "styleLess": "height: 55vh;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-herobg", "fake": false, "type": "class", "name": "rd-pdp__hero-bg", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; z-index: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-heroimg", "fake": false, "type": "class", "name": "rd-pdp__hero-img", "namespace": "", "comb": "", "styleLess": "width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%); mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-herooverlay", "fake": false, "type": "class", "name": "rd-pdp__hero-overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: linear-gradient(to top, transparent 0%, rgba(8,8,9,0.3) 25%, rgba(8,8,9,0.6) 50%, rgba(8,8,9,0.5) 100%);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-heroinner", "fake": false, "type": "class", "name": "rd-pdp__hero-inner", "namespace": "", "comb": "", "styleLess": "position: absolute; bottom: 60px; left: 0px; right: 0px; padding-left: 64px; padding-right: 64px; max-width: 1100px; margin-left: auto; margin-right: auto; display: flex; flex-direction: column; gap: 16px; z-index: 1; text-align: center; align-items: center;", "variants": { "medium": { "styleLess": "padding-left: 40px; padding-right: 40px;" }, "small": { "styleLess": "bottom: 40px; padding-left: 24px; padding-right: 24px;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-backlink", "fake": false, "type": "class", "name": "rd-pdp__back-link", "namespace": "", "comb": "", "styleLess": "display: inline-block; font-family: Barlow, sans-serif; font-weight: 500; font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 8px; transition: color 0.3s ease;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-category", "fake": false, "type": "class", "name": "rd-pdp__category", "namespace": "", "comb": "", "styleLess": "font-family: Barlow Condensed, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-title", "fake": false, "type": "class", "name": "rd-pdp__title", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 56px; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240,14.29%,96.47%,1); line-height: 1; margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 44px;" }, "tiny": { "styleLess": "font-size: 32px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-pdp-herometa", "fake": false, "type": "class", "name": "rd-pdp__hero-meta", "namespace": "", "comb": "", "styleLess": "display: flex; flex-wrap: wrap; gap: 32px; margin-top: 8px;", "variants": { "small": { "styleLess": "gap: 24px;" }, "tiny": { "styleLess": "flex-direction: column; gap: 16px;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-metaitem", "fake": false, "type": "class", "name": "rd-pdp__meta-item", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 4px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-metalabel", "fake": false, "type": "class", "name": "rd-pdp__meta-label", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 400; font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-metavalue", "fake": false, "type": "class", "name": "rd-pdp__meta-value", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 500; font-size: 15px; color: hsla(240,14.29%,96.47%,1);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-body", "fake": false, "type": "class", "name": "rd-pdp__body", "namespace": "", "comb": "", "styleLess": "max-width: 1100px; margin-left: auto; margin-right: auto; padding-top: 80px; padding-right: 64px; padding-bottom: 100px; padding-left: 64px; display: flex; flex-direction: column; gap: 72px;", "variants": { "medium": { "styleLess": "padding-top: 64px; padding-right: 40px; padding-bottom: 80px; padding-left: 40px; gap: 64px;" }, "small": { "styleLess": "padding-top: 56px; padding-right: 24px; padding-bottom: 72px; padding-left: 24px; gap: 56px;" }, "tiny": { "styleLess": "padding-top: 48px; padding-bottom: 64px; gap: 48px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-pdp-stats", "fake": false, "type": "class", "name": "rd-pdp__stats", "namespace": "", "comb": "", "styleLess": "display: flex; justify-content: center; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.08); background-color: rgba(255,255,255,0.06); border-radius: 5px; overflow: hidden;", "variants": { "small": { "styleLess": "flex-direction: column;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-statitem", "fake": false, "type": "class", "name": "rd-pdp__stat-item", "namespace": "", "comb": "", "styleLess": "flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 28px; padding-right: 16px; padding-bottom: 28px; padding-left: 16px; border-right-width: 1px; border-right-style: solid; border-right-color: rgba(255,255,255,0.06); border-radius: 5px;", "variants": { "small": { "styleLess": "border-right-width: 0px; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: rgba(255,255,255,0.06);" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-statvalue", "fake": false, "type": "class", "name": "rd-pdp__stat-value", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 40px; color: hsla(48,100%,52.16%,1); letter-spacing: 0.05em; line-height: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-statlabel", "fake": false, "type": "class", "name": "rd-pdp__stat-label", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 400; font-size: 12px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; text-align: center;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-overview", "fake": false, "type": "class", "name": "rd-pdp__overview", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 16px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-sectiontitle", "fake": false, "type": "class", "name": "rd-pdp__section-title", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 20px; text-transform: uppercase; letter-spacing: 0.1em; color: hsla(240,14.29%,96.47%,1); margin-top: 0px; margin-bottom: 0px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-overviewtext", "fake": false, "type": "class", "name": "rd-pdp__overview-text", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 300; font-size: 18px; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 800px; margin-top: 0px; margin-bottom: 0px;", "variants": { "small": { "styleLess": "font-size: 16px;" } }, "children": [], "selector": null },
+
+      { "_id": "s-pdp-deliverables", "fake": false, "type": "class", "name": "rd-pdp__deliverables", "namespace": "", "comb": "", "styleLess": "display: flex; align-items: center; gap: 20px; padding-top: 20px; padding-right: 28px; padding-bottom: 20px; padding-left: 28px; background-color: rgba(255,214,10,0.04); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,214,10,0.12); border-right-color: rgba(255,214,10,0.12); border-bottom-color: rgba(255,214,10,0.12); border-left-color: rgba(255,214,10,0.12); border-radius: 5px;", "variants": { "small": { "styleLess": "flex-direction: column; align-items: flex-start; gap: 8px; padding-right: 20px; padding-left: 20px;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-dlabel", "fake": false, "type": "class", "name": "rd-pdp__deliverables-label", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0.15em; color: hsla(48,100%,52.16%,1); flex-shrink: 0;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-dvalue", "fake": false, "type": "class", "name": "rd-pdp__deliverables-value", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 400; font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.5;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-row", "fake": false, "type": "class", "name": "rd-pdp__row", "namespace": "", "comb": "", "styleLess": "display: flex; gap: 48px;", "variants": { "small": { "styleLess": "flex-direction: column; gap: 36px;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-col", "fake": false, "type": "class", "name": "rd-pdp__col", "namespace": "", "comb": "", "styleLess": "flex: 1; display: flex; flex-direction: column; gap: 16px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-coltext", "fake": false, "type": "class", "name": "rd-pdp__col-text", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 300; font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.6); margin-top: 0px; margin-bottom: 0px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-videosection", "fake": false, "type": "class", "name": "rd-pdp__video-section", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 20px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-videowrap", "fake": false, "type": "class", "name": "rd-pdp__video-wrap", "namespace": "", "comb": "", "styleLess": "position: relative; width: 100%; padding-bottom: 56.25%; overflow: hidden; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.08); background-color: rgba(255,255,255,0.06); border-radius: 5px;", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-workflowsection", "fake": false, "type": "class", "name": "rd-pdp__workflow-section", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 24px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-workflow", "fake": false, "type": "class", "name": "rd-pdp__workflow", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); grid-column-gap: 16px; grid-row-gap: 16px;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr 1fr;" }, "tiny": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-wfstep", "fake": false, "type": "class", "name": "rd-pdp__wf-step", "namespace": "", "comb": "", "styleLess": "background-color: rgba(255,255,255,0.06); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.08); padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.2s ease; border-radius: 5px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-wfnum", "fake": false, "type": "class", "name": "rd-pdp__wf-num", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 28px; color: hsla(48,100%,52.16%,1); opacity: 0.5; line-height: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-wflabel", "fake": false, "type": "class", "name": "rd-pdp__wf-label", "namespace": "", "comb": "", "styleLess": "font-family: Barlow, sans-serif; font-weight: 500; font-size: 14px; color: hsla(240,14.29%,96.47%,1);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-gallerysection", "fake": false, "type": "class", "name": "rd-pdp__gallery-section", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 24px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-gallery", "fake": false, "type": "class", "name": "rd-pdp__gallery", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 16px; grid-row-gap: 16px;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-galleryitem", "fake": false, "type": "class", "name": "rd-pdp__gallery-item", "namespace": "", "comb": "", "styleLess": "position: relative; overflow: hidden; padding-bottom: 56.25%; cursor: pointer; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: rgba(255,255,255,0.08); border-right-color: rgba(255,255,255,0.08); border-bottom-color: rgba(255,255,255,0.08); border-left-color: rgba(255,255,255,0.08); border-radius: 5px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-galleryimg", "fake": false, "type": "class", "name": "rd-pdp__gallery-img", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);", "variants": {}, "children": [], "selector": null },
+
+      { "_id": "s-pdp-relatedsection", "fake": false, "type": "class", "name": "rd-pdp__related-section", "namespace": "", "comb": "", "styleLess": "display: flex; flex-direction: column; gap: 24px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedgrid", "fake": false, "type": "class", "name": "rd-pdp__related-grid", "namespace": "", "comb": "", "styleLess": "display: grid; grid-template-columns: 1fr 1fr 1fr; grid-column-gap: 16px; grid-row-gap: 16px;", "variants": { "small": { "styleLess": "grid-template-columns: 1fr;" } }, "children": [], "selector": null },
+      { "_id": "s-pdp-related-list", "fake": false, "type": "class", "name": "rd-pdp__related-list", "namespace": "", "comb": "&", "styleLess": "", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedcard", "fake": false, "type": "class", "name": "rd-pdp__related-card", "namespace": "", "comb": "", "styleLess": "position: relative; overflow: hidden; padding-bottom: 177.77%; cursor: pointer; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-style: solid; border-right-style: solid; border-bottom-style: solid; border-left-style: solid; border-top-color: hsla(240,4%,15.69%,1); border-right-color: hsla(240,4%,15.69%,1); border-bottom-color: hsla(240,4%,15.69%,1); border-left-color: hsla(240,4%,15.69%,1); transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease; border-radius: 5px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedimg", "fake": false, "type": "class", "name": "rd-pdp__related-img", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedoverlay", "fake": false, "type": "class", "name": "rd-pdp__related-overlay", "namespace": "", "comb": "", "styleLess": "position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; background-image: linear-gradient(to top, rgba(8,8,9,0.85) 0%, rgba(8,8,9,0.2) 50%, transparent 100%);", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedcontent", "fake": false, "type": "class", "name": "rd-pdp__related-content", "namespace": "", "comb": "", "styleLess": "position: absolute; bottom: 24px; left: 24px; right: 24px; z-index: 1;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedcat", "fake": false, "type": "class", "name": "rd-pdp__related-cat", "namespace": "", "comb": "", "styleLess": "display: block; font-family: Barlow Condensed, sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: hsla(48,100%,52.16%,1); opacity: 0.8; margin-bottom: 8px;", "variants": {}, "children": [], "selector": null },
+      { "_id": "s-pdp-relatedtitle", "fake": false, "type": "class", "name": "rd-pdp__related-title", "namespace": "", "comb": "", "styleLess": "font-family: Big Shoulders Display, sans-serif; font-weight: 900; font-size: 22px; text-transform: uppercase; letter-spacing: 0.01em; color: hsla(240,14.29%,96.47%,1); line-height: 0.88; margin-top: 0px; margin-bottom: 0px;", "variants": {}, "children": [], "selector": null }
+    ],
+    "assets": [],
+    "ix1": [],
+    "ix2": { "interactions": [], "events": [], "actionLists": [] }
+  },
+  "meta": {
+    "unlinkedSymbolCount": 0,
+    "droppedLinks": 0,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   EMBED CODE — DA INCOLLARE NELL'EMBED DENTRO IL TEMPLATE
+   v2: glass blur, video bg, custom cursor, Apple border glow, navbar
+   ════════════════════════════════════════════════════════════ */
+var embedCode = String.raw`<style>
+/* ── Page base (fallback) ── */
+.rd-pdp { position: relative; z-index: 1; background: transparent; color: #F5F5F7; min-height: 100vh; }
+
+/* ── Blur bg from cover ── */
+.rd-pdp__bg-blur {
+  position: fixed; inset: 0; z-index: -1;
+  background-size: cover; background-position: center;
+  filter: blur(80px) saturate(1.4);
+  opacity: 0.18;
+  transform: scale(1.2);
+  pointer-events: none;
+}
+.rd-pdp__bg-blur::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, #080809 80%);
+}
+
+/* ── Apple border glow @property ── */
+@property --rd-card-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: true;
+}
+:root { --rd-card-angle: 0deg; }
+
+/* ── Video background ── */
+.rd-video-bg {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden; pointer-events: none; z-index: 0; background: #080809;
+}
+.rd-video-bg::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(8,8,9,0.35);
+  z-index: 1; pointer-events: none;
+}
+.rd-video-bg__base {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw; height: 100vh; object-fit: cover;
+  opacity: 0.45; mix-blend-mode: screen; pointer-events: none;
+}
+.rd-video-bg__yellow {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw; height: 100vh; object-fit: cover;
+  opacity: 0.9; mix-blend-mode: screen; pointer-events: none;
+  filter: sepia(1) saturate(10) hue-rotate(30deg) brightness(1.25);
+  -webkit-mask-image: radial-gradient(circle 280px at var(--mx,-9999px) var(--my,-9999px), black 0%, black 30%, transparent 70%);
+  mask-image: radial-gradient(circle 280px at var(--mx,-9999px) var(--my,-9999px), black 0%, black 30%, transparent 70%);
+  will-change: mask-image;
+}
+@media (max-width: 768px) { .rd-video-bg__yellow { display: none; } }
+
+/* ── Custom cursor ── */
+.rd-cursor-dot, .rd-cursor-ring {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; will-change: transform;
+}
+.rd-cursor-dot {
+  width: 14px; height: 14px; z-index: 99999;
+  filter: drop-shadow(0 0 6px rgba(255,214,10,0.5));
+}
+.rd-cursor-ring {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,214,10,0.4);
+  z-index: 99998;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+body.rd-cursor-hover .rd-cursor-ring { width: 56px; height: 56px; }
+@media (max-width: 768px) { .rd-cursor-dot, .rd-cursor-ring { display: none !important; } }
+
+/* ── Hero image cinematic zoom (scale 1.08 → 1 on load) ── */
+@keyframes rdPdpHeroZoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.rd-pdp__hero-img {
+  animation: rdPdpHeroZoom 14s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+
+/* ── Glass blur on card elements ── */
+.rd-pdp__stats,
+.rd-pdp__wf-step,
+.rd-pdp__deliverables,
+.rd-pdp__video-wrap,
+.rd-pdp__gallery-item,
+.rd-pdp__related-card {
+  backdrop-filter: blur(40px) saturate(1.3);
+  -webkit-backdrop-filter: blur(40px) saturate(1.3);
+  isolation: isolate;
+}
+
+/* ── Apple rotating border glow on ALL glass elements ── */
+.rd-pdp__stats::after,
+.rd-pdp__wf-step::after,
+.rd-pdp__deliverables::after,
+.rd-pdp__video-wrap::after,
+.rd-pdp__gallery-item::after,
+.rd-pdp__related-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--rd-card-angle),
+    transparent 0deg, transparent 230deg,
+    rgba(255,214,10,0.15) 270deg, rgba(255,214,10,0.9) 315deg,
+    rgba(255,214,10,0.4) 340deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.rd-pdp__stats:hover::after,
+.rd-pdp__wf-step:hover::after,
+.rd-pdp__deliverables:hover::after,
+.rd-pdp__video-wrap:hover::after,
+.rd-pdp__gallery-item:hover::after,
+.rd-pdp__related-card:hover::after { opacity: 1; }
+
+/* ── Back link hover ── */
+.rd-pdp__back-link:hover { color: #FFD60A; }
+
+/* ── Workflow step hover ── */
+.rd-pdp__wf-step:hover {
+  border-color: rgba(255,214,10,0.3) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+
+/* ── Video wrap hover ── */
+.rd-pdp__video-wrap:hover {
+  border-color: rgba(255,214,10,0.15) !important;
+  box-shadow: 0 0 60px rgba(255,214,10,0.1), 0 0 120px rgba(255,214,10,0.04);
+}
+
+/* ── Gallery item hover ── */
+.rd-pdp__gallery-item img { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.rd-pdp__gallery-item:hover img { transform: scale(1.05); }
+.rd-pdp__gallery-item:hover {
+  border-color: rgba(255,214,10,0.15) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+}
+
+/* ── Related card hover ── */
+.rd-pdp__related-card:hover {
+  border-color: rgba(255,214,10,0.15) !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(255,214,10,0.03);
+  transform: translateY(-6px);
+}
+.rd-pdp__related-card:hover .rd-pdp__related-img { transform: scale(1.05); }
+
+/* ── Lightbox ── */
+.rd-pdp__lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(8,8,9,0.96);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 80px 100px;
+}
+.rd-pdp__lightbox.is-open { display: flex; animation: rdLbIn 0.3s ease; }
+@keyframes rdLbIn { from { opacity: 0; } to { opacity: 1; } }
+.rd-pdp__lightbox-img {
+  max-width: 100%; max-height: 100%; object-fit: contain;
+  cursor: default;
+  animation: rdLbImg 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes rdLbImg { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+.rd-pdp__lightbox-close,
+.rd-pdp__lightbox-arrow {
+  position: absolute; width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 5px;
+  color: #F5F5F7; font-size: 18px; cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Big Shoulders Display', sans-serif;
+}
+.rd-pdp__lightbox-close { top: 24px; right: 24px; }
+.rd-pdp__lightbox-arrow.is-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+.rd-pdp__lightbox-arrow.is-next { right: 24px; top: 50%; transform: translateY(-50%); }
+.rd-pdp__lightbox-close:hover,
+.rd-pdp__lightbox-arrow:hover {
+  border-color: #FFD60A; color: #FFD60A;
+  background: rgba(255,214,10,0.1);
+}
+.rd-pdp__lightbox-counter {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+}
+@media (max-width: 768px) {
+  .rd-pdp__lightbox { padding: 60px 16px; }
+  .rd-pdp__lightbox-arrow { width: 44px; height: 44px; }
+  .rd-pdp__lightbox-arrow.is-prev { left: 12px; }
+  .rd-pdp__lightbox-arrow.is-next { right: 12px; }
+  .rd-pdp__lightbox-close { top: 12px; right: 12px; width: 44px; height: 44px; }
+}
+
+/* ── Navbar compact + mobile ── */
+.rd-nav.is-compact {
+  height: 64px !important;
+  background-color: rgba(8,8,9,0.85) !important;
+  border-bottom-color: rgba(255,255,255,0.1) !important;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+.rd-nav.is-compact .rd-nav__logo-img { height: 26px !important; }
+.rd-nav__link::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: #FFD60A;
+  transition: width 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.rd-nav__link:hover { color: #F5F5F7 !important; }
+.rd-nav__link:hover::after { width: 100%; }
+.rd-nav__hamburger.is-open .rd-nav__hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.rd-nav__hamburger.is-open .rd-nav__hamburger-line:nth-child(2) { opacity: 0; }
+.rd-nav__hamburger.is-open .rd-nav__hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.rd-nav__mobile.is-open { opacity: 1 !important; pointer-events: all !important; }
+.rd-nav__mobile-link:hover { color: #FFD60A !important; }
+
+/* ── MOBILE: hero meta 2×2 grid + disable glow ── */
+@media (max-width: 768px) {
+  /* Hero meta: tutti e 4 in una riga orizzontale centrata */
+  .rd-pdp__hero-meta {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center;
+    gap: 16px !important;
+  }
+  .rd-pdp__meta-label {
+    font-size: 9px !important;
+  }
+  .rd-pdp__meta-value {
+    font-size: 13px !important;
+  }
+
+  /* Disabilita Apple glow ::after su touch (no hover) */
+  .rd-pdp__stats::after,
+  .rd-pdp__wf-step::after,
+  .rd-pdp__deliverables::after,
+  .rd-pdp__video-wrap::after,
+  .rd-pdp__gallery-item::after,
+  .rd-pdp__related-card::after {
+    display: none !important;
+  }
+
+  /* Disabilita hover lift/shadow su touch */
+  .rd-pdp__wf-step:hover,
+  .rd-pdp__video-wrap:hover,
+  .rd-pdp__gallery-item:hover,
+  .rd-pdp__related-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+</style>
+
+<!-- Blur background div -->
+<div class="rd-pdp__bg-blur" aria-hidden="true"></div>
+
+<!-- Lightbox HTML -->
+<div class="rd-pdp__lightbox" aria-hidden="true">
+  <button class="rd-pdp__lightbox-close" aria-label="Chiudi">&#10005;</button>
+  <button class="rd-pdp__lightbox-arrow is-prev" aria-label="Precedente">&#8592;</button>
+  <button class="rd-pdp__lightbox-arrow is-next" aria-label="Successivo">&#8594;</button>
+  <img class="rd-pdp__lightbox-img" src="" alt="">
+  <div class="rd-pdp__lightbox-counter"></div>
+</div>
+
+<script>
+(function(){
+  /* ── Apple border glow rAF ── */
+  var start = performance.now();
+  function rdGlowTick(now){
+    var angle = (((now - start) / 2500) * 360) % 360;
+    document.documentElement.style.setProperty('--rd-card-angle', angle + 'deg');
+    requestAnimationFrame(rdGlowTick);
+  }
+  requestAnimationFrame(rdGlowTick);
+
+  /* ── Video background ── */
+  var RD_VIDEO_SRC = 'https://res.cloudinary.com/dbzzsbthc/video/upload/v1776152724/reactiveDots_texture_COLORE_01_ozfxsf.mp4';
+  if (!document.querySelector('.rd-video-bg')) {
+    var vb = document.createElement('div');
+    vb.className = 'rd-video-bg';
+    vb.innerHTML = '<video class="rd-video-bg__base" autoplay muted loop playsinline preload="auto"><source src="' + RD_VIDEO_SRC + '" type="video/mp4"><\/video><video class="rd-video-bg__yellow" autoplay muted loop playsinline preload="auto"><source src="' + RD_VIDEO_SRC + '" type="video/mp4"><\/video>';
+    document.body.insertBefore(vb, document.body.firstChild);
+  }
+  var rdYellow = document.querySelector('.rd-video-bg__yellow');
+  if (rdYellow) {
+    rdYellow.style.setProperty('--mx', '-9999px');
+    rdYellow.style.setProperty('--my', '-9999px');
+    var vRaf;
+    window.addEventListener('mousemove', function(e){
+      cancelAnimationFrame(vRaf);
+      vRaf = requestAnimationFrame(function(){
+        rdYellow.style.setProperty('--mx', e.clientX + 'px');
+        rdYellow.style.setProperty('--my', e.clientY + 'px');
+      });
+    }, { passive: true });
+    document.addEventListener('mouseleave', function(){
+      rdYellow.style.setProperty('--mx', '-9999px');
+      rdYellow.style.setProperty('--my', '-9999px');
+    });
+  }
+
+  /* ── Custom cursor ── */
+  var RD_CURSOR_GIF = 'https://cdn.prod.website-files.com/69d65af6d3c51d048e0242b5/69ddfc7ff96d656c04b11f15_rd-dot-animation.gif';
+  if (window.innerWidth >= 768 && !('ontouchstart' in window) && !document.querySelector('.rd-cursor-dot')) {
+    var ring = document.createElement('div');
+    ring.className = 'rd-cursor-ring';
+    var dot = document.createElement('img');
+    dot.className = 'rd-cursor-dot';
+    dot.src = RD_CURSOR_GIF;
+    dot.alt = '';
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
+    document.body.appendChild(dot);
+    var cmx = window.innerWidth/2, cmy = window.innerHeight/2;
+    var cdx = cmx, cdy = cmy, crx = cmx, cry = cmy;
+    window.addEventListener('mousemove', function(e){ cmx = e.clientX; cmy = e.clientY; }, { passive: true });
+    function rdCursorLoop(){
+      cdx += (cmx - cdx) * 0.35;
+      cdy += (cmy - cdy) * 0.35;
+      crx += (cmx - crx) * 0.18;
+      cry += (cmy - cry) * 0.18;
+      dot.style.transform = 'translate(' + cdx + 'px, ' + cdy + 'px) translate(-50%, -50%)';
+      ring.style.transform = 'translate(' + crx + 'px, ' + cry + 'px) translate(-50%, -50%)';
+      requestAnimationFrame(rdCursorLoop);
+    }
+    rdCursorLoop();
+    var RD_HOVER_SEL = 'a, button, input, select, textarea, label, [data-cursor-hover]';
+    document.addEventListener('mouseover', function(e){ if (e.target.closest && e.target.closest(RD_HOVER_SEL)) document.body.classList.add('rd-cursor-hover'); });
+    document.addEventListener('mouseout', function(e){ if (e.target.closest && e.target.closest(RD_HOVER_SEL)) document.body.classList.remove('rd-cursor-hover'); });
+  }
+
+  function init() {
+    var ease = 'cubic-bezier(0.16,1,0.3,1)';
+
+    /* ── 1. SCROLL REVEAL — staggered by section ── */
+    if ('IntersectionObserver' in window) {
+      var groups = [
+        { parent: '.rd-pdp__overview', stagger: 150, threshold: 0.15, type: 'up' },
+        { parent: '.rd-pdp__deliverables', stagger: 0, threshold: 0.2, type: 'up' },
+        { parent: '.rd-pdp__row', stagger: 200, threshold: 0.1, type: 'up' },
+        { parent: '.rd-pdp__video-section', stagger: 150, threshold: 0.1, type: 'up' },
+        { parent: '.rd-pdp__workflow-section', stagger: 150, threshold: 0.1, type: 'up' },
+        { parent: '.rd-pdp__workflow', child: '.rd-pdp__wf-step', stagger: 80, threshold: 0.05, type: 'scale' },
+        { parent: '.rd-pdp__gallery-section', stagger: 150, threshold: 0.1, type: 'up' },
+        { parent: '.rd-pdp__gallery', child: '.rd-pdp__gallery-item', stagger: 120, threshold: 0.05, type: 'scale' },
+        { parent: '.rd-pdp__stats', child: '.rd-pdp__stat-item', stagger: 150, threshold: 0.15, type: 'up' },
+        { parent: '.rd-pdp__related-section', stagger: 150, threshold: 0.1, type: 'up' },
+        { parent: '.rd-pdp__related-grid', child: '.rd-pdp__related-card', stagger: 120, threshold: 0.05, type: 'scale' },
+      ];
+
+      groups.forEach(function(g) {
+        var parents = document.querySelectorAll(g.parent);
+        for (var p = 0; p < parents.length; p++) {
+          (function(parent) {
+            var children = g.child ? parent.querySelectorAll(g.child) : parent.children;
+            for (var c = 0; c < children.length; c++) {
+              var el = children[c];
+              el.style.opacity = '0';
+              if (g.type === 'scale') el.style.transform = 'scale(0.95)';
+              else if (g.type === 'up') el.style.transform = 'translateY(32px)';
+              el.style.transition = 'none';
+            }
+            var io = new IntersectionObserver(function(entries) {
+              entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                var ch = g.child ? entry.target.querySelectorAll(g.child) : entry.target.children;
+                for (var i = 0; i < ch.length; i++) {
+                  (function(child, idx) {
+                    setTimeout(function() {
+                      child.style.transition = 'opacity 0.9s ' + ease + ', transform 0.9s ' + ease;
+                      child.style.opacity = '1';
+                      child.style.transform = 'none';
+                    }, idx * g.stagger);
+                  })(ch[i], i);
+                }
+                io.unobserve(entry.target);
+              });
+            }, { threshold: g.threshold, rootMargin: '0px 0px -5% 0px' });
+            io.observe(parent);
+          })(parents[p]);
+        }
+      });
+    }
+
+    /* ── 2. SPLIT-TEXT on section titles ── */
+    if ('IntersectionObserver' in window) {
+      var titles = document.querySelectorAll('.rd-pdp__section-title');
+      for (var t = 0; t < titles.length; t++) {
+        (function(heading) {
+          var nodes = heading.childNodes;
+          var fragments = [];
+          for (var n = 0; n < nodes.length; n++) {
+            var node = nodes[n];
+            if (node.nodeType === 1 && node.tagName === 'BR') {
+              fragments.push({ type: 'br' });
+            } else if (node.nodeType === 3) {
+              node.textContent.split('').forEach(function(ch) { fragments.push({ type: 'char', ch: ch }); });
+            } else if (node.nodeType === 1) {
+              var cls = node.className || '';
+              node.textContent.split('').forEach(function(ch) { fragments.push({ type: 'char', ch: ch, cls: cls }); });
+            }
+          }
+          if (!fragments.length) return;
+          heading.innerHTML = '';
+          var charIdx = 0;
+          fragments.forEach(function(f) {
+            if (f.type === 'br') { heading.appendChild(document.createElement('br')); return; }
+            var span = document.createElement('span');
+            span.style.display = 'inline-block';
+            span.style.opacity = '0';
+            span.style.transform = 'translateY(30px) rotateX(40deg)';
+            span.style.transformOrigin = 'center bottom';
+            span.style.transition = 'none';
+            if (f.cls) span.className = f.cls;
+            if (f.ch === ' ') { span.innerHTML = '&nbsp;'; span.style.width = '0.25em'; }
+            else span.textContent = f.ch;
+            span.setAttribute('data-ci', charIdx++);
+            heading.appendChild(span);
+          });
+
+          var sio = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (!entry.isIntersecting) return;
+              var spans = entry.target.querySelectorAll('span[data-ci]');
+              for (var j = 0; j < spans.length; j++) {
+                (function(sp, idx) {
+                  setTimeout(function() {
+                    sp.style.transition = 'opacity 0.6s ' + ease + ', transform 0.6s ' + ease;
+                    sp.style.opacity = '1';
+                    sp.style.transform = 'translateY(0) rotateX(0deg)';
+                  }, idx * 30);
+                })(spans[j], j);
+              }
+              sio.unobserve(entry.target);
+            });
+          }, { threshold: 0.3 });
+          sio.observe(heading);
+        })(titles[t]);
+      }
+    }
+
+    /* ── 3. Blur bg from hero cover ── */
+    var heroImg = document.querySelector('.rd-pdp__hero-img');
+    var blurBg = document.querySelector('.rd-pdp__bg-blur');
+    if (heroImg && blurBg) {
+      function applyBg() { if (heroImg.src) blurBg.style.backgroundImage = 'url(' + heroImg.src + ')'; }
+      if (heroImg.complete) applyBg(); else heroImg.addEventListener('load', applyBg);
+    }
+
+    /* ── 4. Lightbox gallery ── */
+    var lb = document.querySelector('.rd-pdp__lightbox');
+    if (lb) {
+      var lbImg = lb.querySelector('.rd-pdp__lightbox-img');
+      var lbCnt = lb.querySelector('.rd-pdp__lightbox-counter');
+      var bc = lb.querySelector('.rd-pdp__lightbox-close');
+      var bp = lb.querySelector('.rd-pdp__lightbox-arrow.is-prev');
+      var bn = lb.querySelector('.rd-pdp__lightbox-arrow.is-next');
+      var galleryItems = document.querySelectorAll('.rd-pdp__gallery-item');
+      var images = [], ci = 0;
+      galleryItems.forEach(function(it, i) {
+        var m = it.querySelector('img');
+        if (m && m.src) images.push({ src: m.src, alt: m.alt || '' });
+        it.addEventListener('click', function() { ci = i; show(); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; });
+      });
+      function show() { if (lbImg && images[ci]) { lbImg.src = images[ci].src; lbImg.alt = images[ci].alt; } if (lbCnt) lbCnt.textContent = (ci+1) + ' / ' + images.length; }
+      function cl() { lb.classList.remove('is-open'); document.body.style.overflow = ''; }
+      function pv() { if (!images.length) return; ci = (ci - 1 + images.length) % images.length; show(); }
+      function nx() { if (!images.length) return; ci = (ci + 1) % images.length; show(); }
+      if (bc) bc.addEventListener('click', cl);
+      if (bp) bp.addEventListener('click', pv);
+      if (bn) bn.addEventListener('click', nx);
+      lb.addEventListener('click', function(e) { if (e.target === lb) cl(); });
+      document.addEventListener('keydown', function(e) {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') cl();
+        if (e.key === 'ArrowLeft') pv();
+        if (e.key === 'ArrowRight') nx();
+      });
+    }
+
+    /* ── 5. Navbar compact + mobile ── */
+    var rdNav = document.querySelector('.rd-nav');
+    if (rdNav) {
+      function rdNavScroll() { if (window.scrollY > 50) rdNav.classList.add('is-compact'); else rdNav.classList.remove('is-compact'); }
+      window.addEventListener('scroll', rdNavScroll, { passive: true });
+      rdNavScroll();
+    }
+    var rdHam = document.querySelector('.rd-nav__hamburger');
+    var rdMob = document.querySelector('.rd-nav__mobile');
+    if (rdHam && rdMob) {
+      rdHam.addEventListener('click', function() { rdHam.classList.toggle('is-open'); rdMob.classList.toggle('is-open'); });
+      rdMob.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { rdHam.classList.remove('is-open'); rdMob.classList.remove('is-open'); }); });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+<\/script>`;
+
+document.getElementById('embed-code').value = embedCode;
+
+function copyJSON(varName, btn) {
+  var data = JSON.stringify(window[varName]);
+  var originalText = btn.textContent;
+  var trigger = document.createElement('div');
+  trigger.setAttribute('contenteditable', 'true');
+  trigger.style.position = 'fixed';
+  trigger.style.left = '-9999px';
+  trigger.style.opacity = '0';
+  document.body.appendChild(trigger);
+  trigger.focus();
+  trigger.addEventListener('copy', function handler(e) {
+    e.clipboardData.setData('application/json', data);
+    e.clipboardData.setData('text/plain', data);
+    e.preventDefault();
+    trigger.removeEventListener('copy', handler);
+  });
+  document.execCommand('copy');
+  document.body.removeChild(trigger);
+  btn.textContent = 'Copiato!';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyEmbed(btn) {
+  var ta = document.getElementById('embed-code');
+  var originalText = btn.textContent;
+  navigator.clipboard.writeText(ta.value.trim()).then(function() {
+    btn.textContent = 'Copiato!';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = originalText; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
